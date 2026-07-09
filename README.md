@@ -1,2 +1,2 @@
-# MyCriptoDiary
-MyCriptoDiary 
+# MyCryptoDiary
+MyCryptoDiary 
