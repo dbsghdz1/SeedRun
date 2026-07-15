@@ -186,6 +186,9 @@ export default function HomePage() {
                     {diary.pnl >= 0 ? '+' : ''}
                     {diary.pnl.toLocaleString()}원
                   </p>
+                  <p className="mt-1 text-xs text-[#7e8998]">
+                    {diary.createdAt}
+                  </p>
                 </div>
               </div>
             ))}
