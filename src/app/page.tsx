@@ -175,7 +175,18 @@ export default function HomePage() {
                   <p className="font-bold text-[#f6f8fb]">{diary.name}</p>
                   <p className="mt-1 text-xs text-[#7e8998]">{diary.symbol}</p>
                 </div>
-                <p className="text-sm text-[#b7c0cc]">{diary.createdAt}</p>
+                <div className="text-right">
+                  <p
+                    className={
+                      diary.pnl >= 0
+                        ? 'font-bold text-[#ff5b6b]'
+                        : 'font-bold text-[#64a7ff]'
+                    }
+                  >
+                    {diary.pnl >= 0 ? '+' : ''}
+                    {diary.pnl.toLocaleString()}원
+                  </p>
+                </div>
               </div>
             ))}
           </div>
