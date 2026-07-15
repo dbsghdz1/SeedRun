@@ -163,13 +163,13 @@ export default function HomePage() {
         </section>
 
         <section className="mt-6">
-          <h2 className="test-xl font-bold text-[#f6f8fb]">거래 일기</h2>
+          <h2 className="text-xl font-bold text-[#f6f8fb]">거래 일기</h2>
 
           <div className="mt-3 flex flex-col gap-3">
             {diaries.map((diary) => (
               <div
                 key={diary.id}
-                className="flex items-center justify-between rounded-xl border border-white/10 bh-[#151c26]/70 p-4"
+                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#151c26]/70 p-4"
               >
                 <div>
                   <p className="font-bold text-[#f6f8fb]">{diary.name}</p>
