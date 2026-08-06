@@ -20,7 +20,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${pretendard.variable} h-full antialiased`}>
-      children = null
       <body className="min-h-full">{children}</body>
     </html>
   );

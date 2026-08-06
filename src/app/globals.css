@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @theme {
+  --color-purple: #a78bfa;
+  --color-green: #20d58b;
   --color-bg: #070a0f;
   --color-surface: rgb(21 28 38 / 0.68);
   --color-surface-deep: rgb(13 19 28 / 0.7);
