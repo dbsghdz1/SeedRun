@@ -5,6 +5,7 @@ import GlassCard from '@/components/ui/GlassCard';
 import LiveMarketCard from '@/components/home/LiveMarketCard';
 import ScheduleCard from '@/components/home/ScheduleCard';
 import InvestorTrendCard from '@/components/home/InvestorTrendCard';
+import TrendingIndustryStrip from '@/components/home/TrendingIndustryStrip';
 
 export default function HomePage() {
   return (
@@ -126,6 +127,9 @@ export default function HomePage() {
             <InvestorTrendCard />
           </div>
         </section>
+        <div>
+          <TrendingIndustryStrip />
+        </div>
       </div>
     </main>
   );
