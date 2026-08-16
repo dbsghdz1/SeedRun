@@ -37,7 +37,7 @@
 |---|---|
 | **fixed point** | 이 피처의 **첫 커밋 직전 SHA**. 피처 착수 시 `git rev-parse HEAD`로 찍어두고 그걸 쓴다. 못 찾으면 그때만 사용자에게 묻는다. |
 | **spec 출처** | 이슈 트래커 없음. ① `~/.claude/plans/mycryptodiary-virtual-trading-2week.md`의 해당 Day 절 ② vault `프로젝트/개인/MyCryptoDiary/README.md`의 결정 사항. 커밋 메시지에 이슈 번호를 찾지 말 것 — 없다. |
-| **standards 출처** | `CODING_STANDARDS.md`/`CONTRIBUTING.md` 없음. **이 CLAUDE.md**(디자인 시스템·구조·포맷 절)와 `src/app/globals.css`의 토큰이 표준 문서다. 여기에 스킬 자체의 smell baseline이 얹힌다. |
+| **standards 출처** | `CODING_STANDARDS.md`/`CONTRIBUTING.md` 없음. **이 CLAUDE.md**(디자인 시스템·구조·포맷 절)와 `src/_app/globals.css`의 토큰이 표준 문서다. 여기에 스킬 자체의 smell baseline이 얹힌다. |
 | **docs/agents/issue-tracker.md** | 없고, 만들지 않는다. `/setup-matt-pocock-skills`를 돌리지 말 것. |
 
 Standards 축에서 특히 볼 것: 토큰 대신 하드코딩된 색·반경, Tailwind 클래스 문자열 조립, `rise`/`fall` 색 반전, `'use client'` 남용, 라우트 파일에 들어간 로직.
@@ -88,12 +88,13 @@ Standards 축에서 특히 볼 것: 토큰 대신 하드코딩된 색·반경, T
 
 - Next.js **16.2.10** (App Router, Turbopack) / React 19 / TypeScript 5
 - Tailwind CSS **v4** (CSS-first 설정, `tailwind.config`는 없음)
-- 데이터는 아직 전부 목 데이터 (`src/data/`). 백엔드(Neon Postgres + Clerk)는 미착수.
+- 데이터는 아직 전부 목 데이터 (`src/entities/diary/model/`). 백엔드(Neon Postgres + Clerk)는 미착수.
 
 ```
 npm run dev     # 개발 서버
 npm run build   # 프로덕션 빌드
 npm run lint    # eslint (next lint는 16에서 제거됨)
+npm run lint:fsd  # steiger — FSD 계층 규칙 검사. 위반 0이 기본값
 ```
 
 ## Next.js 16 갓차
@@ -107,31 +108,44 @@ npm run lint    # eslint (next lint는 16에서 제거됨)
 
 ## 디자인 시스템
 
-토큰과 유틸리티는 전부 `src/app/globals.css`의 `@theme` / `@utility`에 있다. 하드코딩된 색·반경 값을 새로 만들지 말고 토큰을 쓴다.
+토큰과 유틸리티는 전부 `src/_app/globals.css`의 `@theme` / `@utility`에 있다. 하드코딩된 색·반경 값을 새로 만들지 말고 토큰을 쓴다.
 
 - 표면: `glass` (카드, radius 24px), `glass-pill` (네비 바 등, radius 28px)
 - 텍스트: `text-text-primary` / `text-text-secondary` / `text-text-tertiary`
 - **등락 색은 한국 관례** — `rise`는 **빨강**(#ff5b6b, 상승), `fall`은 **파랑**(#64a7ff, 하락). 서구권 관례로 뒤집지 말 것.
 - 강조: `accent`(파랑), `warn`(주황), `purple`
-- 폰트: Pretendard variable, `next/font/local`로 `layout.tsx`에서 로드
+- 폰트: Pretendard variable (`src/_app/fonts/`), `next/font/local`로 로드
 
 Tailwind 동적 클래스 주의: 클래스명을 문자열 조립으로 만들면 안 된다. 완성된 클래스명을 데이터에 담아 고르는 방식을 쓴다 (`InvestorTrendCard.tsx`의 `fill` / `label` 참고).
 
-## 구조
+## 구조 — Feature-Sliced Design 2.1
+
+Next.js 라우팅과 FSD의 `app`/`pages` 이름이 충돌하므로 [FSD 공식 가이드](https://feature-sliced.design/docs/guides/tech/with-nextjs)대로 **Next 라우팅은 루트 `app/`, FSD 계층은 `src/`**에 두고 FSD의 app/pages는 `_app`/`_pages`로 쓴다.
 
 ```
-src/app/                 # 라우트 (page.tsx만, 로직은 컴포넌트로 뺀다)
-  currency/[symbol]/
-  diary/[id]/  diary/new/
-  market/  settings/  webview/
-src/components/
-  layout/                # TopNav 등 전역 레이아웃
-  home/                  # 홈 전용 카드/스트립
-  ui/                    # 재사용 프리미티브 (GlassCard)
-src/data/                # 목 데이터 + 타입 (diary/diaries.ts)
+app/                     # Next 라우팅 전용. page.tsx는 _pages로 넘기는 한 줄 re-export만
+  layout.tsx page.tsx  currency/[symbol]/  diary/[id]/  diary/new/  market/ settings/ webview/
+src/
+  _app/                  # 전역 설정 — globals.css, fonts/ (앱에 하나뿐인 것)
+  _pages/<name>/         # 화면 하나 (home)
+  widgets/<name>/        # 화면 덩어리 (header · index-strip · market-board · schedule-card
+                         #   · investor-trend · trending-industry)
+  features/<name>/       # 유저 행동 — D4(매수)부터 등장
+  entities/<name>/       # 비즈니스 명사 (diary는 임시, D12 삭제)
+  shared/                # 도메인 지식 0인 부품 — ui/ api/ lib/ config/
 ```
 
-- 컴포넌트는 `export default function`, 파일명 = 컴포넌트명(PascalCase).
+계층 규칙 (`npm run lint:fsd`가 검사):
+
+1. **위 계층은 아래 계층만 import** (`_app` → `_pages` → `widgets` → `features` → `entities` → `shared`).
+2. **같은 계층 슬라이스끼리 import 금지** — 공통이 필요하면 아래로 내린다.
+3. **슬라이스 접근은 `index.ts` 경유** (`@/widgets/header`, 깊은 경로 금지). `export *` 금지 — 공개 목록이 눈에 보여야 한다. `shared`/`_app`은 슬라이스가 없어 세그먼트가 문이다 (`@/shared/ui`).
+
+슬라이스 판별: 명사 → entity · 유저 행동(동사) → feature · 화면 덩어리 → widget. **애매하면 widget에 통째로**, 재사용이 실제로 생길 때 내린다. 슬라이스 이름은 컴포넌트명이 아니라 역할로 (`TopNav` → `header`). 세그먼트는 `ui` / `api` / `model`(타입·순수 계산) / `lib` / `config`.
+
+`steiger.config.ts`에서 끈 규칙 3개는 각각 주석에 이유가 있다 — 새로 끄려면 같은 방식으로 이유를 남긴다.
+
+- 컴포넌트는 `export default function`, 파일명 = 컴포넌트명(PascalCase). index.ts에서 `export { default as X } from './ui/X'`로 이름을 붙여 공개.
 - import는 `@/` 별칭 사용.
 - 한 파일에서만 쓰는 보조 컴포넌트는 같은 파일 아래쪽에 둔다 (`InvestorTrendStickGraph` 참고).
 - 서버 컴포넌트가 기본. `'use client'`는 정말 필요할 때만.
