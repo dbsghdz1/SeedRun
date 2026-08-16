@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { TopNav } from '@/widgets/header';
 import { IndexStrip } from '@/widgets/index-strip';
 import { GlassCard } from '@/shared/ui';
