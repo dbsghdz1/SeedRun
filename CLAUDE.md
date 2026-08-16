@@ -1,0 +1,148 @@
+# MyCryptoDiary
+
+가상 1,000만원으로 시작하는 **모의투자 거래소 + 매매일기 + 유저 랭킹** 서비스. 취업 포트폴리오용.
+
+핵심 규칙: 랭킹은 자산 총액이 아니라 **수익률** = (평가액 − 총투입원금) / 총투입원금.
+광고 시청으로 받은 가상 원화는 `totalDeposited`에 가산해서 충전해도 수익률이 오르지 않게 한다.
+**현금화·유저간 양도 기능은 절대 넣지 않는다** (광고 보상형 정책 위반).
+
+## 작업 방식 (중요)
+
+사용자는 React/TypeScript를 **배우면서** 이 프로젝트를 만들고 있다.
+
+- 명시적으로 "네가 해줘"라고 하지 않는 한 **Edit/Write로 `src/` 코드를 직접 수정하지 않는다.**
+- 대신: 개념 설명 → 요구사항 + 힌트 → 사용자가 직접 타이핑 → 같이 검증 → 막히면 힌트.
+- 완성 코드를 먼저 주지 말 것. UI는 박스 구조(ASCII)부터, 그다음 소유권(크기·여백·정렬을 누가 책임지나), 마지막에 수치.
+- git은 잘 다루므로 git 설명은 하지 않는다. React / TS / CSS만.
+- 약점은 **CSS 레이아웃과 공간 구조** — 여기에 시간을 더 쓴다.
+
+커밋은 **아주 작은 단위**로. 논리적 변경 1개 = 커밋 1개. 메시지는 영어 conventional commits (`feat: add trending industry strip to home`).
+
+## 피처가 끝나면 (항상, 이 순서로)
+
+"피처 하나 완료" = 리뷰 → 수정 → 위키 기록까지가 한 세트다. 커밋만 하고 끝내지 않는다.
+
+0. **`npm test`** (D5에 Vitest 도입 후부터) — 금액 계산 함수를 건드렸으면 여기서 걸린다. 빨간불이면 아래로 안 넘어간다.
+1. **`/review`** — 이 저장소의 학습 모드 검수 스킬. 힌트 중심으로 먼저 사용자가 스스로 고칠 기회를 준다.
+2. **커밋** (작은 단위로).
+3. **`Skill(mattpocock-skills:code-review)`** — 아래 입력을 **미리 채워서** 실행한다. 물어보느라 멈추지 말 것.
+4. 지적사항을 **사용자가 직접 고친다**. 학습 모드가 여기서도 적용된다 — 리뷰 결과를 그대로 읽어주고 내가 Edit 하는 게 아니라, 어떤 원칙을 왜 어겼는지 설명하고 사용자가 수정한다. 반박할 근거가 있으면 안 고쳐도 된다(판단 근거를 남긴다).
+5. **위키 갱신·push** (아래 `LLM Wiki 연동`). 리뷰에서 배운 게 있으면 그게 곧 `공부/` 항목이다.
+
+### code-review 스킬에 넘길 입력
+
+플러그인 스킬이므로 **반드시 `mattpocock-skills:code-review`** 로 호출한다. 이름만 `code-review`면 Claude Code 내장 스킬이 잡힌다.
+
+| 스킬이 요구하는 것 | 이 프로젝트에서 |
+|---|---|
+| **fixed point** | 이 피처의 **첫 커밋 직전 SHA**. 피처 착수 시 `git rev-parse HEAD`로 찍어두고 그걸 쓴다. 못 찾으면 그때만 사용자에게 묻는다. |
+| **spec 출처** | 이슈 트래커 없음. ① `~/.claude/plans/mycryptodiary-virtual-trading-2week.md`의 해당 Day 절 ② vault `프로젝트/개인/MyCryptoDiary/README.md`의 결정 사항. 커밋 메시지에 이슈 번호를 찾지 말 것 — 없다. |
+| **standards 출처** | `CODING_STANDARDS.md`/`CONTRIBUTING.md` 없음. **이 CLAUDE.md**(디자인 시스템·구조·포맷 절)와 `src/app/globals.css`의 토큰이 표준 문서다. 여기에 스킬 자체의 smell baseline이 얹힌다. |
+| **docs/agents/issue-tracker.md** | 없고, 만들지 않는다. `/setup-matt-pocock-skills`를 돌리지 말 것. |
+
+Standards 축에서 특히 볼 것: 토큰 대신 하드코딩된 색·반경, Tailwind 클래스 문자열 조립, `rise`/`fall` 색 반전, `'use client'` 남용, 라우트 파일에 들어간 로직.
+
+상황별로만 쓰는 것 — 버그를 파야 하면 `mattpocock-skills:diagnosing-bugs`, 모듈 경계가 흔들리면 `mattpocock-skills:codebase-design`. 매번 돌리지 않는다.
+
+### 테스트
+
+**Vitest, 순수 계산 함수만.** 평균단가 · 실현손익 · 평가손익 · 수익률 — 틀려도 화면상 그럴듯해 보여서 눈으로 못 잡는 것들이다. 컴포넌트 테스트(jsdom/RTL)와 E2E는 이 프로젝트 범위에서 하지 않는다.
+
+- **기댓값은 손으로 먼저 계산해서 적는다.** 코드를 돌려 나온 값을 기댓값에 붙여넣으면 "지금 이렇게 동작함"을 박제할 뿐 아무것도 검증하지 못한다.
+- 테스트는 계산 함수를 **만드는 그 자리에서** 쓴다. 나중으로 미루지 않는다 (계획의 절대 컷 금지 항목).
+- 계산 함수는 컴포넌트 밖 `model/` 세그먼트에 두고, UI와 Server Action이 **같은 함수**를 쓰게 한다. 두 곳 숫자가 어긋나는 걸 막는 유일한 방법이다.
+- 금액은 원 단위 정수(`bigint`), 코인 수량은 `numeric(30,8)`. **float 금지** — 테스트가 잡아야 할 1순위가 이 오차다.
+- D5 한정으로 `Skill(mattpocock-skills:tdd)`를 쓴다 (기댓값 → 실패 확인 → 구현 순서). 이후 피처에서는 상시 사용하지 않는다.
+
+## LLM Wiki 연동 (항상)
+
+이 프로젝트의 **공식 기록은 코드가 아니라 Obsidian MyWiki vault**다. 절차 원본은 `~/.claude/skills/wiki/SKILL.md`, 규칙 원본은 vault의 `AGENTS.md`. 여기엔 이 프로젝트에 한정된 트리거만 적는다.
+
+### 읽기 — 작업 시작 전 필수
+
+세션 시작 훅이 `프로젝트/개인/MyCryptoDiary/README.md`와 공부 주제 목록을 주입한다. 훅이 실패했으면 직접 읽는다.
+
+- README에 이미 적힌 **결정을 다시 논의하지 않는다** (우선순위, 보상형 광고 mock, 실시간 시세 UI 등). 뒤집으려면 근거를 대고 README부터 고친다.
+- 이번에 건드릴 영역과 관련된 `공부/<주제>.md`가 있으면 그것도 읽는다 — 같은 걸 두 번 가르치지 않기 위해서다.
+
+### 쓰기 — 피처 하나가 끝날 때마다
+
+**트리거: 코드를 push할 때 (또는 피처 단위 작업이 끝났을 때). 같은 턴에 위키까지 갱신·커밋·push한다.** 사용자가 따로 요청할 때까지 기다리지 않는다.
+
+`Skill(wiki)` 절차(pull --rebase → 쓰기 → index/log → 커밋 1개 → push)를 그대로 따르되, 이 프로젝트는 **개발 피처와 공부 기록을 항상 함께** 갱신한다:
+
+| 무엇을 | 어디에 |
+|---|---|
+| 무엇을 만들었나 · 어떤 결정을 했나 | `프로젝트/개인/MyCryptoDiary/README.md` (또는 `<주제> YYYY-MM-DD.md` 작업기록) |
+| 무엇을 새로 이해했나 | `공부/<주제>.md`의 `## 기록`에 `### YYYY-MM-DD — <피처명>` append |
+| 둘의 연결 | README `## 배운 것`에 `[[공부/<주제>\|<주제>]]` + 공부 파일 frontmatter `projects:`에 이 프로젝트 — **양방향 아니면 미완성** |
+| 주제 목록 | 새 주제 파일을 만들었으면 `공부/README.md`의 주제 목록에 등록 |
+
+- **근거는 반드시 커밋 해시나 파일 경로**로 적는다. "React 상태를 배웠다"가 아니라 "`LiveMarketCard`를 `useState`로 바꾸다 리렌더 범위를 잘못 잡아 전체가 다시 그려짐 — 커밋 abc1234".
+- 학습 모드라서 **사용자가 막혔다가 스스로 푼 지점이 공부 항목 1순위 후보**다. 특히 CSS 레이아웃(약점 영역)은 사소해 보여도 기록한다.
+- 배운 게 없는 커밋(오타, 리팩터링)은 공부를 건너뛰고 프로젝트 문서만 갱신한다. 억지로 만들지 않는다.
+- 주제 파일명은 검색 가능한 명사구: `Tailwind 레이아웃.md`, `React 렌더링과 상태.md`, `WebSocket 실시간 데이터.md` 같은 식. 기존 파일이 있으면 **새로 만들지 말고 append**.
+- 코드 커밋과 위키 커밋은 별개 저장소이므로 각각 커밋한다. vault 커밋은 한 대화에 1개, `wiki: sync MyCryptoDiary YYYY-MM-DD`.
+
+## 스택
+
+- Next.js **16.2.10** (App Router, Turbopack) / React 19 / TypeScript 5
+- Tailwind CSS **v4** (CSS-first 설정, `tailwind.config`는 없음)
+- 데이터는 아직 전부 목 데이터 (`src/data/`). 백엔드(Neon Postgres + Clerk)는 미착수.
+
+```
+npm run dev     # 개발 서버
+npm run build   # 프로덕션 빌드
+npm run lint    # eslint (next lint는 16에서 제거됨)
+```
+
+## Next.js 16 갓차
+
+학습 데이터와 다른 부분이 많다. 확신이 없으면 `node_modules/next/dist/docs/`를 먼저 읽을 것.
+
+- `params` / `searchParams`는 **Promise** — `await` 필수. route handler의 `ctx.params`도 마찬가지.
+- `fetch`는 기본 **캐시 안 함** — 필요하면 `{ next: { revalidate: N } }` 명시.
+- middleware는 **`proxy.ts`** 로 이름이 바뀜.
+- `next lint` 제거 → `eslint` 직접 실행.
+
+## 디자인 시스템
+
+토큰과 유틸리티는 전부 `src/app/globals.css`의 `@theme` / `@utility`에 있다. 하드코딩된 색·반경 값을 새로 만들지 말고 토큰을 쓴다.
+
+- 표면: `glass` (카드, radius 24px), `glass-pill` (네비 바 등, radius 28px)
+- 텍스트: `text-text-primary` / `text-text-secondary` / `text-text-tertiary`
+- **등락 색은 한국 관례** — `rise`는 **빨강**(#ff5b6b, 상승), `fall`은 **파랑**(#64a7ff, 하락). 서구권 관례로 뒤집지 말 것.
+- 강조: `accent`(파랑), `warn`(주황), `purple`
+- 폰트: Pretendard variable, `next/font/local`로 `layout.tsx`에서 로드
+
+Tailwind 동적 클래스 주의: 클래스명을 문자열 조립으로 만들면 안 된다. 완성된 클래스명을 데이터에 담아 고르는 방식을 쓴다 (`InvestorTrendCard.tsx`의 `fill` / `label` 참고).
+
+## 구조
+
+```
+src/app/                 # 라우트 (page.tsx만, 로직은 컴포넌트로 뺀다)
+  currency/[symbol]/
+  diary/[id]/  diary/new/
+  market/  settings/  webview/
+src/components/
+  layout/                # TopNav 등 전역 레이아웃
+  home/                  # 홈 전용 카드/스트립
+  ui/                    # 재사용 프리미티브 (GlassCard)
+src/data/                # 목 데이터 + 타입 (diary/diaries.ts)
+```
+
+- 컴포넌트는 `export default function`, 파일명 = 컴포넌트명(PascalCase).
+- import는 `@/` 별칭 사용.
+- 한 파일에서만 쓰는 보조 컴포넌트는 같은 파일 아래쪽에 둔다 (`InvestorTrendStickGraph` 참고).
+- 서버 컴포넌트가 기본. `'use client'`는 정말 필요할 때만.
+
+## 포맷
+
+Prettier: 홑따옴표, 세미콜론 있음, 스페이스 2칸. 텍스트는 한국어.
+
+## 검증
+
+Claude in Chrome이 설치돼 있지 않다. 화면 확인은 사용자 육안 또는 Figma 스크린샷으로 한다.
+Figma: fileKey `HwlPMPo43BU1y0DXQtNlzx`, node `206:2`.
+
+세션 중 주입되는 날짜 알림이 틀린 적이 있다. 날짜가 중요한 작업이면 `date`로 직접 확인할 것.
