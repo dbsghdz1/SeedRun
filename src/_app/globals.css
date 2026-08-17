@@ -17,6 +17,8 @@
   --color-rise: #ff5b6b;
   --color-fall: #64a7ff;
   --color-accent: #4d96ff;
+  --color-accent-soft: #8cc2ff; /* accent 배지 글자 */
+  --color-accent-dim: #16355c; /* accent 배지 배경 */
   --color-warn: #ffb84d;
 
   --radius-card: 24px;
