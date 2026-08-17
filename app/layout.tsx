@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import "./globals.css";
+import '@/_app/globals.css';
 
 const pretendard = localFont({
-  src: './fonts/PretendardVariable.woff2',
+  src: '../src/_app/fonts/PretendardVariable.woff2',
   variable: '--font-pretendard',
-  display: 'swap'
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: "MyCryptoDiary",
-  description: "다이어리"
-}
+  title: 'MyCryptoDiary',
+  description: '다이어리',
+};
 
 export default function RootLayout({
   children,

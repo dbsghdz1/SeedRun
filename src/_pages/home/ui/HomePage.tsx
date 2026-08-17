@@ -1,11 +1,10 @@
-import Link from 'next/link';
-import TopNav from '@/components/layout/TopNav';
-import IndexStrip from '@/components/home/IndexStrip';
-import GlassCard from '@/components/ui/GlassCard';
-import LiveMarketCard from '@/components/home/LiveMarketCard';
-import ScheduleCard from '@/components/home/ScheduleCard';
-import InvestorTrendCard from '@/components/home/InvestorTrendCard';
-
+import { TopNav } from '@/widgets/header';
+import { IndexStrip } from '@/widgets/index-strip';
+import { GlassCard } from '@/shared/ui';
+import { LiveMarketCard } from '@/widgets/market-board';
+import { ScheduleCard } from '@/widgets/schedule-card';
+import { InvestorTrendCard } from '@/widgets/investor-trend';
+import { TrendingIndustryStrip } from '@/widgets/trending-industry';
 export default function HomePage() {
   return (
     <main className="min-h-screen">
@@ -126,6 +125,9 @@ export default function HomePage() {
             <InvestorTrendCard />
           </div>
         </section>
+        <div>
+          <TrendingIndustryStrip />
+        </div>
       </div>
     </main>
   );
