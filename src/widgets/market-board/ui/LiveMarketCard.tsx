@@ -78,7 +78,7 @@ export default function LiveMarketCard() {
             key={filter}
             className={`h-[30px] rounded-full px-4 text-xs font-bold ${
               filter === '전체'
-                ? 'bg-text-primary text-[#090d13]'
+                ? 'bg-text-primary text-bg'
                 : 'border border-line-soft bg-surface-deep text-text-secondary'
             }`}
           >

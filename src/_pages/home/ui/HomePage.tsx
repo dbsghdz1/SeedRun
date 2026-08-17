@@ -1,10 +1,13 @@
 import { TopNav } from '@/widgets/header';
 import { IndexStrip } from '@/widgets/index-strip';
-import { GlassCard } from '@/shared/ui';
 import { LiveMarketCard } from '@/widgets/market-board';
 import { ScheduleCard } from '@/widgets/schedule-card';
 import { InvestorTrendCard } from '@/widgets/investor-trend';
 import { TrendingIndustryStrip } from '@/widgets/trending-industry';
+import { AccountSummaryCard } from '@/widgets/account-summary';
+import { WatchlistCard } from '@/widgets/watchlist';
+import { DiaryDigestCard } from '@/widgets/diary-digest';
+
 export default function HomePage() {
   return (
     <main className="min-h-screen">
@@ -27,95 +30,9 @@ export default function HomePage() {
         </section>
 
         <section className="mt-5 grid grid-cols-[330px_354px_1fr] gap-4">
-          <GlassCard>
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-text-primary">내 계좌</h2>
-
-              <span className="rounded-full bg-[#16355c] px-4 py-1.5 text-xs font-bold text-[#8cc2ff]">
-                실시간
-              </span>
-            </div>
-
-            <p className="mt-2 text-[26px] font-bold leading-8 text-text-primary">
-              1,381,000원
-            </p>
-
-            <p className="text-[15px] font-bold text-fall">-1,234원 (-5.43%)</p>
-
-            <div className="mt-2 flex items-center justify-between gap-3">
-              <p className="min-w-0 text-xs text-text-tertiary">
-                연동 거래소 3곳 · 12분 전
-              </p>
-              <button className="shrink-0 rounded-full bg-accent px-4 py-1.5 text-xs font-bold text-text-primary">
-                계좌 보기
-              </button>
-            </div>
-          </GlassCard>
-
-          <GlassCard>
-            <h2 className="text-base font-bold text-text-primary">관심 종목</h2>
-
-            <div className="mt-2 flex items-start justify-between">
-              <div>
-                <p className="text-[22px] font-bold leading-[30px] text-text-primary">
-                  비트코인
-                </p>
-                <p className="text-xs text-text-tertiary">BTC/KRW</p>
-              </div>
-
-              <div className="text-right">
-                <p className="text-[22px] font-bold leading-[30px] text-text-primary">
-                  92,481,000원
-                </p>
-                <p className="text-sm font-bold text-rise">+2.43%</p>
-              </div>
-            </div>
-
-            <div className="mt-2 h-9 rounded-xl bg-rise/15">
-              <div className="h-full rounded-xl border-b-2 border-rise" />
-            </div>
-          </GlassCard>
-
-          <GlassCard>
-            <h2 className="text-base font-bold text-text-primary">
-              오늘의 기록
-            </h2>
-
-            <div className="mt-2 flex h-[30px] items-center justify-between">
-              <p className="text-sm text-text-secondary">
-                매수 이유가 명확한 거래
-              </p>
-              <p className="text-[30px] font-bold text-accent">3건</p>
-            </div>
-
-            <div className="mt-2 border-t border-line-soft" />
-
-            <div className="mt-1 text-[13px]">
-              <div className="flex h-[18px] items-center justify-between">
-                <p className="text-text-secondary">
-                  <span className="mr-2 text-rise">●</span>
-                  손절 원칙 준수
-                </p>
-                <p className="font-bold text-rise">86%</p>
-              </div>
-
-              <div className="flex h-[18px] items-center justify-between">
-                <p className="text-text-secondary">
-                  <span className="mr-2 text-warn">●</span>
-                  감정 매매 경고
-                </p>
-                <p className="font-bold text-warn">1회</p>
-              </div>
-
-              <div className="flex h-[18px] items-center justify-between">
-                <p className="text-text-secondary">
-                  <span className="mr-2 text-accent">●</span>
-                  복기 완료
-                </p>
-                <p className="font-bold text-accent">7개</p>
-              </div>
-            </div>
-          </GlassCard>
+          <AccountSummaryCard />
+          <WatchlistCard />
+          <DiaryDigestCard />
         </section>
 
         <section className="mt-5 grid grid-cols-[1fr_368px] gap-4">

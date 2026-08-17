@@ -1,12 +1,6 @@
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
+import { pretendard } from '@/_app/fonts';
 import '@/_app/globals.css';
-
-const pretendard = localFont({
-  src: '../src/_app/fonts/PretendardVariable.woff2',
-  variable: '--font-pretendard',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'MyCryptoDiary',
