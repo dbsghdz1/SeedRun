@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getTickers } from '@/shared/api/upbit';
+import { getTickers } from '@/shared/api';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

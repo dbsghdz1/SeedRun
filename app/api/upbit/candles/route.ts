@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getDayCandles } from '@/shared/api/upbit';
+import { getDayCandles } from '@/shared/api';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
