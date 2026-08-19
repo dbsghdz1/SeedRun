@@ -1,5 +1,3 @@
 export default function NewDiaryPage() {
-    return (
-        <main>new diary</main>
-    );
+  return <main>new diary</main>;
 }

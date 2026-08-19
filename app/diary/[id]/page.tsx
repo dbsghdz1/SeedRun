@@ -1,5 +1,3 @@
 export default function DiaryDetailPage() {
-    return (
-        <main>diary detail</main>
-    );
+  return <main>diary detail</main>;
 }
