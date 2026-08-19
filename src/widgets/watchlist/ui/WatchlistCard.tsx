@@ -1,6 +1,16 @@
+import { getCoins, pairOf } from '@/entities/coin';
+import { formatKRW, formatPercent } from '@/shared/lib';
 import { GlassCard } from '@/shared/ui';
+import { WATCHLIST_MARKET } from '../config/markets';
 
-export default function WatchlistCard() {
+export default async function WatchlistCard() {
+  const [coin] = await getCoins([WATCHLIST_MARKET]);
+
+  const isFalling = coin.changeRate < 0;
+  const trend = isFalling
+    ? { text: 'text-fall', fill: 'bg-fall/15', line: 'border-fall' }
+    : { text: 'text-rise', fill: 'bg-rise/15', line: 'border-rise' };
+
   return (
     <GlassCard>
       <h2 className="text-base font-bold text-text-primary">관심 종목</h2>
@@ -8,21 +18,23 @@ export default function WatchlistCard() {
       <div className="mt-2 flex items-start justify-between">
         <div>
           <p className="text-[22px] font-bold leading-[30px] text-text-primary">
-            비트코인
+            {coin.koreanName}
           </p>
-          <p className="text-xs text-text-tertiary">BTC/KRW</p>
+          <p className="text-xs text-text-tertiary">{pairOf(coin.market)}</p>
         </div>
 
         <div className="text-right">
           <p className="text-[22px] font-bold leading-[30px] text-text-primary">
-            92,481,000원
+            {formatKRW(coin.price)}
           </p>
-          <p className="text-sm font-bold text-rise">+2.43%</p>
+          <p className={`text-sm font-bold ${trend.text}`}>
+            {formatPercent(coin.changeRate)}
+          </p>
         </div>
       </div>
 
-      <div className="mt-2 h-9 rounded-xl bg-rise/15">
-        <div className="h-full rounded-xl border-b-2 border-rise" />
+      <div className={`mt-2 h-9 rounded-xl ${trend.fill}`}>
+        <div className={`h-full rounded-xl border-b-2 ${trend.line}`} />
       </div>
     </GlassCard>
   );

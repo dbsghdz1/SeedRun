@@ -1,5 +1,4 @@
-import { getMarkets, getTickers } from '@/shared/api';
-import { pairOf, toCoin } from '@/entities/coin';
+import { getCoins, pairOf } from '@/entities/coin';
 import { formatKRW, formatPercent, formatTradeVolume } from '@/shared/lib';
 import { MARKET_BOARD_MARKETS } from '../config/coins';
 
@@ -15,13 +14,8 @@ const filters = [
 ];
 
 export default async function LiveMarketCard() {
-  const tickers = await getTickers(MARKET_BOARD_MARKETS);
-  const markets = await getMarkets();
+  const coins = await getCoins(MARKET_BOARD_MARKETS);
 
-  const coins = tickers.map((ticker) => {
-    const meta = markets.find((m) => m.market === ticker.market);
-    return toCoin(ticker, meta?.korean_name ?? ticker.market);
-  });
   return (
     <section className="glass p-5">
       <header className="font-bold text-[20px]">실시간 차트</header>
