@@ -14,8 +14,13 @@ const filters = [
 ];
 
 export default async function LiveMarketCard() {
-  const coins = await getCoins(MARKET_BOARD_MARKETS);
-
+  const coins = await getCoins(MARKET_BOARD_MARKETS).catch(() => null);
+  if (!coins)
+    return (
+      <section className="glass p-5">
+        <header>시세를 불러오지 못했습니다..</header>
+      </section>
+    );
   return (
     <section className="glass p-5">
       <header className="font-bold text-[20px]">실시간 차트</header>
@@ -38,7 +43,6 @@ export default async function LiveMarketCard() {
         {MARKET_BOARD_MARKETS.map((market) => {
           const coin = coins.find((c) => c.market === market);
           if (!coin) return null;
-
           return (
             <div
               key={market}

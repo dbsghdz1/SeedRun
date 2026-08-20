@@ -4,8 +4,11 @@ import { GlassCard } from '@/shared/ui';
 import { WATCHLIST_MARKET } from '../config/markets';
 
 export default async function WatchlistCard() {
-  const [coin] = await getCoins([WATCHLIST_MARKET]);
+  const coins = await getCoins([WATCHLIST_MARKET]).catch(() => null);
+  if (!coins) return <GlassCard>데이터를 불러오지 못했습니다..</GlassCard>;
 
+  const [coin] = coins;
+  if (!coin) return <GlassCard>표시할 종목이 없습니다.</GlassCard>;
   const isFalling = coin.changeRate < 0;
   const trend = isFalling
     ? { text: 'text-fall', fill: 'bg-fall/15', line: 'border-fall' }
