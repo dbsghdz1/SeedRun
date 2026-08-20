@@ -8,6 +8,6 @@ export function toCoin(ticker: UpbitTicker, koreanName: string): Coin {
     koreanName: koreanName,
     changeRate: ticker.signed_change_rate,
     changePrice: ticker.signed_change_price,
-    tradeVolume24h: ticker.acc_trade_price_24h,
+    tradeValue24h: ticker.acc_trade_price_24h,
   };
 }

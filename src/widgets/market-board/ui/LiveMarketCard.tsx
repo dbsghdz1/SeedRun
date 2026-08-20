@@ -66,7 +66,7 @@ export default async function LiveMarketCard() {
                 {formatPercent(coin.changeRate)}
               </p>
               <p className="text-right text-sm text-text-primary">
-                {formatTradeVolume(coin.tradeVolume24h)}
+                {formatTradeVolume(coin.tradeValue24h)}
               </p>
             </div>
           );
