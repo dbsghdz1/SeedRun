@@ -1,5 +1,3 @@
 export default function SettingPage() {
-    return (
-        <main>setting</main>
-    );
+  return <main>setting</main>;
 }

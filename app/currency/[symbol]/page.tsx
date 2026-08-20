@@ -1,5 +1,3 @@
 export default function CurrencyDetailPage() {
-    return (
-        <main>currency detail</main>
-    );
+  return <main>currency detail</main>;
 }

@@ -1,5 +1,3 @@
 export default function WebViewPage() {
-    return (
-        <main>webview</main>
-    );
+  return <main>webview</main>;
 }
