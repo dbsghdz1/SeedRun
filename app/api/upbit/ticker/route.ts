@@ -6,7 +6,7 @@ export async function GET(request: Request) {
   const markets = searchParams.get('markets');
 
   if (!markets) {
-    return NextResponse.json({ error: 'market is required' }, { status: 400 });
+    return NextResponse.json({ error: 'markets is required' }, { status: 400 });
   }
 
   const tickers = await getTickers(markets.split(','));

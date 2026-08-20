@@ -23,7 +23,7 @@ export async function getDayCandles(
     },
   );
 
-  if (!res.ok) throw new Error(`Upbit getDayCandles ${res.status}`);
+  if (!res.ok) throw new Error(`Upbit candles ${res.status}`);
   return res.json();
 }
 
@@ -32,6 +32,6 @@ export async function getMarkets(): Promise<UpbitMarket[]> {
     next: { revalidate: 3600 },
   });
 
-  if (!res.ok) throw new Error(`Upbit getMarkets ${res.status}`);
+  if (!res.ok) throw new Error(`Upbit markets ${res.status}`);
   return res.json();
 }
