@@ -7,8 +7,10 @@ import { TrendingIndustryStrip } from '@/widgets/trending-industry';
 import { AccountSummaryCard } from '@/widgets/account-summary';
 import { WatchlistCard } from '@/widgets/watchlist';
 import { DiaryDigestCard } from '@/widgets/diary-digest';
+import { getOrCreateAccount } from '@/entities/account';
 
-export default function HomePage() {
+export default async function HomePage() {
+  await getOrCreateAccount();
   return (
     <main className="min-h-screen">
       <div className="mx-auto min-h-screen max-w-[1280px] px-16 py-4">
