@@ -12,3 +12,35 @@
 4. **위키 연동** — 이 프로젝트의 공식 기록은 코드가 아니라 Obsidian MyWiki vault다. 피처가 끝나거나 push할 때 같은 턴에 위키까지 갱신한다. 절차는 `CLAUDE.md`의 「LLM Wiki 연동」.
 
 작업 전 읽을 것이 하나 더 있다: vault의 `프로젝트/개인/MyCryptoDiary/README.md`와 `학습 계획 2026-08-28.md`. **README에 이미 적힌 결정을 다시 논의하거나 뒤집지 않는다** — 뒤집으려면 근거를 대고 README부터 고친다.
+
+## 현재 상태 (2026-08-29 기준)
+
+브랜치 `feat/clerk-auth`, 마지막 커밋 `7e22168`. **D3(인증) 6블록 중 4개 완료.**
+
+| 블록 | 상태 |
+|---|---|
+| 1 Clerk 앱·키·패키지 | 완료 — `@clerk/nextjs@7.8.2`, `.env.local`에 키 4개 |
+| 2 `proxy.ts` + `ClerkProvider` | 완료 — `338e062` |
+| 3 로그인·회원가입 라우트 | 완료 — `3001f51`. `app/sign-{in,up}/[[...]]/page.tsx` |
+| 4 헤더 로그인 상태 | 완료 — `7e22168`. 가입·로그인·아바타 실동작 확인 |
+| **5 계좌 lazy create** | **진행 중 — 여기부터** |
+| 6 보호 라우트 | 미착수 |
+
+**블록 5에서 하던 것**: `src/entities/account/api/getMakeAccount.ts`(미커밋). `auth()`로 `userId`까지 꺼낸 상태이고, 그다음이 비어 있다.
+
+```
+목표: 로그인한 유저의 계좌를 가져오되 없으면 만들어서 준다.
+  auth()로 userId → 없으면 null
+  → users + accounts에 삽입(현금 1,000만 / 원금 1,000만)
+  → 조회해서 반환
+동시 호출로 계좌가 2개 생기지 않아야 한다. accounts.userId가 PK이므로
+"삽입하되 충돌 무시 → 조회" 순서가 안전하다. 선례: src/shared/db/seed.ts
+```
+
+**이 프로젝트에서 이미 두 번 겪은 함정** — "빌드 통과·화면 정상"이 곧 "동작한다"가 아니다.
+- `db:seed`가 `client.ts`를 import하지 않아 드라이버 교체를 전혀 검증하지 못했다
+- `proxy.ts`의 `matcher: []`가 미들웨어를 한 번도 실행시키지 않았다(확인법: `npm run build` 출력의 `ƒ Proxy (Middleware)` 줄)
+
+검증할 때는 **무엇이 통과했는지**를 본다.
+
+**Clerk v7(Core 3) 주의**: `SignedIn`/`SignedOut`/`Protect`는 제거됐다(`removedControlComponents`에서 export되며 런타임 에러를 던진다). 대체는 **`<Show when="signed-in" fallback={...}>`**. 웹의 대부분 예제가 아직 옛 API다.
