@@ -15,7 +15,7 @@
 
 ## 현재 상태 (2026-08-29 기준)
 
-브랜치 `feat/clerk-auth`, 마지막 커밋 `7e22168`. **D3(인증) 6블록 중 4개 완료.**
+브랜치 `feat/clerk-auth`. **D3(인증) 6블록 완료.** 서비스 표시명은 `CoinPilot`로 확정했고, 저장소·프로젝트 작업공간 이름은 `MyCryptoDiary`를 유지한다.
 
 | 블록 | 상태 |
 |---|---|
@@ -23,10 +23,10 @@
 | 2 `proxy.ts` + `ClerkProvider` | 완료 — `338e062` |
 | 3 로그인·회원가입 라우트 | 완료 — `3001f51`. `app/sign-{in,up}/[[...]]/page.tsx` |
 | 4 헤더 로그인 상태 | 완료 — `7e22168`. 가입·로그인·아바타 실동작 확인 |
-| **5 계좌 lazy create** | **진행 중 — 여기부터** |
-| 6 보호 라우트 | 미착수 |
+| 5 계좌 lazy create | 완료 — `ffcb94c`. Clerk ID 기반 `users`·`accounts` 멱등 생성, Neon 실데이터·재호출 확인 |
+| 6 보호 라우트 | 완료 — `6f47e54`. Route Group 공통 layout으로 홈·인증 화면 외 UI 보호 |
 
-**블록 5에서 하던 것**: `src/entities/account/api/getMakeAccount.ts`(미커밋). `auth()`로 `userId`까지 꺼낸 상태이고, 그다음이 비어 있다.
+**D3 다음 작업**: D4 거래 엔진 ① 매수. Server Actions, DB 트랜잭션, 신뢰 경계, 입력 검증을 다룬다.
 
 ```
 목표: 로그인한 유저의 계좌를 가져오되 없으면 만들어서 준다.
