@@ -1,3 +1,4 @@
+import { Show, SignInButton, UserButton } from '@clerk/nextjs';
 import Link from 'next/link';
 
 const menus = [
@@ -33,6 +34,18 @@ export default function TopNav() {
         <div className="text-accent font-bold">/</div>
         <div className="text-text-tertiary">눌러 검색하세요</div>
       </div>
+      <Show
+        fallback={
+          <div>
+            <SignInButton />
+          </div>
+        }
+        when="signed-in"
+      >
+        <div>
+          <UserButton />
+        </div>
+      </Show>
     </header>
   );
 }

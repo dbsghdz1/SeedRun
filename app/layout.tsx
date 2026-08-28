@@ -1,12 +1,6 @@
 import type { Metadata } from 'next';
 import { pretendard } from '@/_app/fonts';
-import {
-  ClerkProvider,
-  Show,
-  SignInButton,
-  SignUpButton,
-  UserButton,
-} from '@clerk/nextjs';
+import { ClerkProvider } from '@clerk/nextjs';
 import '@/_app/globals.css';
 
 export const metadata: Metadata = {
