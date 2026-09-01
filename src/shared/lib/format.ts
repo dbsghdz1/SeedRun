@@ -1,4 +1,4 @@
-export function formatKRW(price: number): string {
+export function formatKRW(price: bigint): string {
   return price.toLocaleString('ko-KR') + '원';
 }
 
@@ -7,13 +7,15 @@ export function formatPercent(rate: number): string {
   return sign + (rate * 100).toFixed(2).toString() + '%';
 }
 
-export function formatTradeVolume(amount: number): string {
-  if (amount >= 1e12) {
-    return (amount / 1e12).toFixed(1) + '조';
+export function formatTradeVolume(amount: bigint): string {
+  if (amount >= 1_000_000_000_000n) {
+    return amount / 1_000_000_000_000n + '조';
   }
 
-  if (amount >= 1e8) {
-    return (amount / 1e8).toFixed(0) + '억';
+  if (amount >= 100_000_000n) {
+    const value = amount / 10_000_000n;
+
+    return value / 10n + '.' + (value % 10n) + '억';
   }
 
   return formatKRW(amount);

@@ -1,8 +1,8 @@
 export type Coin = {
   market: string;
-  price: number;
+  price: bigint;
   koreanName: string;
   changeRate: number;
-  changePrice: number;
-  tradeValue24h: number;
+  changePrice: bigint;
+  tradeValue24h: bigint;
 };
