@@ -4,5 +4,5 @@ export type Coin = {
   koreanName: string;
   changeRate: number;
   changePrice: bigint;
-  tradeValue24h: bigint;
+  tradeValue24h: number;
 };
