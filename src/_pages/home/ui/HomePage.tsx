@@ -11,7 +11,7 @@ import { getOrCreateAccount } from '@/entities/account';
 import { buy } from '@/features/buy-coin';
 
 export default async function HomePage() {
-  await buy('home', 'page');
+  await buy('KRW-BTC', '0.001');
   await getOrCreateAccount();
   return (
     <main className="min-h-screen">
