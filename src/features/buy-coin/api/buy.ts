@@ -3,6 +3,7 @@ import { auth } from '@clerk/nextjs/server';
 import { getTickers } from '@/shared/api';
 import { toScaleBigInt } from '@/shared/lib';
 import { calculateFee, calculateOrderAmount } from '@/entities/order';
+import { getOrCreateAccount } from '@/entities/account';
 
 export async function buy(market: string, quantity: string) {
   const { userId } = await auth();
@@ -15,9 +16,14 @@ export async function buy(market: string, quantity: string) {
   );
   const fee = calculateFee(amount);
 
-  console.log(userId);
-  console.log(market);
-  console.log(quantity);
-  console.log(amount);
-  console.log(fee);
+  const account = await getOrCreateAccount();
+  if (!account) {
+    return { ok: false, message: '계좌 오류' };
+  }
+
+  if (account.cashKrw < amount + fee) {
+    return { ok: false, message: '잔액이 부족합니다.' };
+  }
+
+  return { ok: true, message: '거래가 성공했습니다.' };
 }
