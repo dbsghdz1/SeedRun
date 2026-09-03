@@ -8,8 +8,10 @@ import { AccountSummaryCard } from '@/widgets/account-summary';
 import { WatchlistCard } from '@/widgets/watchlist';
 import { DiaryDigestCard } from '@/widgets/diary-digest';
 import { getOrCreateAccount } from '@/entities/account';
+import { buy } from '@/features/buy-coin';
 
 export default async function HomePage() {
+  await buy('home', 'page');
   await getOrCreateAccount();
   return (
     <main className="min-h-screen">
