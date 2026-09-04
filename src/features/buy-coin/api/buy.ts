@@ -1,5 +1,5 @@
 'use server';
-import { auth } from '@clerk/nextjs/server';
+import { revalidatePath } from 'next/cache';
 import { getTickers } from '@/shared/api';
 import { toScaleBigInt, fromScaleBigInt } from '@/shared/lib';
 import { calculateFee, calculateOrderAmount } from '@/entities/order';
@@ -10,27 +10,37 @@ import { and, eq, sql } from 'drizzle-orm';
 
 const SCALE = 8;
 
+// 소수점 아래 SCALE자리까지의 양수. 폼에서 오는 값은 무엇이든 올 수 있으므로 모양부터 막는다.
+const QUANTITY_PATTERN = /^\d+(\.\d{1,8})?$/;
+
 export async function buy(market: string, quantity: string) {
-  const { userId } = await auth();
+  if (!QUANTITY_PATTERN.test(quantity)) {
+    return { ok: false, message: '수량은 소수점 8자리까지의 숫자여야 합니다.' };
+  }
+
+  const scaledQuantity = toScaleBigInt(quantity, SCALE);
+  if (scaledQuantity <= 0n) {
+    return { ok: false, message: '수량은 0보다 커야 합니다.' };
+  }
 
   const tickers = await getTickers([market]);
-  const scaledQuantity = toScaleBigInt(quantity, 8);
-  const amount = calculateOrderAmount(
-    BigInt(tickers[0].trade_price),
-    scaledQuantity,
-  );
+  if (tickers.length === 0) {
+    return { ok: false, message: '존재하지 않는 코인입니다.' };
+  }
+
+  const price = BigInt(tickers[0].trade_price);
+  const amount = calculateOrderAmount(price, scaledQuantity);
   const fee = calculateFee(amount);
 
   const account = await getOrCreateAccount();
   if (!account) {
-    return { ok: false, message: '계좌 오류' };
+    return { ok: false, message: '로그인이 필요합니다.' };
   }
 
   if (account.cashKrw < amount + fee) {
     return { ok: false, message: '잔액이 부족합니다.' };
   }
 
-  const price = BigInt(tickers[0].trade_price);
   const db = getDB();
 
   await db.transaction(async (tx) => {
@@ -89,6 +99,9 @@ export async function buy(market: string, quantity: string) {
       fee,
     });
   });
+
+  // 서버 컴포넌트가 들고 있는 계좌·보유 데이터를 다시 그리게 한다.
+  revalidatePath('/');
 
   return { ok: true, message: '거래가 성공했습니다.' };
 }

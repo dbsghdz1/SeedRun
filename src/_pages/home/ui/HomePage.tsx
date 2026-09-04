@@ -7,13 +7,9 @@ import { TrendingIndustryStrip } from '@/widgets/trending-industry';
 import { AccountSummaryCard } from '@/widgets/account-summary';
 import { WatchlistCard } from '@/widgets/watchlist';
 import { DiaryDigestCard } from '@/widgets/diary-digest';
-import { getOrCreateAccount } from '@/entities/account';
-import { buy } from '@/features/buy-coin';
+import { BuyForm } from '@/features/buy-coin';
 
-export default async function HomePage() {
-  const result = await buy('KRW-BTC', '0.0001');
-  console.log(result);
-  await getOrCreateAccount();
+export default function HomePage() {
   return (
     <main className="min-h-screen">
       <div className="mx-auto min-h-screen max-w-[1280px] px-16 py-4">
@@ -37,6 +33,10 @@ export default async function HomePage() {
         <section className="mt-5 grid grid-cols-[330px_354px_1fr] gap-4">
           <AccountSummaryCard />
           <WatchlistCard />
+          <BuyForm market="KRW-BTC" />
+        </section>
+
+        <section className="mt-5">
           <DiaryDigestCard />
         </section>
 
