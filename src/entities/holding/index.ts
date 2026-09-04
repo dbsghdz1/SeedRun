@@ -1,1 +1,1 @@
-export { calculateAvgBuyPrice } from './model/avgBuyPrice';
+export { calculateAvgBuyPrice } from './model/calculateAvgBuyPrice';
