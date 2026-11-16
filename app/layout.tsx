@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { pretendard } from '@/_app/fonts';
-import { ClerkProvider } from '@clerk/nextjs';
 import '@/_app/globals.css';
 
 export const metadata: Metadata = {
@@ -15,9 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${pretendard.variable} h-full antialiased`}>
-      <ClerkProvider>
-        <body className="min-h-full">{children}</body>
-      </ClerkProvider>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }
