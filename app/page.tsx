@@ -1,1 +1,3 @@
-export { HomePage as default } from '@/_pages/home';
+export default function Page() {
+  return <main>CoinPilot</main>;
+}
