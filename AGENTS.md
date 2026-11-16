@@ -13,29 +13,11 @@
 
 작업 전 읽을 것이 하나 더 있다: vault의 `프로젝트/개인/MyCryptoDiary/README.md`와 `학습 계획 2026-08-28.md`. **README에 이미 적힌 결정을 다시 논의하거나 뒤집지 않는다** — 뒤집으려면 근거를 대고 README부터 고친다.
 
-## 현재 상태 (2026-08-29 기준)
+## 현재 상태 (2026-11-17 기준)
 
-브랜치 `feat/clerk-auth`. **D3(인증) 6블록 완료.** 서비스 표시명은 `CoinPilot`로 확정했고, 저장소·프로젝트 작업공간 이름은 `MyCryptoDiary`를 유지한다.
+브랜치 `feat/coinpilot-rebuild`. 홍 결정으로 이전 구현 코드를 이 브랜치에서 지웠고 처음부터 다시 만든다. 남은 것은 설정 파일, `src/_app`(토큰과 폰트), `src/shared/db`(스키마, 클라이언트, seed), `drizzle/`이다. 이전 코드는 태그 `archive/pre-rebuild-2026-11-13`과 `main`에서 참고한다.
 
-| 블록 | 상태 |
-|---|---|
-| 1 Clerk 앱·키·패키지 | 완료 — `@clerk/nextjs@7.8.2`, `.env.local`에 키 4개 |
-| 2 `proxy.ts` + `ClerkProvider` | 완료 — `338e062` |
-| 3 로그인·회원가입 라우트 | 완료 — `3001f51`. `app/sign-{in,up}/[[...]]/page.tsx` |
-| 4 헤더 로그인 상태 | 완료 — `7e22168`. 가입·로그인·아바타 실동작 확인 |
-| 5 계좌 lazy create | 완료 — `ffcb94c`. Clerk ID 기반 `users`·`accounts` 멱등 생성, Neon 실데이터·재호출 확인 |
-| 6 보호 라우트 | 완료 — `6f47e54`. Route Group 공통 layout으로 홈·인증 화면 외 UI 보호 |
-
-**D3 다음 작업**: D4 거래 엔진 ① 매수. Server Actions, DB 트랜잭션, 신뢰 경계, 입력 검증을 다룬다.
-
-```
-목표: 로그인한 유저의 계좌를 가져오되 없으면 만들어서 준다.
-  auth()로 userId → 없으면 null
-  → users + accounts에 삽입(현금 1,000만 / 원금 1,000만)
-  → 조회해서 반환
-동시 호출로 계좌가 2개 생기지 않아야 한다. accounts.userId가 PK이므로
-"삽입하되 충돌 무시 → 조회" 순서가 안전하다. 선례: src/shared/db/seed.ts
-```
+구현 순서는 공통 화면 틀, 로그인, 거래소 목록과 시세, 시장가 매매, 내 자산, 랭킹, 대시보드 실제 데이터 연결이다. 날짜별 배치와 현재 진행은 vault README 현재 카드를 따른다.
 
 **이 프로젝트에서 이미 두 번 겪은 함정** — "빌드 통과·화면 정상"이 곧 "동작한다"가 아니다.
 - `db:seed`가 `client.ts`를 import하지 않아 드라이버 교체를 전혀 검증하지 못했다
