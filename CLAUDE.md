@@ -122,6 +122,8 @@ npm run lint:fsd  # steiger — FSD 계층 규칙 검사. 위반 0이 기본값
 
 새 구현의 디자인 기준은 [v0 Financial Dashboard](https://v0.app/templates/financial-dashboard-DuidKNEmCKf)다. 아래 토큰은 이전 디자인에서 온 것이라, 기준과 맞지 않는 토큰은 홍과 정해서 `globals.css`에서 고친다. 컴포넌트 안에서 값을 덮어쓰지 않는다.
 
+화면 시안은 `design/coinpilot.pen`(pen.dev)에 있다. 로그인, 대시보드, 거래소, 내 자산, 랭킹 5개 화면을 1440px로 그렸고 PNG는 `design/screens/`에 있다. 2026-11-17에 에이전트가 만든 초안이다. 시안의 `radius-card` 16과 `radius-control` 10, 글꼴 Inter(Pen에 Pretendard가 없어 대신 쓴 것)는 `globals.css`와 다르다. 홍이 정하기 전에는 토큰을 고치지 않는다.
+
 - 표면: `glass` (카드, radius 24px), `glass-pill` (네비 바 등, radius 28px)
 - 텍스트: `text-text-primary` / `text-text-secondary` / `text-text-tertiary`
 - **등락 색은 한국 관례** — `rise`는 **빨강**(#ff5b6b, 상승), `fall`은 **파랑**(#64a7ff, 하락). 서구권 관례로 뒤집지 말 것.
@@ -167,7 +169,8 @@ Prettier: 홑따옴표, 세미콜론 있음, 스페이스 2칸. 텍스트는 한
 
 ## 검증
 
-Claude in Chrome이 설치돼 있지 않다. 화면 확인은 사용자 육안 또는 Figma 스크린샷으로 한다.
-Figma: fileKey `HwlPMPo43BU1y0DXQtNlzx`, node `206:2`는 이전 구현의 홈 시안이다. 새 구현은 위 v0 템플릿이 기준이다.
+Claude in Chrome이 설치돼 있지 않다. 화면 확인은 사용자 육안으로 하고 `design/screens/`의 시안 PNG와 대조한다.
+`.pen` 파일은 Pen 앱에 문서가 열려 있을 때 pencil MCP로 읽고 고친다. 세션에 pencil 도구가 붙지 않았으면 `/mcp`로 다시 연결한다.
+Figma: fileKey `HwlPMPo43BU1y0DXQtNlzx`, node `206:2`는 이전 구현의 홈 시안이다. 새 구현은 위 v0 템플릿과 `design/coinpilot.pen` 시안이 기준이다.
 
 세션 중 주입되는 날짜 알림이 틀린 적이 있다. 날짜가 중요한 작업이면 `date`로 직접 확인할 것.
