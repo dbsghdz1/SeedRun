@@ -8,7 +8,7 @@ export default function AppShell({ children }: { children: ReactNode } ) {
       </div>
       <div className="flex-1 flex flex-col">
         <div className="border-b border-line-soft h-16">상단 바</div>
-        <div className="flex-1">{children}</div>
+        <div className="flex-1 overflow-y-auto p-6">{children}</div>
       </div>
     </div>
   )
