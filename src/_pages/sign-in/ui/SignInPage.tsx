@@ -1,6 +1,7 @@
 import { featureItemContent } from './signInPageContent';
 import FeatureIcon from './FeatureIcon';
 import type { FeatureIconName } from './FeatureIcon';
+import { SignIn } from '@clerk/nextjs';
 
 export default function SignInPage() {
   return (
@@ -34,7 +35,9 @@ export default function SignInPage() {
           실제 자산이 아닌 가상 원화로만 거래하며 현금으로 바꿀 수 없습니다.
         </div>
       </div>
-      <div className="w-140">하세요</div>
+      <div className="w-140 flex items-center justify-center">
+        <SignIn />
+      </div>
     </div>
   );
 }
