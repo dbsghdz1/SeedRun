@@ -1,4 +1,1 @@
-import { ExchangePage } from '@/_pages/exchange';
-export default function Page() {
-  return <ExchangePage />;
-}
+export { ExchangePage as default } from '@/_pages/exchange';
