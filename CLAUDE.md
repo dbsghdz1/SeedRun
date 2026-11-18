@@ -4,6 +4,8 @@
 
 2026-11-17부터 `feat/coinpilot-rebuild` 브랜치에서 이전 구현을 지우고 처음부터 다시 만든다. 이전 코드는 태그 `archive/pre-rebuild-2026-11-13`과 `main`에 있고 참고 자료로만 쓴다. 이번 범위는 로그인, 대시보드, 거래소, 내 자산, 랭킹의 5개 화면과 시장가 매수와 매도다. 지정가와 매매일기, 호가창은 이번 범위가 아니다.
 
+로그인 없이 보는 범위 (2026-11-17 홍 결정): 거래소와 랭킹은 로그인 없이 보인다. 대시보드와 내 자산, 주문(매수와 매도)에만 로그인이 필요하다. 첫 화면은 거래소다. 면접관이 가입 없이 실시간 시세와 차트를 바로 보게 하려는 것이다. 그래서 공통 화면 틀은 로그인 여부와 관계없이 보이고, 인증 판단은 틀 전체가 아니라 계정이 필요한 화면과 동작에서 한다.
+
 핵심 규칙: 랭킹은 자산 총액이 아니라 **수익률** = (평가액 − 총투입원금) / 총투입원금.
 광고 시청으로 받은 가상 원화는 `totalDeposited`에 가산해서 충전해도 수익률이 오르지 않게 한다.
 **현금화·유저간 양도 기능은 절대 넣지 않는다** (광고 보상형 정책 위반).
@@ -122,6 +124,8 @@ npm run lint:fsd  # steiger — FSD 계층 규칙 검사. 위반 0이 기본값
 
 새 구현의 디자인 기준은 [v0 Financial Dashboard](https://v0.app/templates/financial-dashboard-DuidKNEmCKf)다. 아래 토큰은 이전 디자인에서 온 것이라, 기준과 맞지 않는 토큰은 홍과 정해서 `globals.css`에서 고친다. 컴포넌트 안에서 값을 덮어쓰지 않는다.
 
+화면 시안은 `design/coinpilot.pen`(pen.dev)에 있다. 로그인, 대시보드, 거래소, 내 자산, 랭킹 5개 화면을 1440px로 그렸고 PNG는 `design/screens/`에 있다. 2026-11-17에 에이전트가 만든 초안이다. 시안의 `radius-card` 16과 `radius-control` 10, 글꼴 Inter(Pen에 Pretendard가 없어 대신 쓴 것)는 `globals.css`와 다르다. 홍이 정하기 전에는 토큰을 고치지 않는다.
+
 - 표면: `glass` (카드, radius 24px), `glass-pill` (네비 바 등, radius 28px)
 - 텍스트: `text-text-primary` / `text-text-secondary` / `text-text-tertiary`
 - **등락 색은 한국 관례** — `rise`는 **빨강**(#ff5b6b, 상승), `fall`은 **파랑**(#64a7ff, 하락). 서구권 관례로 뒤집지 말 것.
@@ -167,7 +171,8 @@ Prettier: 홑따옴표, 세미콜론 있음, 스페이스 2칸. 텍스트는 한
 
 ## 검증
 
-Claude in Chrome이 설치돼 있지 않다. 화면 확인은 사용자 육안 또는 Figma 스크린샷으로 한다.
-Figma: fileKey `HwlPMPo43BU1y0DXQtNlzx`, node `206:2`는 이전 구현의 홈 시안이다. 새 구현은 위 v0 템플릿이 기준이다.
+Claude in Chrome이 설치돼 있지 않다. 화면 확인은 사용자 육안으로 하고 `design/screens/`의 시안 PNG와 대조한다.
+`.pen` 파일은 Pen 앱에 문서가 열려 있을 때 pencil MCP로 읽고 고친다. 세션에 pencil 도구가 붙지 않았으면 `/mcp`로 다시 연결한다.
+Figma: fileKey `HwlPMPo43BU1y0DXQtNlzx`, node `206:2`는 이전 구현의 홈 시안이다. 새 구현은 위 v0 템플릿과 `design/coinpilot.pen` 시안이 기준이다.
 
 세션 중 주입되는 날짜 알림이 틀린 적이 있다. 날짜가 중요한 작업이면 `date`로 직접 확인할 것.
