@@ -36,7 +36,7 @@ export default function SignInPage() {
         </div>
       </div>
       <div className="w-140 flex items-center justify-center bg-surface-deep border-line-soft border-l">
-        <SignIn />
+        <SignIn withSignUp />
       </div>
     </div>
   );
