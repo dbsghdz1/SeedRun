@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import Link from 'next/link';
+import { Show, UserButton } from '@clerk/nextjs';
 
 export default function AppShell({ children }: { children: ReactNode }) {
   return (
@@ -11,7 +13,14 @@ export default function AppShell({ children }: { children: ReactNode }) {
           <div>내 자산</div>
           <div>랭킹</div>
         </nav>
-        <div className="mt-auto">로그인</div>
+        <div className="mt-auto">
+          <Show when="signed-out">
+            <Link href="/sign-in">로그인</Link>
+          </Show>
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
+        </div>
       </aside>
       <div className="flex-1 flex flex-col">
         <header className="border-b border-line-soft h-16 px-6 flex items-center">

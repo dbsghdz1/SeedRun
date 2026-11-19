@@ -23,6 +23,7 @@
 
   --radius-card: 24px;
   --radius-pill: 28px;
+  --radius-control: 10px;
 
   --font-sans: var(--font-pretendard), sans-serif;
 }

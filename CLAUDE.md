@@ -124,7 +124,7 @@ npm run lint:fsd  # steiger — FSD 계층 규칙 검사. 위반 0이 기본값
 
 새 구현의 디자인 기준은 [v0 Financial Dashboard](https://v0.app/templates/financial-dashboard-DuidKNEmCKf)다. 아래 토큰은 이전 디자인에서 온 것이라, 기준과 맞지 않는 토큰은 홍과 정해서 `globals.css`에서 고친다. 컴포넌트 안에서 값을 덮어쓰지 않는다.
 
-화면 시안은 `design/coinpilot.pen`(pen.dev)에 있다. 로그인, 대시보드, 거래소, 내 자산, 랭킹 5개 화면을 1440px로 그렸고 PNG는 `design/screens/`에 있다. 2026-11-17에 에이전트가 만든 초안이다. 시안의 `radius-card` 16과 `radius-control` 10, 글꼴 Inter(Pen에 Pretendard가 없어 대신 쓴 것)는 `globals.css`와 다르다. 홍이 정하기 전에는 토큰을 고치지 않는다.
+화면 시안은 `design/coinpilot.pen`(pen.dev)에 있다. 로그인, 대시보드, 거래소, 내 자산, 랭킹 5개 화면을 1440px로 그렸고 PNG는 `design/screens/`에 있다. 2026-11-17에 에이전트가 만든 초안이다. 시안의 `radius-card` 16과 글꼴 Inter(Pen에 Pretendard가 없어 대신 쓴 것)는 `globals.css`와 다르다. 홍이 정하기 전에는 토큰을 고치지 않는다. 시안의 `radius-control` 10은 2026-11-18 홍 결정으로 `globals.css`에 추가했다. 아이콘 배경이나 입력 칸 같은 작은 요소의 모서리에 `rounded-control`로 쓴다.
 
 - 표면: `glass` (카드, radius 24px), `glass-pill` (네비 바 등, radius 28px)
 - 텍스트: `text-text-primary` / `text-text-secondary` / `text-text-tertiary`
