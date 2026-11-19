@@ -1,0 +1,16 @@
+import { describe, it, expect } from 'vitest';
+import { calculateBuy } from './calculateBuy';
+
+describe('test', () => {
+  it('10만원 금액의 수수료를 구한다.', () => {
+    expect(calculateBuy(100_000n)).toBe(50n);
+  });
+
+  it('100만원 금액의 수수료를 구한다.', () => {
+    expect(calculateBuy(1_000_000n)).toBe(500n);
+  });
+
+  it('19,999원 금액의 수수료를 구한다.', () => {
+    expect(calculateBuy(19_999n)).toBe(9n);
+  });
+});
