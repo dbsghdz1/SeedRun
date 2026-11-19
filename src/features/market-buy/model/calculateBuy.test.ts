@@ -31,14 +31,18 @@ describe('calculateCost', () => {
 
 describe('calculateQuantity', () => {
   it('수량은 1억분의 1개 단위 정수로 돌려준다', () => {
-    expect(calculateQuantity(100_000n, 100_000_000n)).toBe(100_000n);
+    expect(calculateQuantity(100_000n, 10_000_000_000_000_000n)).toBe(100_000n);
   });
 
   it('100만원으로 5천만원짜리 코인을 사면 0.02개다', () => {
-    expect(calculateQuantity(1_000_000n, 50_000_000n)).toBe(2_000_000n);
+    expect(calculateQuantity(1_000_000n, 5_000_000_000_000_000n)).toBe(2_000_000n);
   });
 
   it('1억분의 1개보다 작은 끝수는 버린다', () => {
-    expect(calculateQuantity(10_000n, 30_000_000n)).toBe(33_333n);
+    expect(calculateQuantity(10_000n, 3_000_000_000_000_000n)).toBe(33_333n);
+  });
+
+  it('1원보다 싼 코인도 수량을 계산한다', () => {
+    expect(calculateQuantity(10_000n, 523_000n)).toBe(191_204_588_910_133n);
   });
 });
