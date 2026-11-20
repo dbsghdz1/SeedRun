@@ -1,0 +1,37 @@
+'use server';
+
+import { toScaledPrice, getCurrentPrice } from '@/entities/market';
+import { auth } from '@clerk/nextjs/server';
+import {
+  calculateCost,
+  calculateFee,
+  calculateQuantity,
+} from '../model/calculateBuy';
+
+// 업비트 원화 마켓 최소 주문 금액과 같게 둔다.
+const MIN_ORDER_AMOUNT = 5_000n;
+
+export async function buyMarket(formData: FormData) {
+  const { userId } = await auth();
+  const amountText = formData.get('amount');
+
+  if (!userId) return;
+  if (typeof amountText !== 'string') throw new Error('금액 string 아님 에러');
+
+  if (!/^\d+$/.test(amountText)) {
+    return { ok: false, message: '금액은 숫자로만 입력해 주세요' };
+  }
+  const userOrderAmount = BigInt(amountText);
+  if (userOrderAmount < MIN_ORDER_AMOUNT) {
+    return { ok: false, message: '최소 주문 금액은 5,000원입니다' };
+  }
+
+  const currentPrice = await getCurrentPrice();
+  const tradePrice = toScaledPrice(currentPrice[0].trade_price);
+
+  const cost = calculateCost(userOrderAmount);
+  const fee = calculateFee(userOrderAmount);
+  const quantity = calculateQuantity(userOrderAmount, tradePrice);
+
+  return { fee, cost, quantity };
+}
