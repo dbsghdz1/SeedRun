@@ -4,3 +4,8 @@ export function toDecimalString(value: bigint): string {
 
   return slicedDigits;
 }
+
+export function fromDecimalString(decimal: string): bigint {
+  const replacedDecimal = decimal.replaceAll('.', '');
+  return BigInt(replacedDecimal);
+}
