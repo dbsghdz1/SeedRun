@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { calculateFee, calculateCost, calculateQuantity } from './calculateBuy';
+import {
+  calculateFee,
+  calculateCost,
+  calculateQuantity,
+  calculateAvgPrice,
+} from './calculateBuy';
 
 describe('calculateFee', () => {
   it('10만원 금액의 수수료를 구한다.', () => {
@@ -35,7 +40,9 @@ describe('calculateQuantity', () => {
   });
 
   it('100만원으로 5천만원짜리 코인을 사면 0.02개다', () => {
-    expect(calculateQuantity(1_000_000n, 5_000_000_000_000_000n)).toBe(2_000_000n);
+    expect(calculateQuantity(1_000_000n, 5_000_000_000_000_000n)).toBe(
+      2_000_000n,
+    );
   });
 
   it('1억분의 1개보다 작은 끝수는 버린다', () => {
@@ -44,5 +51,24 @@ describe('calculateQuantity', () => {
 
   it('1원보다 싼 코인도 수량을 계산한다', () => {
     expect(calculateQuantity(10_000n, 523_000n)).toBe(191_204_588_910_133n);
+  });
+});
+
+describe('calculateAvgPrice', () => {
+  it('가진 금액과 산 금액을 합쳐 수량 전체로 나눈다', () => {
+    expect(
+      calculateAvgPrice(
+        100_000n,
+        10_000_000_000_000_000n,
+        100_000n,
+        12_000_000_000_000_000n,
+      ),
+    ).toBe(11_000_000_000_000_000n);
+  });
+
+  it('처음 사면 산 가격이 그대로 평균단가가 된다', () => {
+    expect(calculateAvgPrice(0n, 0n, 100_000n, 10_000_000_000_000_000n)).toBe(
+      10_000_000_000_000_000n,
+    );
   });
 });

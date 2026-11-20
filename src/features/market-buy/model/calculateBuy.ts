@@ -15,3 +15,15 @@ const QUANTITY_SCALE = 100_000_000n;
 export function calculateQuantity(amount: bigint, price: bigint): bigint {
   return (amount * QUANTITY_SCALE * QUANTITY_SCALE) / price;
 }
+
+export function calculateAvgPrice(
+  heldQuantity: bigint,
+  heldAvgPrice: bigint,
+  buyQuantity: bigint,
+  buyPrice: bigint,
+): bigint {
+  const totalQuantity = heldQuantity + buyQuantity;
+  const totalPrice = heldQuantity * heldAvgPrice + buyQuantity * buyPrice;
+
+  return totalPrice / totalQuantity;
+}
