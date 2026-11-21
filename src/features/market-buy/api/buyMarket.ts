@@ -8,6 +8,7 @@ import {
   calculateQuantity,
 } from '../model/calculateBuy';
 import { placeBuyOrder } from './placeBuyOrder';
+import { refresh } from 'next/cache';
 
 const MIN_ORDER_AMOUNT = 5_000n;
 
@@ -48,5 +49,6 @@ export async function buyMarket(_prevState: unknown, formData: FormData) {
     return { ok: false, message: '잔액이 부족합니다' };
   }
 
+  refresh();
   return { ok: true };
 }
