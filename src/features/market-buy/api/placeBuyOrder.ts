@@ -71,8 +71,8 @@ export async function placeBuyOrder({
       side: 'BUY',
       quantity: toDecimalString(quantity),
       price: toDecimalString(price),
-      amount: amount,
-      fee: fee,
+      amount,
+      fee,
     });
     return true;
   });
