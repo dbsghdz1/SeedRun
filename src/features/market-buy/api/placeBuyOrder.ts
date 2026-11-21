@@ -1,7 +1,8 @@
 import 'server-only';
 import { accounts, getDB, holdings } from '@/shared/db';
 import { and, eq, gte, sql } from 'drizzle-orm';
-import { toDecimalString } from '@/shared/lib/decimal';
+import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
+import { calculateAvgPrice } from '../model/calculateBuy';
 
 type PlaceBuyOrderInput = {
   userId: string;
@@ -44,6 +45,24 @@ export async function placeBuyOrder({
         quantity: toDecimalString(quantity),
         avgBuyPrice: toDecimalString(price),
       });
+    } else {
+      const heldQuantity = fromDecimalString(holding.quantity);
+      const heldAvgPrice = fromDecimalString(holding.avgBuyPrice);
+      const newQuantity = heldQuantity + quantity;
+      const newAvgPrice = calculateAvgPrice(
+        heldQuantity,
+        heldAvgPrice,
+        quantity,
+        price,
+      );
+
+      await tx
+        .update(holdings)
+        .set({
+          quantity: toDecimalString(newQuantity),
+          avgBuyPrice: toDecimalString(newAvgPrice),
+        })
+        .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
     }
     return true;
   });
