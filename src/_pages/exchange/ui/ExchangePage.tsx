@@ -1,9 +1,15 @@
 import { BuyForm } from '@/features/market-buy';
+import { getKrwMarkets } from '@/entities/market';
 
-export default function ExchangePage() {
+export default async function ExchangePage() {
+  const krwMarkets = await getKrwMarkets();
   return (
     <div className="flex h-full gap-4">
-      <div className="w-72 glass">검색창</div>
+      <div className="w-72 glass">
+        {krwMarkets.map((item) => (
+          <div key={item.market}>{item.korean_name}</div>
+        ))}
+      </div>
       <div className="flex flex-1 flex-col gap-4">
         <div className="glass p-6">비트코인</div>
         <div className="flex-1 glass p-6">가격그래프</div>
