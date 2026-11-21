@@ -1,5 +1,5 @@
 import 'server-only';
-import { accounts, getDB, holdings } from '@/shared/db';
+import { accounts, getDB, holdings, orders } from '@/shared/db';
 import { and, eq, gte, sql } from 'drizzle-orm';
 import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
 import { calculateAvgPrice } from '../model/calculateBuy';
@@ -64,6 +64,16 @@ export async function placeBuyOrder({
         })
         .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
     }
+
+    await tx.insert(orders).values({
+      userId,
+      market,
+      side: 'BUY',
+      quantity: toDecimalString(quantity),
+      price: toDecimalString(price),
+      amount: amount,
+      fee: fee,
+    });
     return true;
   });
   return result;
