@@ -1,5 +1,5 @@
 import 'server-only';
-import { accounts, getDB } from '@/shared/db';
+import { accounts, getDB, holdings } from '@/shared/db';
 import { and, eq, gte, sql } from 'drizzle-orm';
 
 type PlaceBuyOrderInput = {
@@ -30,6 +30,11 @@ export async function placeBuyOrder({
       .returning();
 
     if (updatedAccounts.length === 0) return false;
+
+    const [holding] = await tx
+      .select()
+      .from(holdings)
+      .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
 
     return true;
   });
