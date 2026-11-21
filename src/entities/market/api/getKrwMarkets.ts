@@ -11,7 +11,7 @@ export async function getKrwMarkets(): Promise<KrwMarketData[]> {
   if (!res.ok) throw new Error(`요청 실패: ${res.statusText}`);
   const data: KrwMarketData[] = await res.json();
   const krwFilteredMarkets: KrwMarketData[] = data.filter((item) =>
-    item.market.includes('KRW'),
+    item.market.startsWith('KRW'),
   );
 
   return krwFilteredMarkets;
