@@ -5,7 +5,7 @@ export default async function ExchangePage() {
   const krwMarkets = await getKrwMarkets();
   return (
     <div className="flex h-full gap-4">
-      <div className="w-72 glass">
+      <div className="w-72 overflow-y-auto glass scrollbar-none">
         {krwMarkets.map((item) => (
           <div key={item.market}>{item.korean_name}</div>
         ))}
