@@ -1,6 +1,7 @@
 import 'server-only';
 import { accounts, getDB, holdings } from '@/shared/db';
 import { and, eq, gte, sql } from 'drizzle-orm';
+import { toDecimalString } from '@/shared/lib/decimal';
 
 type PlaceBuyOrderInput = {
   userId: string;
@@ -36,6 +37,14 @@ export async function placeBuyOrder({
       .from(holdings)
       .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
 
+    if (!holding) {
+      await tx.insert(holdings).values({
+        userId,
+        market,
+        quantity: toDecimalString(quantity),
+        avgBuyPrice: toDecimalString(price),
+      });
+    }
     return true;
   });
   return result;
