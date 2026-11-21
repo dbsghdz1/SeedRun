@@ -11,7 +11,7 @@ import { placeBuyOrder } from './placeBuyOrder';
 
 const MIN_ORDER_AMOUNT = 5_000n;
 
-export async function buyMarket(formData: FormData) {
+export async function buyMarket(_prevState: unknown, formData: FormData) {
   const { userId } = await auth();
   const amountText = formData.get('amount');
 
