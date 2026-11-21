@@ -7,6 +7,7 @@ import {
   calculateFee,
   calculateQuantity,
 } from '../model/calculateBuy';
+import { placeBuyOrder } from './placeBuyOrder';
 
 // 업비트 원화 마켓 최소 주문 금액과 같게 둔다.
 const MIN_ORDER_AMOUNT = 5_000n;
@@ -33,5 +34,19 @@ export async function buyMarket(formData: FormData) {
   const fee = calculateFee(userOrderAmount);
   const quantity = calculateQuantity(userOrderAmount, tradePrice);
 
-  return { fee, cost, quantity };
+  const isPlaced = await placeBuyOrder({
+    userId,
+    market: currentPrice[0].market,
+    price: tradePrice,
+    amount: userOrderAmount,
+    fee,
+    cost,
+    quantity,
+  });
+
+  if (!isPlaced) {
+    return { ok: false, message: '잔액이 부족합니다.' };
+  }
+
+  return { ok: true };
 }
