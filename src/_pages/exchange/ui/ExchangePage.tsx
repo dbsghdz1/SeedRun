@@ -1,3 +1,12 @@
 export default function ExchangePage() {
-  return <div>거래소 화면</div>;
+  return (
+    <div className="flex h-full gap-4">
+      <div className="w-72 glass">검색창</div>
+      <div className="flex flex-1 flex-col gap-4">
+        <div className="glass p-6">비트코인</div>
+        <div className="flex-1 glass p-6">가격그래프</div>
+      </div>
+      <div className="w-80 glass self-start p-6">매수 매도 버튼 칸</div>
+    </div>
+  );
 }
