@@ -30,7 +30,7 @@ export default async function ExchangePage({
         <div className="flex-1 glass p-6">가격그래프</div>
       </div>
       <div className="w-80 glass self-start p-6">
-        <BuyForm />
+        <BuyForm market={selectedMarket} />
       </div>
     </div>
   );
