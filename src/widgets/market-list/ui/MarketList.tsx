@@ -22,7 +22,14 @@ export default function MarketList({ markets }: MarketListProps) {
           )
           .map((item) => (
             <Link key={item.market} href={`?market=${item.market}`}>
-              {item.korean_name}
+              <div>
+                <div className="text-sm text-text-primary font-bold">
+                  {item.korean_name}
+                </div>
+                <div className="text-xs text-text-tertiary">
+                  {item.market.replace('KRW-', '')}
+                </div>
+              </div>
             </Link>
           ))}
       </div>
