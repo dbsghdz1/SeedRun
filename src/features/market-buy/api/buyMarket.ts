@@ -15,6 +15,7 @@ const MIN_ORDER_AMOUNT = 5_000n;
 export async function buyMarket(_prevState: unknown, formData: FormData) {
   const { userId } = await auth();
   const amountText = formData.get('amount');
+  const marketText = formData.get('market');
 
   if (!userId) return;
   if (typeof amountText !== 'string') throw new Error('금액 string 아님 에러');
@@ -28,7 +29,9 @@ export async function buyMarket(_prevState: unknown, formData: FormData) {
     return { ok: false, message: '최소 주문 금액은 5,000원입니다' };
   }
 
-  const currentPrice = await getCurrentPrice();
+  if (typeof marketText !== 'string')
+    throw new Error('시장이 string이 아님 에러');
+  const currentPrice = await getCurrentPrice(marketText);
   const tradePrice = toScaledPrice(currentPrice[0].trade_price);
 
   const cost = calculateCost(userOrderAmount);
