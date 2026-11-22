@@ -16,7 +16,7 @@ export default async function ExchangePage({
         <MarketList markets={krwMarkets} />
       </div>
       <div className="flex flex-1 flex-col gap-4">
-        <div className="glass p-6">{market}</div>
+        <div className="glass p-6">{market ?? 'KRW-BTC'}</div>
         <div className="flex-1 glass p-6">가격그래프</div>
       </div>
       <div className="w-80 glass self-start p-6">
