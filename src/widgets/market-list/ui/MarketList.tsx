@@ -2,6 +2,7 @@
 
 import type { KrwMarketData } from '@/entities/market';
 import { useState } from 'react';
+import Link from 'next/link';
 
 type MarketListProps = {
   markets: KrwMarketData[];
@@ -20,7 +21,9 @@ export default function MarketList({ markets }: MarketListProps) {
               item.english_name.toLowerCase().includes(query.toLowerCase()),
           )
           .map((item) => (
-            <div key={item.market}>{item.korean_name}</div>
+            <Link key={item.market} href={`?market=${item.market}`}>
+              {item.korean_name}
+            </Link>
           ))}
       </div>
     </div>
