@@ -2,6 +2,7 @@ import { BuyForm } from '@/features/market-buy';
 import { getCurrentPrice, getKrwMarkets } from '@/entities/market';
 import type { KrwMarketData } from '@/entities/market';
 import { MarketList } from '@/widgets/market-list';
+import { MarketTicker } from '@/widgets/market-ticker';
 
 type ExchangePageProps = {
   searchParams: Promise<{ market?: string }>;
@@ -29,7 +30,10 @@ export default async function ExchangePage({
       <div className="flex flex-1 flex-col gap-4">
         <div className="glass p-6">
           {selectedMarket.korean_name}
-          <div>{`${coinPrice[0].trade_price.toLocaleString('ko-KR')} KRW`}</div>
+          <MarketTicker
+            market={selectedMarket.market}
+            initialPrice={coinPrice[0].trade_price}
+          />
         </div>
         <div className="flex-1 glass p-6">가격그래프</div>
       </div>
