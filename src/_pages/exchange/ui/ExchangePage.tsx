@@ -3,6 +3,7 @@ import { getCandles, getCurrentPrice, getKrwMarkets } from '@/entities/market';
 import type { KrwMarketData } from '@/entities/market';
 import { MarketList } from '@/widgets/market-list';
 import { MarketTicker } from '@/widgets/market-ticker';
+import { PriceChart } from '@/widgets/price-chart';
 
 type ExchangePageProps = {
   searchParams: Promise<{ market?: string }>;
@@ -36,7 +37,9 @@ export default async function ExchangePage({
             initialPrice={coinPrice[0].trade_price}
           />
         </div>
-        <div className="flex-1 glass p-6">{candles.length}</div>
+        <div className="flex-1 glass p-6">
+          <PriceChart candles={candles} />
+        </div>
       </div>
       <div className="w-80 glass self-start p-6">
         <BuyForm market={selectedMarket} />
