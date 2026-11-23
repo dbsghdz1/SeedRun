@@ -1,5 +1,5 @@
 import { BuyForm } from '@/features/market-buy';
-import { getKrwMarkets } from '@/entities/market';
+import { getCurrentPrice, getKrwMarkets } from '@/entities/market';
 import type { KrwMarketData } from '@/entities/market';
 import { MarketList } from '@/widgets/market-list';
 
@@ -20,13 +20,17 @@ export default async function ExchangePage({
   const krwMarkets = await getKrwMarkets();
   const selectedMarket =
     krwMarkets.find((item) => item.market === market) ?? DEFAULT_MARKET;
+  const coinPrice = await getCurrentPrice(selectedMarket.market);
   return (
     <div className="flex h-full gap-4">
       <div className="w-72 overflow-y-auto glass scrollbar-none">
         <MarketList markets={krwMarkets} />
       </div>
       <div className="flex flex-1 flex-col gap-4">
-        <div className="glass p-6">{selectedMarket.korean_name}</div>
+        <div className="glass p-6">
+          {selectedMarket.korean_name}
+          <div>{`${coinPrice[0].trade_price.toLocaleString('ko-KR')} KRW`}</div>
+        </div>
         <div className="flex-1 glass p-6">가격그래프</div>
       </div>
       <div className="w-80 glass self-start p-6">
