@@ -1,4 +1,4 @@
-export function calculateSell(amount: bigint, rate: bigint) {
-  const result = (amount * rate) / 100n;
+export function calculateSellQuantity(heldQuantity: bigint, rate: bigint) {
+  const result = (heldQuantity * rate) / 100n;
   return result;
 }
