@@ -1,5 +1,5 @@
 import { BuyForm } from '@/features/market-buy';
-import { getCurrentPrice, getKrwMarkets } from '@/entities/market';
+import { getCandles, getCurrentPrice, getKrwMarkets } from '@/entities/market';
 import type { KrwMarketData } from '@/entities/market';
 import { MarketList } from '@/widgets/market-list';
 import { MarketTicker } from '@/widgets/market-ticker';
@@ -22,6 +22,7 @@ export default async function ExchangePage({
   const selectedMarket =
     krwMarkets.find((item) => item.market === market) ?? DEFAULT_MARKET;
   const coinPrice = await getCurrentPrice(selectedMarket.market);
+  const candles = await getCandles(selectedMarket.market);
   return (
     <div className="flex h-full gap-4">
       <div className="w-72 overflow-y-auto glass scrollbar-none">
@@ -35,7 +36,7 @@ export default async function ExchangePage({
             initialPrice={coinPrice[0].trade_price}
           />
         </div>
-        <div className="flex-1 glass p-6">가격그래프</div>
+        <div className="flex-1 glass p-6">{candles.length}</div>
       </div>
       <div className="w-80 glass self-start p-6">
         <BuyForm market={selectedMarket} />
