@@ -1,8 +1,9 @@
 import 'server-only';
-import { accounts, getDB, holdings } from '@/shared/db';
+import { accounts, getDB, holdings, orders } from '@/shared/db';
 import { and, eq, sql } from 'drizzle-orm';
 import {
   calculateProceeds,
+  calculateRealizedPnl,
   calculateSellQuantity,
 } from '../model/calculateSell';
 import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
@@ -68,6 +69,22 @@ export async function placeSellOrder({
         })
         .where(eq(accounts.userId, userId));
     }
+
+    await tx.insert(orders).values({
+      userId,
+      market,
+      side: 'SELL',
+      quantity: toDecimalString(sellQuantity),
+      price: toDecimalString(price),
+      amount: proceeds,
+      fee,
+      realizedPnl: calculateRealizedPnl(
+        proceeds,
+        fee,
+        sellQuantity,
+        fromDecimalString(holding.avgBuyPrice),
+      ),
+    });
     return true;
   });
   return result;
