@@ -1,6 +1,8 @@
 import 'server-only';
 import { getDB, holdings } from '@/shared/db';
 import { and, eq } from 'drizzle-orm';
+import { calculateSellQuantity } from '../model/calculateSell';
+import { fromDecimalString } from '@/shared/lib/decimal';
 
 type PlaceSellOrderInput = {
   userId: string;
@@ -24,7 +26,16 @@ export async function placeSellOrder({
       .where(and(eq(holdings.userId, userId), eq(holdings.market, market)))
       .for('update');
 
-    if (!holding) return false;
+    if (!holding) {
+      return false;
+    }
+
+    const heldQuantity = fromDecimalString(holding.quantity);
+    const sellQuantity = calculateSellQuantity(heldQuantity, rate);
+
+    if (sellQuantity === 0n) {
+      return false;
+    }
     return true;
   });
   return result;
