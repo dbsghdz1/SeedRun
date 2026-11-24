@@ -1,8 +1,12 @@
 import 'server-only';
-import { getDB, holdings } from '@/shared/db';
-import { and, eq } from 'drizzle-orm';
-import { calculateSellQuantity } from '../model/calculateSell';
+import { accounts, getDB, holdings } from '@/shared/db';
+import { and, eq, sql } from 'drizzle-orm';
+import {
+  calculateProceeds,
+  calculateSellQuantity,
+} from '../model/calculateSell';
 import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
+import { calculateFee } from '@/entities/order';
 
 type PlaceSellOrderInput = {
   userId: string;
@@ -50,6 +54,19 @@ export async function placeSellOrder({
         .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
     } else {
       return false;
+    }
+
+    const proceeds = calculateProceeds(sellQuantity, price);
+    const fee = calculateFee(proceeds);
+    const netProceeds = proceeds - fee;
+
+    if (netProceeds !== 0n) {
+      await tx
+        .update(accounts)
+        .set({
+          cashKrw: sql`${accounts.cashKrw} + ${netProceeds}`,
+        })
+        .where(eq(accounts.userId, userId));
     }
     return true;
   });
