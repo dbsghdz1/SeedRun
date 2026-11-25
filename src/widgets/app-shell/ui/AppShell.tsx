@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Show, UserButton } from '@clerk/nextjs';
+import HeaderCash from './HeaderCash';
 
-export default function AppShell({ children }: { children: ReactNode }) {
+export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-screen">
       <aside className="bg-surface-deep border-r border-line-soft w-58 flex flex-col px-4 py-5 gap-6">
@@ -24,7 +24,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       </aside>
       <div className="flex-1 flex flex-col">
         <header className="border-b border-line-soft h-16 px-6 flex items-center">
-          상단 바
+          <HeaderCash />
         </header>
         <main className="flex-1 overflow-y-auto p-6">{children}</main>
       </div>
