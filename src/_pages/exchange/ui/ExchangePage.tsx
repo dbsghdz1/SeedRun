@@ -4,6 +4,7 @@ import type { KrwMarketData } from '@/entities/market';
 import { MarketList } from '@/widgets/market-list';
 import { MarketTicker } from '@/widgets/market-ticker';
 import { PriceChart } from '@/widgets/price-chart';
+import { SellForm } from '@/features/market-sell';
 
 type ExchangePageProps = {
   searchParams: Promise<{ market?: string }>;
@@ -43,6 +44,7 @@ export default async function ExchangePage({
       </div>
       <div className="w-80 glass self-start p-6">
         <BuyForm market={selectedMarket} />
+        <SellForm market={selectedMarket} />
       </div>
     </div>
   );
