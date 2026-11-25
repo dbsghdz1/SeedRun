@@ -2,11 +2,8 @@
 
 import { toScaledPrice, getCurrentPrice } from '@/entities/market';
 import { auth } from '@clerk/nextjs/server';
-import {
-  calculateCost,
-  calculateFee,
-  calculateQuantity,
-} from '../model/calculateBuy';
+import { calculateFee } from '@/entities/order';
+import { calculateCost, calculateQuantity } from '../model/calculateBuy';
 import { placeBuyOrder } from './placeBuyOrder';
 import { refresh } from 'next/cache';
 
