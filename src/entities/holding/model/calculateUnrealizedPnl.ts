@@ -9,7 +9,7 @@ export function calculateUnrealizedPnl({
   avgBuyPrice: bigint;
   currentPrice: bigint;
 }): bigint {
-  const sellPrice = toWonAmount(quantity, currentPrice);
-  const buyPrice = toWonAmount(quantity, avgBuyPrice);
-  return sellPrice - buyPrice;
+  const evaluationAmount = toWonAmount(quantity, currentPrice);
+  const buyAmount = toWonAmount(quantity, avgBuyPrice);
+  return evaluationAmount - buyAmount;
 }
