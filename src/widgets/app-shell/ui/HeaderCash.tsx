@@ -1,4 +1,6 @@
 import { getMyAccount } from '@/entities/account';
+import { formatWon } from '@/shared/lib/format';
+import { Icon } from '@/shared/ui/icon';
 
 export default async function HeaderCash() {
   const account = await getMyAccount();
@@ -7,5 +9,13 @@ export default async function HeaderCash() {
     return null;
   }
 
-  return <div>보유 현금 {account.cashKrw.toLocaleString()}원</div>;
+  return (
+    <div className="glass-pill flex h-10 items-center gap-2 px-4 text-sm">
+      <Icon name="wallet" className="size-4 text-text-tertiary" />
+      <span className="text-text-tertiary">보유 현금</span>
+      <span className="font-semibold tabular-nums">
+        {formatWon(account.cashKrw)}
+      </span>
+    </div>
+  );
 }
