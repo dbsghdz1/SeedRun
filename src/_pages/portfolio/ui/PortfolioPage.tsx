@@ -19,6 +19,7 @@ import {
 } from '@/shared/lib/format';
 import { toWonAmount } from '@/shared/lib/toWonAmount';
 import { auth } from '@clerk/nextjs/server';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 export default async function PortfolioPage() {
@@ -135,6 +136,9 @@ export default async function PortfolioPage() {
                 <th className="py-3 text-right font-normal">현재가</th>
                 <th className="py-3 text-right font-normal">평가금액</th>
                 <th className="py-3 text-right font-normal">평가손익</th>
+                <th className="py-3">
+                  <span className="sr-only">거래</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -165,6 +169,14 @@ export default async function PortfolioPage() {
                     <div className={`text-xs ${profitColor(row.returnRate)}`}>
                       {formatRate(row.returnRate)}
                     </div>
+                  </td>
+                  <td className="py-4 pl-6 text-right">
+                    <Link
+                      href={`/?market=${row.market}`}
+                      className="rounded-control border border-line px-3 py-1.5 text-text-secondary hover:text-text-primary"
+                    >
+                      거래
+                    </Link>
                   </td>
                 </tr>
               ))}
