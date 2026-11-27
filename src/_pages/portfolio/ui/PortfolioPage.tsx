@@ -1,0 +1,221 @@
+import { getMyAccount } from '@/entities/account';
+import {
+  calculateReturnRate,
+  calculateUnrealizedPnl,
+  getHoldings,
+  summarizePortfolio,
+} from '@/entities/holding';
+import {
+  getCurrentPrice,
+  getKrwMarkets,
+  toScaledPrice,
+} from '@/entities/market';
+import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
+import {
+  formatPrice,
+  formatRate,
+  formatSignedWon,
+  formatWon,
+} from '@/shared/lib/format';
+import { toWonAmount } from '@/shared/lib/toWonAmount';
+import { auth } from '@clerk/nextjs/server';
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+
+export default async function PortfolioPage() {
+  const { userId } = await auth();
+
+  if (!userId) {
+    redirect('/sign-in');
+  }
+  const account = await getMyAccount();
+  if (!account) {
+    redirect('/sign-in');
+  }
+  const holdings = await getHoldings(String(userId));
+
+  // 업비트는 없는 마켓이 하나라도 섞이면 요청 전체를 404로 거절한다.
+  // 그래서 지금 원화 마켓 목록에 있는 마켓만 시세를 묻는다.
+  const krwMarkets = await getKrwMarkets();
+  const listedMarkets = holdings
+    .map((holding) => holding.market)
+    .filter((market) => krwMarkets.some((item) => item.market === market));
+  const prices =
+    listedMarkets.length === 0
+      ? []
+      : await getCurrentPrice(listedMarkets.join(','));
+  const rows = holdings
+    .map((holding) => {
+      const ticker = prices.find((price) => price.market === holding.market);
+      if (!ticker) return null;
+      const quantity = fromDecimalString(holding.quantity);
+      const avgBuyPrice = fromDecimalString(holding.avgBuyPrice);
+      const currentPrice = toScaledPrice(ticker.trade_price);
+
+      const evaluationAmount = toWonAmount(quantity, currentPrice);
+      const buyAmount = toWonAmount(quantity, avgBuyPrice);
+      const pnl = calculateUnrealizedPnl({
+        quantity,
+        avgBuyPrice,
+        currentPrice,
+      });
+      const returnRate = calculateReturnRate({ pnl, buyAmount });
+      const koreanName =
+        krwMarkets.find((item) => item.market === holding.market)
+          ?.korean_name ?? holding.market;
+      return {
+        market: holding.market,
+        koreanName,
+        quantity,
+        avgBuyPrice,
+        currentPrice,
+        evaluationAmount,
+        buyAmount,
+        pnl,
+        returnRate,
+      };
+    })
+    .filter((row) => row !== null);
+
+  const {
+    totalBuyAmount,
+    totalEvaluationAmount,
+    totalPnl,
+    totalReturnRate,
+    totalAsset,
+  } = summarizePortfolio({ cashKrw: account.cashKrw, holdings: rows });
+
+  return (
+    <div className="flex flex-col gap-4">
+      <section className="glass flex items-center gap-8 p-6">
+        <div className="flex flex-col gap-2 border-r border-line-soft pr-8">
+          <span className="text-sm text-text-secondary">총 보유자산</span>
+          <strong className="text-3xl font-bold tabular-nums">
+            {formatWon(totalAsset)}
+          </strong>
+        </div>
+        <dl className="grid flex-1 grid-cols-5 gap-4">
+          <SummaryItem label="보유 현금" value={formatWon(account.cashKrw)} />
+          <SummaryItem label="총 매수금액" value={formatWon(totalBuyAmount)} />
+          <SummaryItem
+            label="총 평가금액"
+            value={formatWon(totalEvaluationAmount)}
+          />
+          <SummaryItem
+            label="평가손익"
+            value={formatSignedWon(totalPnl)}
+            colorClass={profitColor(totalPnl)}
+          />
+          <SummaryItem
+            label="평가 수익률"
+            value={formatRate(totalReturnRate)}
+            colorClass={profitColor(totalReturnRate)}
+          />
+        </dl>
+      </section>
+
+      <section className="glass p-6">
+        <h2 className="mb-4 flex items-baseline gap-2 text-lg font-semibold">
+          보유 코인
+          <span className="text-sm font-normal text-text-tertiary">
+            {rows.length}종목
+          </span>
+        </h2>
+
+        {rows.length === 0 ? (
+          <p className="py-10 text-center text-text-secondary">
+            보유한 코인이 없습니다
+          </p>
+        ) : (
+          <table className="w-full text-sm tabular-nums">
+            <thead className="text-text-tertiary">
+              <tr className="border-b border-line-soft">
+                <th className="py-3 text-left font-normal">코인</th>
+                <th className="py-3 text-right font-normal">보유수량</th>
+                <th className="py-3 text-right font-normal">평균 매수가</th>
+                <th className="py-3 text-right font-normal">현재가</th>
+                <th className="py-3 text-right font-normal">평가금액</th>
+                <th className="py-3 text-right font-normal">평가손익</th>
+                <th className="py-3">
+                  <span className="sr-only">거래</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.market} className="border-b border-line-soft">
+                  <td className="py-4">
+                    <div className="font-medium">{row.koreanName}</div>
+                    <div className="text-xs text-text-tertiary">
+                      {toPairLabel(row.market)}
+                    </div>
+                  </td>
+                  <td className="py-4 text-right">
+                    {toDecimalString(row.quantity)}
+                  </td>
+                  <td className="py-4 text-right">
+                    {formatPrice(row.avgBuyPrice)}
+                  </td>
+                  <td className="py-4 text-right">
+                    {formatPrice(row.currentPrice)}
+                  </td>
+                  <td className="py-4 text-right font-medium">
+                    {formatWon(row.evaluationAmount)}
+                  </td>
+                  <td className="py-4 text-right">
+                    <div className={profitColor(row.pnl)}>
+                      {formatSignedWon(row.pnl)}
+                    </div>
+                    <div className={`text-xs ${profitColor(row.returnRate)}`}>
+                      {formatRate(row.returnRate)}
+                    </div>
+                  </td>
+                  <td className="py-4 pl-6 text-right">
+                    <Link
+                      href={`/?market=${row.market}`}
+                      className="rounded-control border border-line px-3 py-1.5 text-text-secondary hover:text-text-primary"
+                    >
+                      거래
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+    </div>
+  );
+}
+
+// 등락 색은 한국 관례: 이익은 rise(빨강), 손해는 fall(파랑)
+function profitColor(value: bigint) {
+  if (value > 0n) return 'text-rise';
+  if (value < 0n) return 'text-fall';
+  return 'text-text-primary';
+}
+
+// 'KRW-BTC' → 'BTC/KRW'
+function toPairLabel(market: string) {
+  const [quote, base] = market.split('-');
+  return `${base}/${quote}`;
+}
+
+function SummaryItem({
+  label,
+  value,
+  colorClass = 'text-text-primary',
+}: {
+  label: string;
+  value: string;
+  colorClass?: string;
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <dt className="text-xs text-text-secondary">{label}</dt>
+      <dd className={`text-lg font-semibold tabular-nums ${colorClass}`}>
+        {value}
+      </dd>
+    </div>
+  );
+}

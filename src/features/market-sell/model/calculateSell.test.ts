@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  calculateProceeds,
-  calculateRealizedPnl,
-  calculateSellQuantity,
-} from './calculateSell';
+import { calculateRealizedPnl, calculateSellQuantity } from './calculateSell';
 
 const WON = 100_000_000n;
 
@@ -22,16 +18,6 @@ describe('calculateSellQuantity', () => {
 
   it('10%면 10분의 1을 팔고 끝수는 버린다', () => {
     expect(calculateSellQuantity(61_525n, 10n)).toBe(6_152n);
-  });
-});
-
-describe('calculateProceeds', () => {
-  it('0.001개를 1억 원에 팔면 10만 원이다', () => {
-    expect(calculateProceeds(100_000n, 100_000_000n * WON)).toBe(100_000n);
-  });
-
-  it('0.00061525개를 83,696,000원에 팔면 원 아래 끝수를 버린다', () => {
-    expect(calculateProceeds(61_525n, 83_696_000n * WON)).toBe(51_493n);
   });
 });
 

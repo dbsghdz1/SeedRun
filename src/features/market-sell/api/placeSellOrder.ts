@@ -2,12 +2,12 @@ import 'server-only';
 import { accounts, getDB, holdings, orders } from '@/shared/db';
 import { and, eq, sql } from 'drizzle-orm';
 import {
-  calculateProceeds,
   calculateRealizedPnl,
   calculateSellQuantity,
 } from '../model/calculateSell';
 import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
 import { calculateFee } from '@/entities/order';
+import { toWonAmount } from '@/shared/lib/toWonAmount';
 
 type PlaceSellOrderInput = {
   userId: string;
@@ -63,7 +63,7 @@ export async function placeSellOrder({
         throw new Error('too many sell quantity');
       }
 
-      const proceeds = calculateProceeds(sellQuantity, price);
+      const proceeds = toWonAmount(sellQuantity, price);
       const fee = calculateFee(proceeds);
       const netProceeds = proceeds - fee;
 

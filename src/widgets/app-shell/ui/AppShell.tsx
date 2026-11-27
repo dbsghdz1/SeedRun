@@ -9,8 +9,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div>CoinPilot</div>
         <nav>
           <div>대시보드</div>
-          <div>거래소</div>
-          <div>내 자산</div>
+          <div>
+            <Link href="/">거래소</Link>
+          </div>
+          <div>
+            <Link href="/portfolio">내 자산</Link>
+          </div>
           <div>랭킹</div>
         </nav>
         <div className="mt-auto">
