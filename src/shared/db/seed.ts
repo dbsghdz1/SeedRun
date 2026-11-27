@@ -55,13 +55,8 @@ const seedRankSnapshots: (typeof rankSnapshots.$inferInsert)[] = profiles.map(
 );
 
 async function seed() {
-  // FK 순서대로 넣어야 하고, 하나라도 실패하면 전부 되돌려야 하므로 한 트랜잭션이다.
-  // neon-http 드라이버는 여기서 에러를 던진다 — 이 seed가 곧 드라이버 검증이다.
   await db.transaction(async (tx) => {
     await tx.insert(users).values(seedUsers).onConflictDoNothing();
-
-    // 값이 바뀌면 재실행으로 수렴해야 하므로 덮어쓴다.
-    // excluded는 "충돌 때문에 못 들어간 그 행"을 가리키는 Postgres 예약 테이블이다.
     await tx
       .insert(accounts)
       .values(seedAccounts)
