@@ -3,6 +3,7 @@ import {
   calculateReturnRate,
   calculateUnrealizedPnl,
   getHoldings,
+  summarizePortfolio,
 } from '@/entities/holding';
 import {
   getCurrentPrice,
@@ -75,17 +76,13 @@ export default async function PortfolioPage() {
     })
     .filter((row) => row !== null);
 
-  const totalBuyAmount = rows.reduce((sum, row) => sum + row.buyAmount, 0n);
-  const totalEvaluationAmount = rows.reduce(
-    (sum, row) => sum + row.evaluationAmount,
-    0n,
-  );
-  const totalPnl = totalEvaluationAmount - totalBuyAmount;
-  const totalReturnRate = calculateReturnRate({
-    pnl: totalPnl,
-    buyAmount: totalBuyAmount,
-  });
-  const totalAsset = account.cashKrw + totalEvaluationAmount;
+  const {
+    totalBuyAmount,
+    totalEvaluationAmount,
+    totalPnl,
+    totalReturnRate,
+    totalAsset,
+  } = summarizePortfolio({ cashKrw: account.cashKrw, holdings: rows });
 
   return (
     <div className="flex flex-col gap-4">
