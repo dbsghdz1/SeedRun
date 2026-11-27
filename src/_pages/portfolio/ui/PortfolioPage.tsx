@@ -108,7 +108,7 @@ export default async function PortfolioPage() {
           <SummaryItem
             label="평가 수익률"
             value={formatRate(totalReturnRate)}
-            colorClass={profitColor(totalPnl)}
+            colorClass={profitColor(totalReturnRate)}
           />
         </dl>
       </section>
@@ -158,9 +158,13 @@ export default async function PortfolioPage() {
                   <td className="py-4 text-right font-medium">
                     {formatWon(row.evaluationAmount)}
                   </td>
-                  <td className={`py-4 text-right ${profitColor(row.pnl)}`}>
-                    <div>{formatSignedWon(row.pnl)}</div>
-                    <div className="text-xs">{formatRate(row.returnRate)}</div>
+                  <td className="py-4 text-right">
+                    <div className={profitColor(row.pnl)}>
+                      {formatSignedWon(row.pnl)}
+                    </div>
+                    <div className={`text-xs ${profitColor(row.returnRate)}`}>
+                      {formatRate(row.returnRate)}
+                    </div>
                   </td>
                 </tr>
               ))}
