@@ -32,10 +32,16 @@ export default async function PortfolioPage() {
   }
   const holdings = await getHoldings(String(userId));
 
-  const holdingMarkets = holdings.map((holding) => holding.market).join(',');
-  const prices =
-    holdings.length === 0 ? [] : await getCurrentPrice(holdingMarkets);
+  // 업비트는 없는 마켓이 하나라도 섞이면 요청 전체를 404로 거절한다.
+  // 그래서 지금 원화 마켓 목록에 있는 마켓만 시세를 묻는다.
   const krwMarkets = await getKrwMarkets();
+  const listedMarkets = holdings
+    .map((holding) => holding.market)
+    .filter((market) => krwMarkets.some((item) => item.market === market));
+  const prices =
+    listedMarkets.length === 0
+      ? []
+      : await getCurrentPrice(listedMarkets.join(','));
   const rows = holdings
     .map((holding) => {
       const ticker = prices.find((price) => price.market === holding.market);
