@@ -1,34 +1,34 @@
-import Link from 'next/link';
 import { Show, UserButton } from '@clerk/nextjs';
+import { Icon } from '@/shared/ui/icon';
 import HeaderCash from './HeaderCash';
+import NavMenu from './NavMenu';
+import PageHeading from './PageHeading';
+import SidebarUser from './SidebarUser';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-screen">
-      <aside className="bg-surface-deep border-r border-line-soft w-58 flex flex-col px-4 py-5 gap-6">
-        <div>CoinPilot</div>
-        <nav>
-          <div>대시보드</div>
-          <div>
-            <Link href="/">거래소</Link>
-          </div>
-          <div>
-            <Link href="/portfolio">내 자산</Link>
-          </div>
-          <div>랭킹</div>
-        </nav>
+      <aside className="flex w-58 shrink-0 flex-col gap-8 border-r border-line-soft bg-surface-deep px-4 py-5">
+        <div className="flex items-center gap-2.5 px-1">
+          <span className="flex size-8 items-center justify-center rounded-control bg-accent text-text-primary">
+            <Icon name="navigation" className="size-4" />
+          </span>
+          <span className="text-lg font-bold">CoinPilot</span>
+        </div>
+        <NavMenu />
         <div className="mt-auto">
-          <Show when="signed-out">
-            <Link href="/sign-in">로그인</Link>
-          </Show>
-          <Show when="signed-in">
-            <UserButton />
-          </Show>
+          <SidebarUser />
         </div>
       </aside>
-      <div className="flex-1 flex flex-col">
-        <header className="border-b border-line-soft h-16 px-6 flex items-center">
-          <HeaderCash />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-16 shrink-0 items-center justify-between border-b border-line-soft px-6">
+          <PageHeading />
+          <div className="flex items-center gap-3">
+            <HeaderCash />
+            <Show when="signed-in">
+              <UserButton />
+            </Show>
+          </div>
         </header>
         <main className="flex-1 overflow-y-auto p-6">{children}</main>
       </div>
