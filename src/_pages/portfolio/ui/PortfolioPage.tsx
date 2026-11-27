@@ -4,8 +4,18 @@ import {
   calculateUnrealizedPnl,
   getHoldings,
 } from '@/entities/holding';
-import { getCurrentPrice, toScaledPrice } from '@/entities/market';
-import { fromDecimalString } from '@/shared/lib/decimal';
+import {
+  getCurrentPrice,
+  getKrwMarkets,
+  toScaledPrice,
+} from '@/entities/market';
+import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
+import {
+  formatPrice,
+  formatRate,
+  formatSignedWon,
+  formatWon,
+} from '@/shared/lib/format/formatMoney';
 import { toWonAmount } from '@/shared/lib/toWonAmount';
 import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
@@ -18,13 +28,14 @@ export default async function PortfolioPage() {
   }
   const account = await getMyAccount();
   if (!account) {
-    return redirect('/sign-in');
+    redirect('/sign-in');
   }
   const holdings = await getHoldings(String(userId));
 
-  if (holdings.length === 0) return <div>보유한 코인이 없습니다</div>;
   const holdingMarkets = holdings.map((holding) => holding.market).join(',');
-  const prices = await getCurrentPrice(holdingMarkets);
+  const prices =
+    holdings.length === 0 ? [] : await getCurrentPrice(holdingMarkets);
+  const krwMarkets = await getKrwMarkets();
   const rows = holdings
     .map((holding) => {
       const ticker = prices.find((price) => price.market === holding.market);
@@ -41,8 +52,12 @@ export default async function PortfolioPage() {
         currentPrice,
       });
       const returnRate = calculateReturnRate({ pnl, buyAmount });
+      const koreanName =
+        krwMarkets.find((item) => item.market === holding.market)
+          ?.korean_name ?? holding.market;
       return {
         market: holding.market,
+        koreanName,
         quantity,
         avgBuyPrice,
         currentPrice,
@@ -64,8 +79,124 @@ export default async function PortfolioPage() {
     pnl: totalPnl,
     buyAmount: totalBuyAmount,
   });
-  console.log(rows);
-
   const totalAsset = account.cashKrw + totalEvaluationAmount;
-  return <div>내 자산</div>;
+
+  return (
+    <div className="flex flex-col gap-4">
+      <section className="glass flex items-center gap-8 p-6">
+        <div className="flex flex-col gap-2 border-r border-line-soft pr-8">
+          <span className="text-sm text-text-secondary">총 보유자산</span>
+          <strong className="text-3xl font-bold tabular-nums">
+            {formatWon(totalAsset)}
+          </strong>
+        </div>
+        <dl className="grid flex-1 grid-cols-5 gap-4">
+          <SummaryItem label="보유 현금" value={formatWon(account.cashKrw)} />
+          <SummaryItem label="총 매수금액" value={formatWon(totalBuyAmount)} />
+          <SummaryItem
+            label="총 평가금액"
+            value={formatWon(totalEvaluationAmount)}
+          />
+          <SummaryItem
+            label="평가손익"
+            value={formatSignedWon(totalPnl)}
+            colorClass={profitColor(totalPnl)}
+          />
+          <SummaryItem
+            label="평가 수익률"
+            value={formatRate(totalReturnRate)}
+            colorClass={profitColor(totalPnl)}
+          />
+        </dl>
+      </section>
+
+      <section className="glass p-6">
+        <h2 className="mb-4 flex items-baseline gap-2 text-lg font-semibold">
+          보유 코인
+          <span className="text-sm font-normal text-text-tertiary">
+            {rows.length}종목
+          </span>
+        </h2>
+
+        {rows.length === 0 ? (
+          <p className="py-10 text-center text-text-secondary">
+            보유한 코인이 없습니다
+          </p>
+        ) : (
+          <table className="w-full text-sm tabular-nums">
+            <thead className="text-text-tertiary">
+              <tr className="border-b border-line-soft">
+                <th className="py-3 text-left font-normal">코인</th>
+                <th className="py-3 text-right font-normal">보유수량</th>
+                <th className="py-3 text-right font-normal">평균 매수가</th>
+                <th className="py-3 text-right font-normal">현재가</th>
+                <th className="py-3 text-right font-normal">평가금액</th>
+                <th className="py-3 text-right font-normal">평가손익</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.market} className="border-b border-line-soft">
+                  <td className="py-4">
+                    <div className="font-medium">{row.koreanName}</div>
+                    <div className="text-xs text-text-tertiary">
+                      {toPairLabel(row.market)}
+                    </div>
+                  </td>
+                  <td className="py-4 text-right">
+                    {toDecimalString(row.quantity)}
+                  </td>
+                  <td className="py-4 text-right">
+                    {formatPrice(row.avgBuyPrice)}
+                  </td>
+                  <td className="py-4 text-right">
+                    {formatPrice(row.currentPrice)}
+                  </td>
+                  <td className="py-4 text-right font-medium">
+                    {formatWon(row.evaluationAmount)}
+                  </td>
+                  <td className={`py-4 text-right ${profitColor(row.pnl)}`}>
+                    <div>{formatSignedWon(row.pnl)}</div>
+                    <div className="text-xs">{formatRate(row.returnRate)}</div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+    </div>
+  );
+}
+
+// 등락 색은 한국 관례: 이익은 rise(빨강), 손해는 fall(파랑)
+function profitColor(value: bigint) {
+  if (value > 0n) return 'text-rise';
+  if (value < 0n) return 'text-fall';
+  return 'text-text-primary';
+}
+
+// 'KRW-BTC' → 'BTC/KRW'
+function toPairLabel(market: string) {
+  const [quote, base] = market.split('-');
+  return `${base}/${quote}`;
+}
+
+function SummaryItem({
+  label,
+  value,
+  colorClass = 'text-text-primary',
+}: {
+  label: string;
+  value: string;
+  colorClass?: string;
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <dt className="text-xs text-text-secondary">{label}</dt>
+      <dd className={`text-lg font-semibold tabular-nums ${colorClass}`}>
+        {value}
+      </dd>
+    </div>
+  );
 }
