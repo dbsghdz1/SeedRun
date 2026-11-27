@@ -15,7 +15,7 @@ import {
   formatRate,
   formatSignedWon,
   formatWon,
-} from '@/shared/lib/format/formatMoney';
+} from '@/shared/lib/format';
 import { toWonAmount } from '@/shared/lib/toWonAmount';
 import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
