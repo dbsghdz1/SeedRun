@@ -14,7 +14,9 @@ export async function buyMarket(_prevState: unknown, formData: FormData) {
   const amountText = formData.get('amount');
   const marketText = formData.get('market');
 
-  if (!userId) return;
+  if (!userId) {
+    return { ok: false, message: '로그인을 하지 않았습니다' };
+  }
   if (typeof amountText !== 'string') throw new Error('금액 string 아님 에러');
 
   if (!/^\d+$/.test(amountText)) {
