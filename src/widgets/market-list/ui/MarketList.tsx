@@ -1,37 +1,88 @@
 'use client';
 
-import type { KrwMarketData } from '@/entities/market';
+import type { KrwMarketData, Ticker } from '@/entities/market';
+import { CHANGE_TEXT_CLASS } from '@/entities/market';
+import { formatChangeRate, formatTickerPrice } from '@/shared/lib/format';
+import { Icon } from '@/shared/ui/icon';
 import { useState } from 'react';
 import Link from 'next/link';
 
 type MarketListProps = {
   markets: KrwMarketData[];
+  tickers: Record<string, Ticker>;
+  selectedMarket: string;
 };
 
-export default function MarketList({ markets }: MarketListProps) {
+const ROW = 'grid grid-cols-[1fr_7rem_4.5rem] items-center gap-2 px-4';
+const ROW_SELECTED = 'bg-line-soft';
+const ROW_IDLE = 'hover:bg-line-soft';
+
+export default function MarketList({
+  markets,
+  tickers,
+  selectedMarket,
+}: MarketListProps) {
   const [query, setQuery] = useState('');
+  const keyword = query.trim().toLowerCase();
+
+  const filtered = markets.filter(
+    (item) =>
+      item.korean_name.includes(query) ||
+      item.english_name.toLowerCase().includes(keyword) ||
+      item.market.toLowerCase().includes(keyword),
+  );
+
   return (
-    <div>
-      <input value={query} onChange={(e) => setQuery(e.target.value)} />
-      <div>
-        {markets
-          .filter(
-            (item) =>
-              item.korean_name.includes(query) ||
-              item.english_name.toLowerCase().includes(query.toLowerCase()),
-          )
-          .map((item) => (
-            <Link key={item.market} href={`?market=${item.market}`}>
-              <div>
-                <div className="text-sm text-text-primary font-bold">
+    <div className="flex h-full flex-col">
+      <label className="m-4 flex h-11 items-center gap-2 rounded-control border border-line px-3 text-text-tertiary">
+        <Icon name="search" className="size-4" />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="코인명 또는 심볼 검색"
+          className="w-full bg-transparent text-sm text-text-primary outline-none placeholder:text-text-tertiary"
+        />
+      </label>
+
+      <div
+        className={`${ROW} border-b border-line-soft pb-2 text-xs text-text-tertiary`}
+      >
+        <span>코인</span>
+        <span className="text-right">현재가</span>
+        <span className="text-right">전일 대비</span>
+      </div>
+
+      <div className="flex-1 overflow-y-auto scrollbar-none">
+        {filtered.map((item) => {
+          const ticker = tickers[item.market];
+          const isSelected = item.market === selectedMarket;
+          const colorClass = ticker
+            ? CHANGE_TEXT_CLASS[ticker.change]
+            : 'text-text-tertiary';
+
+          return (
+            <Link
+              key={item.market}
+              href={`?market=${item.market}`}
+              className={`${ROW} h-13 border-b border-line-soft ${isSelected ? ROW_SELECTED : ROW_IDLE}`}
+            >
+              <div className="min-w-0">
+                <div className="truncate text-sm font-semibold text-text-primary">
                   {item.korean_name}
                 </div>
                 <div className="text-xs text-text-tertiary">
                   {item.market.replace('KRW-', '')}
                 </div>
               </div>
+              <span className={`text-right text-sm tabular-nums ${colorClass}`}>
+                {ticker ? formatTickerPrice(ticker.trade_price) : '-'}
+              </span>
+              <span className={`text-right text-xs tabular-nums ${colorClass}`}>
+                {ticker ? formatChangeRate(ticker.signed_change_rate) : '-'}
+              </span>
             </Link>
-          ))}
+          );
+        })}
       </div>
     </div>
   );

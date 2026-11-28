@@ -23,19 +23,31 @@ export default async function ExchangePage({
   const krwMarkets = await getKrwMarkets();
   const selectedMarket =
     krwMarkets.find((item) => item.market === market) ?? DEFAULT_MARKET;
-  const coinPrice = await getCurrentPrice(selectedMarket.market);
+
+  // 원화 마켓 전체 시세를 요청 한 번으로 받아 목록과 선택 코인이 같이 쓴다
+  const allTickers = await getCurrentPrice(
+    krwMarkets.map((item) => item.market).join(','),
+  );
+  const tickers = Object.fromEntries(
+    allTickers.map((ticker) => [ticker.market, ticker]),
+  );
+  const selectedTicker = tickers[selectedMarket.market];
   const candles = await getCandles(selectedMarket.market);
   return (
     <div className="flex h-full gap-4">
-      <div className="w-72 overflow-y-auto glass scrollbar-none">
-        <MarketList markets={krwMarkets} />
+      <div className="w-72 shrink-0 overflow-hidden glass">
+        <MarketList
+          markets={krwMarkets}
+          tickers={tickers}
+          selectedMarket={selectedMarket.market}
+        />
       </div>
       <div className="flex flex-1 flex-col gap-4">
         <div className="glass p-6">
           {selectedMarket.korean_name}
           <MarketTicker
             market={selectedMarket.market}
-            initialPrice={coinPrice[0].trade_price}
+            initialPrice={selectedTicker.trade_price}
           />
         </div>
         <div className="flex-1 glass p-6">
