@@ -44,10 +44,11 @@ export default async function ExchangePage({
       </div>
       <div className="flex flex-1 flex-col gap-4">
         <div className="glass p-6">
-          {selectedMarket.korean_name}
+          {/* 코인을 바꾸면 key가 바뀌어 새 코인의 첫 값으로 다시 시작한다 */}
           <MarketTicker
-            market={selectedMarket.market}
-            initialPrice={selectedTicker.trade_price}
+            key={selectedMarket.market}
+            koreanName={selectedMarket.korean_name}
+            initialTicker={selectedTicker}
           />
         </div>
         <div className="flex-1 glass p-6">
