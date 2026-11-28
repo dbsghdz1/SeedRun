@@ -4,4 +4,4 @@ export {
   formatSignedWon,
   formatWon,
 } from './formatMoney';
-export { formatChangeRate, formatTickerPrice } from './formatTicker';
+export { formatChangeRate, formatEok, formatTickerPrice } from './formatTicker';
