@@ -13,7 +13,8 @@ type MarketListProps = {
   selectedMarket: string;
 };
 
-const ROW = 'grid grid-cols-[1fr_7rem_4.5rem] items-center gap-2 px-4';
+const ROW =
+  'grid grid-cols-[minmax(0,1fr)_auto_4.25rem] items-center gap-3 px-4';
 const ROW_SELECTED = 'bg-line-soft';
 const ROW_IDLE = 'hover:bg-line-soft';
 
