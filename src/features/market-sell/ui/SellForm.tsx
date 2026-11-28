@@ -1,32 +1,118 @@
 'use client';
 
-import { KrwMarketData } from '@/entities/market';
-import { useActionState } from 'react';
+import Link from 'next/link';
+import { useActionState, useState } from 'react';
+import type { KrwMarketData } from '@/entities/market';
+import { toScaledPrice } from '@/entities/market';
+import { calculateFee } from '@/entities/order';
+import { toDecimalString } from '@/shared/lib/decimal';
+import { formatTickerPrice, formatWon } from '@/shared/lib/format';
+import { toWonAmount } from '@/shared/lib/toWonAmount';
+import { Icon } from '@/shared/ui/icon';
+import { InfoRow } from '@/shared/ui/info-row';
 import { sellMarket } from '../api/sellMarket';
+import { calculateSellQuantity } from '../model/calculateSell';
 
 type SellFormProps = {
   market: KrwMarketData;
+  price: number;
+  heldQuantity: bigint | null; // 로그인하지 않았으면 null
 };
 
-export default function SellForm({ market }: SellFormProps) {
+const RATIOS = [
+  { label: '10%', rate: 10n },
+  { label: '25%', rate: 25n },
+  { label: '50%', rate: 50n },
+  { label: '최대', rate: 100n },
+];
+
+const RATIO_BASE = 'h-9 rounded-control border text-sm';
+const RATIO_SELECTED = 'border-fall bg-fall/15 font-semibold text-fall';
+const RATIO_IDLE = 'border-line text-text-secondary hover:text-text-primary';
+
+export default function SellForm({
+  market,
+  price,
+  heldQuantity,
+}: SellFormProps) {
   const [state, formAction, isPending] = useActionState(sellMarket, undefined);
+  const [rate, setRate] = useState(100n);
+
+  const symbol = market.market.replace('KRW-', '');
+  const held = heldQuantity ?? 0n;
+  const sellQuantity = calculateSellQuantity(held, rate);
+  const proceeds = toWonAmount(sellQuantity, toScaledPrice(price));
+  const fee = calculateFee(proceeds);
 
   return (
-    <form action={formAction}>
-      <button name="rate" value={10} disabled={isPending}>
-        10%
-      </button>
-      <button name="rate" value={25} disabled={isPending}>
-        25%
-      </button>
-      <button name="rate" value={50} disabled={isPending}>
-        50%
-      </button>
-      <button name="rate" value={100} disabled={isPending}>
-        100%
-      </button>
-      <input type="hidden" name="market" value={market.market}></input>
-      <div>{state?.ok ? '매도완료' : state?.message}</div>
+    <form action={formAction} className="flex flex-col gap-4">
+      <input type="hidden" name="market" value={market.market} />
+      <input type="hidden" name="rate" value={String(rate)} />
+
+      <div className="flex flex-col gap-2">
+        <InfoRow label="주문 유형" value="시장가" />
+        <InfoRow
+          label="보유 수량"
+          value={`${toDecimalString(held)} ${symbol}`}
+        />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <span className="text-sm font-semibold">매도 비율</span>
+        <div className="grid grid-cols-4 gap-2">
+          {RATIOS.map((ratio) => (
+            <button
+              key={ratio.label}
+              type="button"
+              onClick={() => setRate(ratio.rate)}
+              className={`${RATIO_BASE} ${ratio.rate === rate ? RATIO_SELECTED : RATIO_IDLE}`}
+            >
+              {ratio.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2 border-t border-line-soft pt-4">
+        <InfoRow label="예상 체결가" value={`${formatTickerPrice(price)}원`} />
+        <InfoRow
+          label="매도 수량"
+          value={`${toDecimalString(sellQuantity)} ${symbol}`}
+        />
+        <InfoRow label="수수료 (0.05%)" value={formatWon(fee)} />
+        <InfoRow
+          label="받을 금액"
+          value={formatWon(proceeds - fee)}
+          emphasize
+        />
+      </div>
+
+      {heldQuantity === null ? (
+        <Link
+          href="/sign-in"
+          className="flex h-12 items-center justify-center rounded-control bg-fall font-semibold text-text-primary"
+        >
+          로그인하고 주문하기
+        </Link>
+      ) : (
+        <button
+          disabled={isPending || sellQuantity === 0n}
+          className="h-12 rounded-control bg-fall font-semibold text-text-primary disabled:opacity-50"
+        >
+          {market.korean_name} 매도
+        </button>
+      )}
+
+      {state && (
+        <p className="text-center text-sm text-text-secondary">
+          {state.ok ? '매도가 체결되었습니다' : state.message}
+        </p>
+      )}
+
+      <p className="flex gap-1.5 text-xs text-text-tertiary">
+        <Icon name="info" className="mt-px size-3.5 shrink-0" />
+        시장가 주문은 주문 시점의 현재가로 바로 체결됩니다.
+      </p>
     </form>
   );
 }
