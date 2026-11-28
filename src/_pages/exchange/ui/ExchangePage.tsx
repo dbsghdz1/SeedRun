@@ -1,5 +1,10 @@
 import { BuyForm } from '@/features/market-buy';
-import { getCandles, getCurrentPrice, getKrwMarkets } from '@/entities/market';
+import {
+  getCandles,
+  getCurrentPrice,
+  getKrwMarkets,
+  toCandleRange,
+} from '@/entities/market';
 import type { KrwMarketData } from '@/entities/market';
 import { MarketList } from '@/widgets/market-list';
 import { MarketTicker } from '@/widgets/market-ticker';
@@ -7,7 +12,7 @@ import { PriceChart } from '@/widgets/price-chart';
 import { SellForm } from '@/features/market-sell';
 
 type ExchangePageProps = {
-  searchParams: Promise<{ market?: string }>;
+  searchParams: Promise<{ market?: string; range?: string }>;
 };
 
 const DEFAULT_MARKET: KrwMarketData = {
@@ -19,7 +24,8 @@ const DEFAULT_MARKET: KrwMarketData = {
 export default async function ExchangePage({
   searchParams,
 }: ExchangePageProps) {
-  const { market } = await searchParams;
+  const { market, range: rangeParam } = await searchParams;
+  const range = toCandleRange(rangeParam);
   const krwMarkets = await getKrwMarkets();
   const selectedMarket =
     krwMarkets.find((item) => item.market === market) ?? DEFAULT_MARKET;
@@ -32,7 +38,7 @@ export default async function ExchangePage({
     allTickers.map((ticker) => [ticker.market, ticker]),
   );
   const selectedTicker = tickers[selectedMarket.market];
-  const candles = await getCandles(selectedMarket.market);
+  const candles = await getCandles(selectedMarket.market, range);
   return (
     <div className="flex h-full gap-4">
       <div className="w-72 shrink-0 overflow-hidden glass">
@@ -51,8 +57,12 @@ export default async function ExchangePage({
             initialTicker={selectedTicker}
           />
         </div>
-        <div className="flex-1 glass p-6">
-          <PriceChart candles={candles} />
+        <div className="min-h-0 flex-1 glass p-6">
+          <PriceChart
+            candles={candles}
+            market={selectedMarket.market}
+            range={range}
+          />
         </div>
       </div>
       <div className="w-80 glass self-start p-6">
