@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 104 104">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a9eff" />
+      <stop offset="1" stop-color="#3f6fe0" />
+    </linearGradient>
+    <linearGradient id="soft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.14" />
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#dfe9ff" />
+    </linearGradient>
+    <linearGradient id="wick" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#dfe9ff" stop-opacity="0.45" />
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#132a6b" flood-opacity="0.45" />
+    </filter>
+  </defs>
+  <rect x="12" y="12" width="104" height="104" rx="30" fill="url(#tile)" />
+  <rect x="12" y="12" width="104" height="104" rx="30" fill="url(#soft)" />
+  <rect x="12.5" y="12.5" width="103" height="103" rx="29.5" fill="none" stroke="#fff" stroke-opacity="0.18" />
+  <g filter="url(#drop)">
+    <path d="M42 66 V96 M64 54 V90 M86 30 V78" stroke="url(#wick)" stroke-width="4" stroke-linecap="round" />
+    <rect x="34" y="72" width="16" height="18" rx="4" fill="url(#ink)" />
+    <rect x="56" y="58" width="16" height="24" rx="4" fill="url(#ink)" />
+    <rect x="78" y="38" width="16" height="32" rx="4" fill="#ff5b6b" />
+  </g>
+</svg>
