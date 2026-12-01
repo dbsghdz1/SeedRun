@@ -1,5 +1,5 @@
 import { Show, UserButton } from '@clerk/nextjs';
-import { Icon } from '@/shared/ui/icon';
+import Image from 'next/image';
 import HeaderCash from './HeaderCash';
 import NavMenu from './NavMenu';
 import PageHeading from './PageHeading';
@@ -12,7 +12,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="flex w-58 shrink-0 flex-col gap-8 border-r border-line-soft bg-surface-deep px-4 py-5">
         <div className="flex items-center gap-2.5 px-1">
           <span className="flex size-8 items-center justify-center rounded-control bg-accent text-text-primary">
-            <Icon name="navigation" className="size-4" />
+            <Image src="/logo.svg" width={32} height={32} alt="" />
           </span>
           <span className="text-lg font-bold">{APP_NAME}</span>
         </div>
