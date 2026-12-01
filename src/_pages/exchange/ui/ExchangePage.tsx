@@ -62,7 +62,7 @@ export default async function ExchangePage({
       <div className="w-72 shrink-0 overflow-hidden glass">
         <MarketList
           markets={sortedMarkets}
-          tickers={tickers}
+          initialTickers={tickers}
           selectedMarket={selectedMarket.market}
         />
       </div>

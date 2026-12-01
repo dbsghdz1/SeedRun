@@ -4,12 +4,12 @@ import type { KrwMarketData, Ticker } from '@/entities/market';
 import { CHANGE_TEXT_CLASS } from '@/entities/market';
 import { formatChangeRate, formatTickerPrice } from '@/shared/lib/format';
 import { Icon } from '@/shared/ui/icon';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 type MarketListProps = {
   markets: KrwMarketData[];
-  tickers: Record<string, Ticker>;
+  initialTickers: Record<string, Ticker>;
   selectedMarket: string;
 };
 
@@ -20,11 +20,46 @@ const ROW_IDLE = 'hover:bg-line-soft';
 
 export default function MarketList({
   markets,
-  tickers,
+  initialTickers,
   selectedMarket,
 }: MarketListProps) {
   const [query, setQuery] = useState('');
   const keyword = query.trim().toLowerCase();
+  const [tickers, setTickers] =
+    useState<Record<string, Ticker>>(initialTickers);
+  const codes = markets
+    .map((item) => item.market)
+    .toSorted()
+    .join(',');
+  useEffect(() => {
+    const socket = new WebSocket('wss://api.upbit.com/websocket/v1');
+
+    socket.onopen = () => {
+      socket.send(
+        JSON.stringify([
+          { ticket: crypto.randomUUID() },
+          { type: 'ticker', codes: codes.split(',') },
+        ]),
+      );
+    };
+
+    socket.onmessage = async (event) => {
+      const data = JSON.parse(await event.data.text());
+      const next: Ticker = {
+        market: data.code,
+        trade_price: data.trade_price,
+        change: data.change,
+        signed_change_rate: data.signed_change_rate,
+        signed_change_price: data.signed_change_price,
+        high_price: data.high_price,
+        low_price: data.low_price,
+        acc_trade_price_24h: data.acc_trade_price_24h,
+      };
+
+      setTickers((prev) => ({ ...prev, [data.code]: next }));
+    };
+    return () => socket.close();
+  }, [codes]);
 
   const filtered = markets.filter(
     (item) =>
