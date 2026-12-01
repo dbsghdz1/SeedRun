@@ -1,9 +1,28 @@
 export type IconName =
-  'navigation' | 'layout-grid' | 'chart-candlestick' | 'wallet' | 'trophy';
+  | 'navigation'
+  | 'layout-grid'
+  | 'chart-candlestick'
+  | 'wallet'
+  | 'trophy'
+  | 'search'
+  | 'info';
 
 // lucide 아이콘의 path를 옮겨 왔다 (https://lucide.dev, ISC)
 const shapes: Record<IconName, React.ReactNode> = {
   navigation: <polygon points="3 11 22 2 13 21 11 13 3 11" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
+    </>
+  ),
   'layout-grid': (
     <>
       <rect width="7" height="7" x="3" y="3" rx="1" />
