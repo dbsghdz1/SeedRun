@@ -2,12 +2,13 @@ import { featureItemContent } from './signInPageContent';
 import FeatureIcon from './FeatureIcon';
 import type { FeatureIconName } from './FeatureIcon';
 import { SignIn } from '@clerk/nextjs';
+import { APP_NAME } from '@/shared/config';
 
 export default function SignInPage() {
   return (
     <div className="flex h-screen">
       <div className="flex flex-col flex-1 justify-between p-16">
-        <div className="font-bold text-xl text-text-primary">CoinPilot</div>
+        <div className="font-bold text-xl text-text-primary">{APP_NAME}</div>
         <div className="flex flex-col gap-10">
           <div className="flex-col flex gap-4">
             <div className="font-bold text-5xl text-text-primary">

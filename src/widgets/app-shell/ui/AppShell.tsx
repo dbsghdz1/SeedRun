@@ -4,6 +4,7 @@ import HeaderCash from './HeaderCash';
 import NavMenu from './NavMenu';
 import PageHeading from './PageHeading';
 import SidebarUser from './SidebarUser';
+import { APP_NAME } from '@/shared/config';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
@@ -13,7 +14,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <span className="flex size-8 items-center justify-center rounded-control bg-accent text-text-primary">
             <Icon name="navigation" className="size-4" />
           </span>
-          <span className="text-lg font-bold">CoinPilot</span>
+          <span className="text-lg font-bold">{APP_NAME}</span>
         </div>
         <NavMenu />
         <div className="mt-auto">
