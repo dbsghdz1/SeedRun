@@ -18,6 +18,9 @@ const ROW =
 const ROW_SELECTED = 'bg-line-soft';
 const ROW_IDLE = 'hover:bg-line-soft';
 
+// 모은 시세를 화면에 반영하는 간격. 사람 눈에는 0.5초면 충분히 실시간처럼 보인다.
+const TICKER_FLUSH_MS = 500;
+
 export default function MarketList({
   markets,
   initialTickers,
@@ -63,7 +66,7 @@ export default function MarketList({
       const batch = pending;
       setTickers((prev) => ({ ...prev, ...batch }));
       pending = {};
-    }, 500);
+    }, TICKER_FLUSH_MS);
     return () => {
       socket.close();
       clearInterval(interval);
