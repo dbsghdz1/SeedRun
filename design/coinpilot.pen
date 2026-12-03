@@ -170,8 +170,7 @@
           "fill": "$text-tertiary",
           "content": "보조 설명",
           "fontFamily": "$font-sans",
-          "fontSize": 13,
-          "fontWeight": "normal"
+          "fontSize": 13
         }
       ]
     },
@@ -220,8 +219,7 @@
               "fill": "$text-tertiary",
               "content": "내 투자 현황을 한눈에",
               "fontFamily": "$font-sans",
-              "fontSize": 13,
-              "fontWeight": "normal"
+              "fontSize": 13
             }
           ]
         },
@@ -266,8 +264,7 @@
                   "fill": "$text-tertiary",
                   "content": "보유 현금",
                   "fontFamily": "$font-sans",
-                  "fontSize": 13,
-                  "fontWeight": "normal"
+                  "fontSize": 13
                 },
                 {
                   "type": "text",
@@ -708,8 +705,7 @@
                                   "fill": "$text-secondary",
                                   "content": "원금 10,000,000원 대비 +544,410원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             }
@@ -815,8 +811,7 @@
                                       "fill": "$text-secondary",
                                       "content": "BTC",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal"
+                                      "fontSize": 13
                                     },
                                     {
                                       "type": "text",
@@ -853,8 +848,7 @@
                                       "fill": "$text-secondary",
                                       "content": "ETH",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal"
+                                      "fontSize": 13
                                     },
                                     {
                                       "type": "text",
@@ -891,8 +885,7 @@
                                       "fill": "$text-secondary",
                                       "content": "XRP",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal"
+                                      "fontSize": 13
                                     },
                                     {
                                       "type": "text",
@@ -929,8 +922,7 @@
                                       "fill": "$text-secondary",
                                       "content": "SOL",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal"
+                                      "fontSize": 13
                                     },
                                     {
                                       "type": "text",
@@ -967,8 +959,7 @@
                                       "fill": "$text-secondary",
                                       "content": "KRW",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal"
+                                      "fontSize": 13
                                     },
                                     {
                                       "type": "text",
@@ -1270,8 +1261,7 @@
                                               "fill": "$text-tertiary",
                                               "content": "BTC/KRW",
                                               "fontFamily": "$font-sans",
-                                              "fontSize": 12,
-                                              "fontWeight": "normal"
+                                              "fontSize": 12
                                             }
                                           ]
                                         }
@@ -1406,8 +1396,7 @@
                                               "fill": "$text-tertiary",
                                               "content": "ETH/KRW",
                                               "fontFamily": "$font-sans",
-                                              "fontSize": 12,
-                                              "fontWeight": "normal"
+                                              "fontSize": 12
                                             }
                                           ]
                                         }
@@ -1542,8 +1531,7 @@
                                               "fill": "$text-tertiary",
                                               "content": "XRP/KRW",
                                               "fontFamily": "$font-sans",
-                                              "fontSize": 12,
-                                              "fontWeight": "normal"
+                                              "fontSize": 12
                                             }
                                           ]
                                         }
@@ -1678,8 +1666,7 @@
                                               "fill": "$text-tertiary",
                                               "content": "SOL/KRW",
                                               "fontFamily": "$font-sans",
-                                              "fontSize": 12,
-                                              "fontWeight": "normal"
+                                              "fontSize": 12
                                             }
                                           ]
                                         }
@@ -1880,8 +1867,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "11.17 14:32",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         }
                                       ]
                                     }
@@ -1912,8 +1898,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "2.5 SOL",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -1977,8 +1962,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "11.16 21:05",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         }
                                       ]
                                     }
@@ -2009,8 +1993,7 @@
                                       "fill": "$rise",
                                       "content": "실현손익 +182,400",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -2072,8 +2055,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "11.15 10:48",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         }
                                       ]
                                     }
@@ -2104,8 +2086,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "520 XRP",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -2167,8 +2148,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "11.14 19:20",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         }
                                       ]
                                     }
@@ -2199,8 +2179,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "0.42 ETH",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -2264,8 +2243,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "11.13 08:57",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         }
                                       ]
                                     }
@@ -2296,8 +2274,7 @@
                                       "fill": "$fall",
                                       "content": "실현손익 -36,000",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -2453,8 +2430,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "코인명 또는 심볼 검색",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -2584,8 +2560,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "BTC",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -2683,8 +2658,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "ETH",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -2782,8 +2756,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "XRP",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -2881,8 +2854,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "SOL",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -2980,8 +2952,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "DOGE",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -3079,8 +3050,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "ADA",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -3178,8 +3148,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "AVAX",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -3277,8 +3246,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "LINK",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -3376,8 +3344,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "DOT",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -3475,8 +3442,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "SUI",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -3574,8 +3540,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "TRX",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -3673,8 +3638,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "XLM",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -3772,8 +3736,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "NEAR",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 12,
-                                      "fontWeight": "normal"
+                                      "fontSize": 12
                                     }
                                   ]
                                 }
@@ -3886,8 +3849,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "BTC/KRW",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -3985,8 +3947,7 @@
                                           "fill": "$rise",
                                           "content": "전일 대비 +1,853,000",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 13,
-                                          "fontWeight": "normal"
+                                          "fontSize": 13
                                         }
                                       ]
                                     }
@@ -4012,8 +3973,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "고가",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         },
                                         {
                                           "type": "text",
@@ -4041,8 +4001,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "저가",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         },
                                         {
                                           "type": "text",
@@ -4070,8 +4029,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "거래대금 (24H)",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         },
                                         {
                                           "type": "text",
@@ -4361,8 +4319,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "152,000,000",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 11,
-                                      "fontWeight": "normal"
+                                      "fontSize": 11
                                     },
                                     {
                                       "type": "text",
@@ -4371,8 +4328,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "151,000,000",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 11,
-                                      "fontWeight": "normal"
+                                      "fontSize": 11
                                     },
                                     {
                                       "type": "text",
@@ -4381,8 +4337,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "150,000,000",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 11,
-                                      "fontWeight": "normal"
+                                      "fontSize": 11
                                     },
                                     {
                                       "type": "text",
@@ -4391,8 +4346,7 @@
                                       "fill": "$text-tertiary",
                                       "content": "149,000,000",
                                       "fontFamily": "$font-sans",
-                                      "fontSize": 11,
-                                      "fontWeight": "normal"
+                                      "fontSize": 11
                                     }
                                   ]
                                 }
@@ -4418,8 +4372,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "16:00",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 11,
-                                  "fontWeight": "normal"
+                                  "fontSize": 11
                                 },
                                 {
                                   "type": "text",
@@ -4428,8 +4381,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "20:00",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 11,
-                                  "fontWeight": "normal"
+                                  "fontSize": 11
                                 },
                                 {
                                   "type": "text",
@@ -4438,8 +4390,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "00:00",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 11,
-                                  "fontWeight": "normal"
+                                  "fontSize": 11
                                 },
                                 {
                                   "type": "text",
@@ -4448,8 +4399,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "04:00",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 11,
-                                  "fontWeight": "normal"
+                                  "fontSize": 11
                                 },
                                 {
                                   "type": "text",
@@ -4458,8 +4408,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "08:00",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 11,
-                                  "fontWeight": "normal"
+                                  "fontSize": 11
                                 },
                                 {
                                   "type": "text",
@@ -4468,8 +4417,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "12:00",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 11,
-                                  "fontWeight": "normal"
+                                  "fontSize": 11
                                 },
                                 {
                                   "type": "text",
@@ -4478,8 +4426,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "16:00",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 11,
-                                  "fontWeight": "normal"
+                                  "fontSize": 11
                                 }
                               ]
                             }
@@ -4582,8 +4529,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "주문 유형",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 },
                                 {
                                   "type": "text",
@@ -4612,8 +4558,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "주문 가능",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 },
                                 {
                                   "type": "text",
@@ -4642,8 +4587,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "보유 수량",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 },
                                 {
                                   "type": "text",
@@ -4713,8 +4657,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -4860,8 +4803,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "예상 체결가",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 },
                                 {
                                   "type": "text",
@@ -4890,8 +4832,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "예상 수량",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 },
                                 {
                                   "type": "text",
@@ -4920,8 +4861,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "수수료 (0.05%)",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 },
                                 {
                                   "type": "text",
@@ -4950,8 +4890,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "총 차감 금액",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 },
                                 {
                                   "type": "text",
@@ -5008,8 +4947,7 @@
                               "content": "시장가 주문은 주문 시점의 현재가로 즉시 체결됩니다.",
                               "lineHeight": 1.5,
                               "fontFamily": "$font-sans",
-                              "fontSize": 12,
-                              "fontWeight": "normal"
+                              "fontSize": 12
                             }
                           ]
                         }
@@ -5159,8 +5097,7 @@
                               "fill": "$text-tertiary",
                               "content": "보유 현금",
                               "fontFamily": "$font-sans",
-                              "fontSize": 13,
-                              "fontWeight": "normal"
+                              "fontSize": 13
                             },
                             {
                               "type": "text",
@@ -5189,8 +5126,7 @@
                               "fill": "$text-tertiary",
                               "content": "총 매수금액",
                               "fontFamily": "$font-sans",
-                              "fontSize": 13,
-                              "fontWeight": "normal"
+                              "fontSize": 13
                             },
                             {
                               "type": "text",
@@ -5219,8 +5155,7 @@
                               "fill": "$text-tertiary",
                               "content": "총 평가금액",
                               "fontFamily": "$font-sans",
-                              "fontSize": 13,
-                              "fontWeight": "normal"
+                              "fontSize": 13
                             },
                             {
                               "type": "text",
@@ -5249,8 +5184,7 @@
                               "fill": "$text-tertiary",
                               "content": "평가손익",
                               "fontFamily": "$font-sans",
-                              "fontSize": 13,
-                              "fontWeight": "normal"
+                              "fontSize": 13
                             },
                             {
                               "type": "text",
@@ -5279,8 +5213,7 @@
                               "fill": "$text-tertiary",
                               "content": "평가 수익률",
                               "fontFamily": "$font-sans",
-                              "fontSize": 13,
-                              "fontWeight": "normal"
+                              "fontSize": 13
                             },
                             {
                               "type": "text",
@@ -5339,8 +5272,7 @@
                           "fill": "$text-tertiary",
                           "content": "4종목",
                           "fontFamily": "$font-sans",
-                          "fontSize": 13,
-                          "fontWeight": "normal"
+                          "fontSize": 13
                         }
                       ]
                     },
@@ -5568,8 +5500,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "BTC/KRW",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         }
                                       ]
                                     }
@@ -5593,8 +5524,7 @@
                                   "fill": "$text-primary",
                                   "content": "0.03200000",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -5614,8 +5544,7 @@
                                   "fill": "$text-primary",
                                   "content": "142,500,000원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -5635,8 +5564,7 @@
                                   "fill": "$text-primary",
                                   "content": "151,280,000원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -5804,8 +5732,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "ETH/KRW",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         }
                                       ]
                                     }
@@ -5829,8 +5756,7 @@
                                   "fill": "$text-primary",
                                   "content": "0.42000000",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -5850,8 +5776,7 @@
                                   "fill": "$text-primary",
                                   "content": "5,120,000원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -5871,8 +5796,7 @@
                                   "fill": "$text-primary",
                                   "content": "4,936,000원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -6040,8 +5964,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "XRP/KRW",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         }
                                       ]
                                     }
@@ -6065,8 +5988,7 @@
                                   "fill": "$text-primary",
                                   "content": "520.00000000",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -6086,8 +6008,7 @@
                                   "fill": "$text-primary",
                                   "content": "3,150원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -6107,8 +6028,7 @@
                                   "fill": "$text-primary",
                                   "content": "3,412원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -6276,8 +6196,7 @@
                                           "fill": "$text-tertiary",
                                           "content": "SOL/KRW",
                                           "fontFamily": "$font-sans",
-                                          "fontSize": 12,
-                                          "fontWeight": "normal"
+                                          "fontSize": 12
                                         }
                                       ]
                                     }
@@ -6301,8 +6220,7 @@
                                   "fill": "$text-primary",
                                   "content": "2.50000000",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -6322,8 +6240,7 @@
                                   "fill": "$text-primary",
                                   "content": "268,000원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -6343,8 +6260,7 @@
                                   "fill": "$text-primary",
                                   "content": "281,500원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -6495,8 +6411,7 @@
                           "fill": "$text-tertiary",
                           "content": "최근 6건",
                           "fontFamily": "$font-sans",
-                          "fontSize": 13,
-                          "fontWeight": "normal"
+                          "fontSize": 13
                         }
                       ]
                     },
@@ -6708,8 +6623,7 @@
                                   "fill": "$text-secondary",
                                   "content": "2026.11.17 14:32",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -6739,8 +6653,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "SOL",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 12,
-                                  "fontWeight": "normal"
+                                  "fontSize": 12
                                 }
                               ]
                             },
@@ -6781,8 +6694,7 @@
                                   "fill": "$text-primary",
                                   "content": "268,000원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -6802,8 +6714,7 @@
                                   "fill": "$text-primary",
                                   "content": "2.50000000",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -6844,8 +6755,7 @@
                                   "fill": "$text-secondary",
                                   "content": "335원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -6865,8 +6775,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "-",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -6899,8 +6808,7 @@
                                   "fill": "$text-secondary",
                                   "content": "2026.11.16 21:05",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -6930,8 +6838,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "DOGE",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 12,
-                                  "fontWeight": "normal"
+                                  "fontSize": 12
                                 }
                               ]
                             },
@@ -6974,8 +6881,7 @@
                                   "fill": "$text-primary",
                                   "content": "412원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -6995,8 +6901,7 @@
                                   "fill": "$text-primary",
                                   "content": "3,000.00000000",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -7037,8 +6942,7 @@
                                   "fill": "$text-secondary",
                                   "content": "618원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -7092,8 +6996,7 @@
                                   "fill": "$text-secondary",
                                   "content": "2026.11.15 10:48",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -7123,8 +7026,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "XRP",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 12,
-                                  "fontWeight": "normal"
+                                  "fontSize": 12
                                 }
                               ]
                             },
@@ -7165,8 +7067,7 @@
                                   "fill": "$text-primary",
                                   "content": "3,150원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -7186,8 +7087,7 @@
                                   "fill": "$text-primary",
                                   "content": "520.00000000",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -7228,8 +7128,7 @@
                                   "fill": "$text-secondary",
                                   "content": "819원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -7249,8 +7148,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "-",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -7283,8 +7181,7 @@
                                   "fill": "$text-secondary",
                                   "content": "2026.11.14 19:20",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -7314,8 +7211,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "ETH",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 12,
-                                  "fontWeight": "normal"
+                                  "fontSize": 12
                                 }
                               ]
                             },
@@ -7356,8 +7252,7 @@
                                   "fill": "$text-primary",
                                   "content": "5,120,000원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -7377,8 +7272,7 @@
                                   "fill": "$text-primary",
                                   "content": "0.42000000",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -7419,8 +7313,7 @@
                                   "fill": "$text-secondary",
                                   "content": "1,076원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -7440,8 +7333,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "-",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -7474,8 +7366,7 @@
                                   "fill": "$text-secondary",
                                   "content": "2026.11.13 08:57",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -7505,8 +7396,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "ADA",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 12,
-                                  "fontWeight": "normal"
+                                  "fontSize": 12
                                 }
                               ]
                             },
@@ -7549,8 +7439,7 @@
                                   "fill": "$text-primary",
                                   "content": "1,085원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -7570,8 +7459,7 @@
                                   "fill": "$text-primary",
                                   "content": "1,200.00000000",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -7612,8 +7500,7 @@
                                   "fill": "$text-secondary",
                                   "content": "651원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -7667,8 +7554,7 @@
                                   "fill": "$text-secondary",
                                   "content": "2026.11.12 11:03",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -7698,8 +7584,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "BTC",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 12,
-                                  "fontWeight": "normal"
+                                  "fontSize": 12
                                 }
                               ]
                             },
@@ -7740,8 +7625,7 @@
                                   "fill": "$text-primary",
                                   "content": "142,500,000원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -7761,8 +7645,7 @@
                                   "fill": "$text-primary",
                                   "content": "0.03200000",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             },
@@ -7803,8 +7686,7 @@
                                   "fill": "$text-secondary",
                                   "content": "2,280원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 13,
-                                  "fontWeight": "normal"
+                                  "fontSize": 13
                                 }
                               ]
                             },
@@ -7824,8 +7706,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "-",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -7936,8 +7817,7 @@
                           "fill": "$text-secondary",
                           "content": "순위는 총자산이 아니라 수익률로 매깁니다. 충전한 금액은 원금에 더해집니다.",
                           "fontFamily": "$font-sans",
-                          "fontSize": 13,
-                          "fontWeight": "normal"
+                          "fontSize": 13
                         }
                       ]
                     },
@@ -7965,8 +7845,7 @@
                           "fill": "$text-secondary",
                           "content": "2026.11.17 16:00 기준",
                           "fontFamily": "$font-sans",
-                          "fontSize": 13,
-                          "fontWeight": "normal"
+                          "fontSize": 13
                         },
                         {
                           "type": "text",
@@ -7975,8 +7854,7 @@
                           "fill": "$text-tertiary",
                           "content": "10분마다 갱신",
                           "fontFamily": "$font-sans",
-                          "fontSize": 13,
-                          "fontWeight": "normal"
+                          "fontSize": 13
                         }
                       ]
                     }
@@ -8090,8 +7968,7 @@
                               "fill": "$text-secondary",
                               "content": "전체 1,284명 중 상위 2.1%",
                               "fontFamily": "$font-sans",
-                              "fontSize": 13,
-                              "fontWeight": "normal"
+                              "fontSize": 13
                             }
                           ]
                         }
@@ -8306,8 +8183,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "총자산",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 12,
-                                  "fontWeight": "normal"
+                                  "fontSize": 12
                                 },
                                 {
                                   "type": "text",
@@ -8456,8 +8332,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "총자산",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 12,
-                                  "fontWeight": "normal"
+                                  "fontSize": 12
                                 },
                                 {
                                   "type": "text",
@@ -8606,8 +8481,7 @@
                                   "fill": "$text-tertiary",
                                   "content": "총자산",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 12,
-                                  "fontWeight": "normal"
+                                  "fontSize": 12
                                 },
                                 {
                                   "type": "text",
@@ -8857,8 +8731,7 @@
                                   "fill": "$text-primary",
                                   "content": "12,118,000원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -8980,8 +8853,7 @@
                                   "fill": "$text-primary",
                                   "content": "11,864,200원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -9103,8 +8975,7 @@
                                   "fill": "$text-primary",
                                   "content": "17,296,500원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -9226,8 +9097,7 @@
                                   "fill": "$text-primary",
                                   "content": "11,207,300원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -9349,8 +9219,7 @@
                                   "fill": "$text-primary",
                                   "content": "10,985,600원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -9472,8 +9341,7 @@
                                   "fill": "$text-primary",
                                   "content": "10,812,400원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -9595,8 +9463,7 @@
                                   "fill": "$text-primary",
                                   "content": "10,733,100원",
                                   "fontFamily": "$font-sans",
-                                  "fontSize": 14,
-                                  "fontWeight": "normal"
+                                  "fontSize": 14
                                 }
                               ]
                             }
@@ -9710,8 +9577,7 @@
                       "fill": "$text-secondary",
                       "content": "실시간 업비트 시세로 사고팔고, 수익률로 순위를 겨뤄 보세요.",
                       "fontFamily": "$font-sans",
-                      "fontSize": 17,
-                      "fontWeight": "normal"
+                      "fontSize": 17
                     }
                   ]
                 },
@@ -9776,8 +9642,7 @@
                               "fill": "$text-tertiary",
                               "content": "처음 가입할 때 한 번 지급됩니다",
                               "fontFamily": "$font-sans",
-                              "fontSize": 14,
-                              "fontWeight": "normal"
+                              "fontSize": 14
                             }
                           ]
                         }
@@ -9837,8 +9702,7 @@
                               "fill": "$text-tertiary",
                               "content": "전체 코인을 검색하고 시장가로 주문합니다",
                               "fontFamily": "$font-sans",
-                              "fontSize": 14,
-                              "fontWeight": "normal"
+                              "fontSize": 14
                             }
                           ]
                         }
@@ -9898,8 +9762,7 @@
                               "fill": "$text-tertiary",
                               "content": "총자산이 아니라 원금 대비 수익률로 매깁니다",
                               "fontFamily": "$font-sans",
-                              "fontSize": 14,
-                              "fontWeight": "normal"
+                              "fontSize": 14
                             }
                           ]
                         }
@@ -9916,8 +9779,7 @@
               "fill": "$text-tertiary",
               "content": "실제 자산이 아닌 가상 원화로만 거래하며 현금으로 바꿀 수 없습니다.",
               "fontFamily": "$font-sans",
-              "fontSize": 13,
-              "fontWeight": "normal"
+              "fontSize": 13
             }
           ]
         },
@@ -9976,8 +9838,7 @@
                       "fill": "$text-secondary",
                       "content": "CoinPilot 계정으로 계속하세요",
                       "fontFamily": "$font-sans",
-                      "fontSize": 14,
-                      "fontWeight": "normal"
+                      "fontSize": 14
                     }
                   ]
                 },
@@ -10040,8 +9901,7 @@
                       "fill": "$text-tertiary",
                       "content": "또는",
                       "fontFamily": "$font-sans",
-                      "fontSize": 12,
-                      "fontWeight": "normal"
+                      "fontSize": 12
                     },
                     {
                       "type": "frame",
@@ -10095,8 +9955,7 @@
                           "fill": "$text-tertiary",
                           "content": "name@example.com",
                           "fontFamily": "$font-sans",
-                          "fontSize": 14,
-                          "fontWeight": "normal"
+                          "fontSize": 14
                         }
                       ]
                     }
@@ -10129,8 +9988,7 @@
                       "fill": "$text-tertiary",
                       "content": "계정이 없으신가요?",
                       "fontFamily": "$font-sans",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
+                      "fontSize": 13
                     },
                     {
                       "type": "text",
