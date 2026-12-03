@@ -18,7 +18,7 @@ const ROW =
 const ROW_SELECTED = 'bg-line-soft';
 const ROW_IDLE = 'hover:bg-line-soft';
 
-export default function MarketList({
+export function MarketList({
   markets,
   initialTickers,
   selectedMarket,
@@ -97,29 +97,47 @@ export default function MarketList({
             : 'text-text-tertiary';
 
           return (
-            <Link
+            <MarketRow
               key={item.market}
-              href={`?market=${item.market}`}
-              className={`${ROW} h-13 border-b border-line-soft ${isSelected ? ROW_SELECTED : ROW_IDLE}`}
-            >
-              <div className="min-w-0">
-                <div className="truncate text-sm font-semibold text-text-primary">
-                  {item.korean_name}
-                </div>
-                <div className="text-xs text-text-tertiary">
-                  {item.market.replace('KRW-', '')}
-                </div>
-              </div>
-              <span className={`text-right text-sm tabular-nums ${colorClass}`}>
-                {ticker ? formatTickerPrice(ticker.trade_price) : '-'}
-              </span>
-              <span className={`text-right text-xs tabular-nums ${colorClass}`}>
-                {ticker ? formatChangeRate(ticker.signed_change_rate) : '-'}
-              </span>
-            </Link>
+              item={item}
+              isSelected={isSelected}
+              colorClass={colorClass}
+              ticker={ticker}
+            />
           );
         })}
       </div>
     </div>
+  );
+}
+
+type MarketRowProps = {
+  item: KrwMarketData;
+  isSelected: boolean;
+  colorClass: string;
+  ticker?: Ticker;
+};
+
+function MarketRow({ item, isSelected, colorClass, ticker }: MarketRowProps) {
+  return (
+    <Link
+      href={`?market=${item.market}`}
+      className={`${ROW} h-13 border-b border-line-soft ${isSelected ? ROW_SELECTED : ROW_IDLE}`}
+    >
+      <div className="min-w-0">
+        <div className="truncate text-sm font-semibold text-text-primary">
+          {item.korean_name}
+        </div>
+        <div className="text-xs text-text-tertiary">
+          {item.market.replace('KRW-', '')}
+        </div>
+      </div>
+      <span className={`text-right text-sm tabular-nums ${colorClass}`}>
+        {ticker ? formatTickerPrice(ticker.trade_price) : '-'}
+      </span>
+      <span className={`text-right text-xs tabular-nums ${colorClass}`}>
+        {ticker ? formatChangeRate(ticker.signed_change_rate) : '-'}
+      </span>
+    </Link>
   );
 }
