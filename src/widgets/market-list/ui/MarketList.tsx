@@ -18,7 +18,7 @@ const ROW =
 const ROW_SELECTED = 'bg-line-soft';
 const ROW_IDLE = 'hover:bg-line-soft';
 
-export function MarketList({
+export default function MarketList({
   markets,
   initialTickers,
   selectedMarket,
