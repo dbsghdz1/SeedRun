@@ -7,9 +7,12 @@ import { Icon } from '@/shared/ui/icon';
 import { useState, useEffect, memo } from 'react';
 import Link from 'next/link';
 
+// 마켓 코드(KRW-BTC 등)별 시세
+type TickerMap = Record<string, Ticker>;
+
 type MarketListProps = {
   markets: KrwMarketData[];
-  initialTickers: Record<string, Ticker>;
+  initialTickers: TickerMap;
   selectedMarket: string;
 };
 
@@ -28,8 +31,7 @@ export default function MarketList({
 }: MarketListProps) {
   const [query, setQuery] = useState('');
   const keyword = query.trim().toLowerCase();
-  const [tickers, setTickers] =
-    useState<Record<string, Ticker>>(initialTickers);
+  const [tickers, setTickers] = useState<TickerMap>(initialTickers);
   const codes = markets
     .map((item) => item.market)
     .toSorted()
@@ -37,7 +39,7 @@ export default function MarketList({
   useEffect(() => {
     const socket = new WebSocket('wss://api.upbit.com/websocket/v1');
 
-    let pending: Record<string, Ticker> = {};
+    let pending: TickerMap = {};
     socket.onopen = () => {
       socket.send(
         JSON.stringify([
