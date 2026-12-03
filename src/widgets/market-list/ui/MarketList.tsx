@@ -4,7 +4,7 @@ import type { KrwMarketData, Ticker } from '@/entities/market';
 import { CHANGE_TEXT_CLASS } from '@/entities/market';
 import { formatChangeRate, formatTickerPrice } from '@/shared/lib/format';
 import { Icon } from '@/shared/ui/icon';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, memo } from 'react';
 import Link from 'next/link';
 
 type MarketListProps = {
@@ -118,7 +118,12 @@ type MarketRowProps = {
   ticker?: Ticker;
 };
 
-function MarketRow({ item, isSelected, colorClass, ticker }: MarketRowProps) {
+const MarketRow = memo(function MarketRow({
+  item,
+  isSelected,
+  colorClass,
+  ticker,
+}: MarketRowProps) {
   return (
     <Link
       href={`?market=${item.market}`}
@@ -140,4 +145,4 @@ function MarketRow({ item, isSelected, colorClass, ticker }: MarketRowProps) {
       </span>
     </Link>
   );
-}
+});
