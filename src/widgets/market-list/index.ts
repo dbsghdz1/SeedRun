@@ -1,1 +1,1 @@
-export { default as MarketList } from './ui/MarketList';
+export { MarketList } from './ui/MarketList';
