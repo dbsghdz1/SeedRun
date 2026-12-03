@@ -34,6 +34,7 @@ export default function MarketList({
   useEffect(() => {
     const socket = new WebSocket('wss://api.upbit.com/websocket/v1');
 
+    let pending: Record<string, Ticker> = {};
     socket.onopen = () => {
       socket.send(
         JSON.stringify([
@@ -55,10 +56,18 @@ export default function MarketList({
         low_price: data.low_price,
         acc_trade_price_24h: data.acc_trade_price_24h,
       };
-
-      setTickers((prev) => ({ ...prev, [data.code]: next }));
+      pending[data.code] = next;
     };
-    return () => socket.close();
+
+    const interval = setInterval(() => {
+      const batch = pending;
+      setTickers((prev) => ({ ...prev, ...batch }));
+      pending = {};
+    }, 500);
+    return () => {
+      socket.close();
+      clearInterval(interval);
+    };
   }, [codes]);
 
   const filtered = markets.filter(
