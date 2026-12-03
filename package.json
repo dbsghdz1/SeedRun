@@ -11,7 +11,8 @@
     "db:push": "dotenv -e .env.local -- drizzle-kit push",
     "db:studio": "dotenv -e .env.local -- drizzle-kit studio",
     "db:seed": "dotenv -e .env.local -- tsx src/shared/db/seed.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "measure": "tsx scripts/measure-market-list.mts"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.8.2",
