@@ -65,6 +65,7 @@ export default function MarketList({
 
     const interval = setInterval(() => {
       const batch = pending;
+      if (Object.keys(batch).length === 0) return;
       setTickers((prev) => ({ ...prev, ...batch }));
       pending = {};
     }, TICKER_FLUSH_MS);
