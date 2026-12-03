@@ -7,9 +7,12 @@ import { Icon } from '@/shared/ui/icon';
 import { useState, useEffect, memo } from 'react';
 import Link from 'next/link';
 
+// 마켓 코드(KRW-BTC 등)별 시세
+type TickerMap = Record<string, Ticker>;
+
 type MarketListProps = {
   markets: KrwMarketData[];
-  initialTickers: Record<string, Ticker>;
+  initialTickers: TickerMap;
   selectedMarket: string;
 };
 
@@ -18,6 +21,8 @@ const ROW =
 const ROW_SELECTED = 'bg-line-soft';
 const ROW_IDLE = 'hover:bg-line-soft';
 
+const TICKER_FLUSH_MS = 500;
+
 export default function MarketList({
   markets,
   initialTickers,
@@ -25,8 +30,7 @@ export default function MarketList({
 }: MarketListProps) {
   const [query, setQuery] = useState('');
   const keyword = query.trim().toLowerCase();
-  const [tickers, setTickers] =
-    useState<Record<string, Ticker>>(initialTickers);
+  const [tickers, setTickers] = useState<TickerMap>(initialTickers);
   const codes = markets
     .map((item) => item.market)
     .toSorted()
@@ -34,6 +38,7 @@ export default function MarketList({
   useEffect(() => {
     const socket = new WebSocket('wss://api.upbit.com/websocket/v1');
 
+    let pending: TickerMap = {};
     socket.onopen = () => {
       socket.send(
         JSON.stringify([
@@ -55,10 +60,19 @@ export default function MarketList({
         low_price: data.low_price,
         acc_trade_price_24h: data.acc_trade_price_24h,
       };
-
-      setTickers((prev) => ({ ...prev, [data.code]: next }));
+      pending[data.code] = next;
     };
-    return () => socket.close();
+
+    const interval = setInterval(() => {
+      const batch = pending;
+      if (Object.keys(batch).length === 0) return;
+      setTickers((prev) => ({ ...prev, ...batch }));
+      pending = {};
+    }, TICKER_FLUSH_MS);
+    return () => {
+      socket.close();
+      clearInterval(interval);
+    };
   }, [codes]);
 
   const filtered = markets.filter(
