@@ -4,7 +4,7 @@ import type { KrwMarketData, Ticker } from '@/entities/market';
 import { CHANGE_TEXT_CLASS } from '@/entities/market';
 import { formatChangeRate, formatTickerPrice } from '@/shared/lib/format';
 import { Icon } from '@/shared/ui/icon';
-import { useState, useEffect, memo } from 'react';
+import { useState, useEffect, memo, useDeferredValue } from 'react';
 import Link from 'next/link';
 
 // 마켓 코드(KRW-BTC 등)별 시세
@@ -29,7 +29,8 @@ export default function MarketList({
   selectedMarket,
 }: MarketListProps) {
   const [query, setQuery] = useState('');
-  const keyword = query.trim().toLowerCase();
+  const deferredQuery = useDeferredValue(query);
+  const keyword = deferredQuery.trim().toLowerCase();
   const [tickers, setTickers] = useState<TickerMap>(initialTickers);
   const codes = markets
     .map((item) => item.market)
@@ -77,7 +78,7 @@ export default function MarketList({
 
   const filtered = markets.filter(
     (item) =>
-      item.korean_name.includes(query) ||
+      item.korean_name.includes(deferredQuery) ||
       item.english_name.toLowerCase().includes(keyword) ||
       item.market.toLowerCase().includes(keyword),
   );
