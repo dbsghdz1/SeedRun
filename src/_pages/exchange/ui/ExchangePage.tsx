@@ -63,30 +63,32 @@ export default async function ExchangePage({
           selectedMarket={selectedMarket.market}
         />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-4">
-        <div className="glass p-6">
-          <MarketTicker
+      <div className="flex min-w-0 flex-1 flex-col gap-4 xl:flex-row">
+        <div className="flex flex-col flex-1 min-w-0 gap-4">
+          <div className="glass p-6">
+            <MarketTicker
+              key={selectedMarket.market}
+              koreanName={selectedMarket.korean_name}
+              initialTicker={selectedTicker}
+            />
+          </div>
+          <div className="h-80 shrink-0 xl:flex-1 xl:min-h-0 glass p-6">
+            <PriceChart
+              candles={candles}
+              market={selectedMarket.market}
+              range={range}
+            />
+          </div>
+        </div>
+        <div className="w-full shrink-0 self-start glass p-6 xl:w-80">
+          <OrderPanel
             key={selectedMarket.market}
-            koreanName={selectedMarket.korean_name}
-            initialTicker={selectedTicker}
+            market={selectedMarket}
+            price={selectedTicker.trade_price}
+            cash={account?.cashKrw ?? null}
+            heldQuantity={heldQuantity}
           />
         </div>
-        <div className="min-h-0 flex-1 glass p-6">
-          <PriceChart
-            candles={candles}
-            market={selectedMarket.market}
-            range={range}
-          />
-        </div>
-      </div>
-      <div className="w-80 shrink-0 self-start glass p-6">
-        <OrderPanel
-          key={selectedMarket.market}
-          market={selectedMarket}
-          price={selectedTicker.trade_price}
-          cash={account?.cashKrw ?? null}
-          heldQuantity={heldQuantity}
-        />
       </div>
     </div>
   );
