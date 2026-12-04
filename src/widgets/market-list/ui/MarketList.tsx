@@ -78,7 +78,7 @@ export default function MarketList({
 
   const filtered = markets.filter(
     (item) =>
-      item.korean_name.includes(deferredQuery) ||
+      item.korean_name.includes(deferredQuery.trim()) ||
       item.english_name.toLowerCase().includes(keyword) ||
       item.market.toLowerCase().includes(keyword),
   );
