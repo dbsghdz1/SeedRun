@@ -1,33 +1,32 @@
-# MyCryptoDiary
+# SeedRun
 
-가상 1,000만원으로 시작하는 **모의투자 거래소** 서비스(표시명 SeedRun, 2026-12-01 CoinPilot에서 바꿈. 이름은 `src/shared/config`의 `APP_NAME` 한 곳에 있다). 취업 포트폴리오용.
-
-2026-11-17부터 `feat/coinpilot-rebuild` 브랜치에서 이전 구현을 지우고 처음부터 다시 만든다. 이전 코드는 태그 `archive/pre-rebuild-2026-11-13`과 `main`에 있고 참고 자료로만 쓴다. 이번 범위는 로그인, 대시보드, 거래소, 내 자산, 랭킹의 5개 화면과 시장가 매수와 매도다. 지정가와 매매일기, 호가창은 이번 범위가 아니다.
-
-로그인 없이 보는 범위 (2026-11-17 홍 결정): 거래소와 랭킹은 로그인 없이 보인다. 대시보드와 내 자산, 주문(매수와 매도)에만 로그인이 필요하다. 첫 화면은 거래소다. 면접관이 가입 없이 실시간 시세와 차트를 바로 보게 하려는 것이다. 그래서 공통 화면 틀은 로그인 여부와 관계없이 보이고, 인증 판단은 틀 전체가 아니라 계정이 필요한 화면과 동작에서 한다.
+가상 1,000만원으로 시작하는 **모의투자 거래소** 서비스다. 옛 이름은 MyCryptoDiary와 CoinPilot이다. 화면에 보이는 이름은 `src/shared/config`의 `APP_NAME` 한 곳에서 정한다.
 
 핵심 규칙: 랭킹은 자산 총액이 아니라 **수익률** = (평가액 − 총투입원금) / 총투입원금.
-광고 시청으로 받은 가상 원화는 `totalDeposited`에 가산해서 충전해도 수익률이 오르지 않게 한다.
-**현금화·유저간 양도 기능은 절대 넣지 않는다** (광고 보상형 정책 위반).
 
-## 작업 방식 (중요)
+## AI 협업 원칙
 
-사용자는 React/TypeScript를 **배우면서** 이 프로젝트를 만들고 있다.
+이 저장소는 React, TypeScript, Feature-Sliced Design을 빈 `src/`에서 직접 만들며 익히려고 시작했다. 그래서 AI 에이전트의 역할을 코드 작성이 아니라 설명과 리뷰로 정해 두었다.
 
-- 명시적으로 "네가 해줘"라고 하지 않는 한 **Edit/Write로 `src/` 코드를 직접 수정하지 않는다.**
-- 대신: 개념 설명 → 요구사항 + 힌트 → 사용자가 직접 타이핑 → 같이 검증 → 막히면 힌트.
-- 완성 코드를 먼저 주지 말 것. UI는 박스 구조(ASCII)부터, 그다음 소유권(크기·여백·정렬을 누가 책임지나), 마지막에 수치.
-- git은 잘 다루므로 git 설명은 하지 않는다. React / TS / CSS만.
-- git 작업은 에이전트가 한다 (2026-11-17 홍 "깃관련 작업은 너가 해줘"). 브랜치 생성, 커밋, push, PR 작성이 여기에 든다. 코드는 계속 홍이 직접 친다. 머지는 홍에게 확인한 뒤에 한다.
-- 약점은 **CSS 레이아웃과 공간 구조** — 여기에 시간을 더 쓴다.
+- 명시적으로 "네가 해줘"라고 하지 않는 한 **`src/` 코드를 직접 수정하지 않는다.** 코드는 작성자가 직접 친다.
+- 순서: 개념 설명, 요구사항과 힌트, 작성자의 구현, 함께 검증. 막히면 힌트를 하나 더 준다.
+- 완성 코드를 먼저 주지 않는다. UI는 박스 구조(ASCII)부터, 그다음 크기와 여백과 정렬을 어느 요소가 책임지는지, 마지막에 수치.
+- git 작업(브랜치, 커밋, push, PR)은 에이전트가 맡는다. 머지는 작성자 확인 뒤에 한다.
 
-### 이 구현에서 배우려는 것 (2026-11-17 홍)
+### 이 구현에서 익히려는 것
 
 - React와 TypeScript, FSD를 빈 `src/`에서 직접 만들며 익힌다.
 - 테스트(단위, 통합, E2E), 브라우저 동작 원리와 성능 최적화, 디자인 시스템 기반 UI, 배포 자동화와 운영 품질 관리.
-- 어느 피처에서 무엇을 다룰지는 vault `프로젝트/개인/MyCryptoDiary/README.md`의 「이전 코드 정리와 학습 주제 결정 2026-11-17」을 따른다. 그 배치는 에이전트 초안이다.
 
-커밋은 **아주 작은 단위**로. 논리적 변경 1개 = 커밋 1개. 메시지는 영어 conventional commits (`feat: add trending industry strip to home`).
+### 커밋 단위
+
+커밋 하나는 **바꾼 이유 하나**다. 되돌렸을 때 그 이유만 사라지고 다른 변경은 남아야 한다.
+
+- 메시지 한 줄(`type: 무엇을`)로 "그리고" 없이 설명되면 맞는 크기다. "그리고"가 필요하면 나눈다.
+- 커밋마다 `npm run lint`, `npm run lint:fsd`, `npm test`가 통과해야 한다. 깨진 중간 상태를 커밋하지 않는다.
+- 나누는 것: 동작 변경과 이름 바꾸기, 파일 이동, 포맷 정리는 각각 다른 커밋이다.
+- 묶는 것: 계산 함수와 그 테스트는 같은 커밋이다. 새로 공개하는 export와 그것을 처음 쓰는 곳도 같은 커밋이다. 아무도 쓰지 않는 공개를 먼저 커밋하지 않는다.
+- 메시지는 영어 conventional commits (`feat: add trending industry strip to home`).
 
 ## 피처가 끝나면 (항상, 이 순서로)
 
@@ -35,10 +34,10 @@
 
 0. **`npm test`** (Vitest 도입 후부터) — 금액 계산 함수를 건드렸으면 여기서 걸린다. 빨간불이면 아래로 안 넘어간다.
 1. **`/review`** — 이 저장소의 학습 모드 검수 스킬. 힌트 중심으로 먼저 사용자가 스스로 고칠 기회를 준다.
-2. **커밋** (작은 단위로).
+2. **커밋** (위 커밋 단위대로).
 3. **`Skill(mattpocock-skills:code-review)`** — 아래 입력을 **미리 채워서** 실행한다. 물어보느라 멈추지 말 것.
 4. 지적사항을 **사용자가 직접 고친다**. 학습 모드가 여기서도 적용된다 — 리뷰 결과를 그대로 읽어주고 내가 Edit 하는 게 아니라, 어떤 원칙을 왜 어겼는지 설명하고 사용자가 수정한다. 반박할 근거가 있으면 안 고쳐도 된다(판단 근거를 남긴다).
-5. **위키 갱신·push** (아래 `LLM Wiki 연동`). 리뷰에서 배운 게 있으면 그게 곧 `공부/` 항목이다.
+5. **기록 갱신**: 작업 기록은 저장소 밖 개인 위키에 남긴다. 절차는 `CLAUDE.local.md`에 있다.
 
 ### code-review 스킬에 넘길 입력
 
@@ -47,7 +46,7 @@
 | 스킬이 요구하는 것 | 이 프로젝트에서 |
 |---|---|
 | **fixed point** | 이 피처의 **첫 커밋 직전 SHA**. 피처 착수 시 `git rev-parse HEAD`로 찍어두고 그걸 쓴다. 못 찾으면 그때만 사용자에게 묻는다. |
-| **spec 출처** | 이슈 트래커 없음. ① vault `커리어/FE 취업 11월 계획 2026-11-12.md`의 「MyCryptoDiary 화면과 구현 순서 확정」 표 ② vault `프로젝트/개인/MyCryptoDiary/README.md`의 현재 카드와 결정 사항. `~/.claude/plans/mycryptodiary-virtual-trading-2week.md`는 이전 구현의 계획이라 쓰지 않는다. 커밋 메시지에 이슈 번호를 찾지 말 것 — 없다. |
+| **spec 출처** | GitHub 이슈가 있으면 이슈, 없으면 개인 위키의 계획 문서. 위키 문서 경로는 `CLAUDE.local.md`에 있다. |
 | **standards 출처** | `CODING_STANDARDS.md`/`CONTRIBUTING.md` 없음. **이 CLAUDE.md**(디자인 시스템·구조·포맷 절)와 `src/_app/globals.css`의 토큰이 표준 문서다. 여기에 스킬 자체의 smell baseline이 얹힌다. |
 | **docs/agents/issue-tracker.md** | 없고, 만들지 않는다. `/setup-matt-pocock-skills`를 돌리지 말 것. |
 
@@ -64,36 +63,6 @@ Standards 축에서 특히 볼 것: 토큰 대신 하드코딩된 색·반경, T
 - 계산 함수는 컴포넌트 밖 `model/` 세그먼트에 두고, UI와 Server Action이 **같은 함수**를 쓰게 한다. 두 곳 숫자가 어긋나는 걸 막는 유일한 방법이다.
 - 금액은 원 단위 정수(`bigint`), 코인 수량은 `numeric(30,8)`. **float 금지** — 테스트가 잡아야 할 1순위가 이 오차다.
 - 금액 계산 함수를 처음 만드는 피처(시장가 매수와 매도)에서 `Skill(mattpocock-skills:tdd)`를 쓴다 (기댓값 → 실패 확인 → 구현 순서). 그 밖의 피처에서는 상시 사용하지 않는다.
-
-## LLM Wiki 연동 (항상)
-
-이 프로젝트의 **공식 기록은 코드가 아니라 Obsidian MyWiki vault**다. 절차 원본은 `~/.claude/skills/wiki/SKILL.md`, 규칙 원본은 vault의 `AGENTS.md`. 여기엔 이 프로젝트에 한정된 트리거만 적는다.
-
-### 읽기 — 작업 시작 전 필수
-
-세션 시작 훅이 `프로젝트/개인/MyCryptoDiary/README.md`와 공부 주제 목록을 주입한다. 훅이 실패했으면 직접 읽는다.
-
-- README에 이미 적힌 **결정을 다시 논의하지 않는다** (우선순위, 보상형 광고 mock, 실시간 시세 UI 등). 뒤집으려면 근거를 대고 README부터 고친다.
-- 이번에 건드릴 영역과 관련된 `공부/<주제>.md`가 있으면 그것도 읽는다 — 같은 걸 두 번 가르치지 않기 위해서다.
-
-### 쓰기 — 피처 하나가 끝날 때마다
-
-**트리거: 코드를 push할 때 (또는 피처 단위 작업이 끝났을 때). 같은 턴에 위키까지 갱신·커밋·push한다.** 사용자가 따로 요청할 때까지 기다리지 않는다.
-
-`Skill(wiki)` 절차(pull --rebase → 쓰기 → index/log → 커밋 1개 → push)를 그대로 따르되, 이 프로젝트는 **개발 피처와 공부 기록을 항상 함께** 갱신한다:
-
-| 무엇을 | 어디에 |
-|---|---|
-| 무엇을 만들었나 · 어떤 결정을 했나 | `프로젝트/개인/MyCryptoDiary/README.md` (또는 `<주제> YYYY-MM-DD.md` 작업기록) |
-| 무엇을 새로 이해했나 | `공부/<주제>.md`의 `## 기록`에 `### YYYY-MM-DD — <피처명>` append |
-| 둘의 연결 | README `## 배운 것`에 `[[공부/<주제>\|<주제>]]` + 공부 파일 frontmatter `projects:`에 이 프로젝트 — **양방향 아니면 미완성** |
-| 주제 목록 | 새 주제 파일을 만들었으면 `공부/README.md`의 주제 목록에 등록 |
-
-- **근거는 반드시 커밋 해시나 파일 경로**로 적는다. "React 상태를 배웠다"가 아니라 "`LiveMarketCard`를 `useState`로 바꾸다 리렌더 범위를 잘못 잡아 전체가 다시 그려짐 — 커밋 abc1234".
-- 학습 모드라서 **사용자가 막혔다가 스스로 푼 지점이 공부 항목 1순위 후보**다. 특히 CSS 레이아웃(약점 영역)은 사소해 보여도 기록한다.
-- 배운 게 없는 커밋(오타, 리팩터링)은 공부를 건너뛰고 프로젝트 문서만 갱신한다. 억지로 만들지 않는다.
-- 주제 파일명은 검색 가능한 명사구: `Tailwind 레이아웃.md`, `React 렌더링과 상태.md`, `WebSocket 실시간 데이터.md` 같은 식. 기존 파일이 있으면 **새로 만들지 말고 append**.
-- 코드 커밋과 위키 커밋은 별개 저장소이므로 각각 커밋한다. vault 커밋은 한 대화에 1개, `wiki: sync MyCryptoDiary YYYY-MM-DD`.
 
 ## 스택
 
@@ -139,31 +108,51 @@ Tailwind 동적 클래스 주의: 클래스명을 문자열 조립으로 만들�
 Next.js 라우팅과 FSD의 `app`/`pages` 이름이 충돌하므로 [FSD 공식 가이드](https://feature-sliced.design/docs/guides/tech/with-nextjs)대로 **Next 라우팅은 루트 `app/`, FSD 계층은 `src/`**에 두고 FSD의 app/pages는 `_app`/`_pages`로 쓴다.
 
 ```
-app/                     # Next 라우팅 전용. page.tsx는 _pages로 넘기는 한 줄 re-export만
-  layout.tsx page.tsx    # 2026-11-17 정리 뒤 이 둘뿐. 화면 라우트는 만들면서 추가한다
+app/                # Next 라우팅 전용. page.tsx와 layout.tsx는 _pages나 widgets를 불러오는 얇은 파일
 src/
-  _app/                  # 전역 설정 — globals.css, fonts/ (앱에 하나뿐인 것)
-  _pages/<name>/         # 화면 하나 (아직 없음)
-  widgets/<name>/        # 화면 덩어리 (첫 슬라이스는 app-shell, 아직 없음)
-  features/<name>/       # 유저 행동 (매수, 매도. 아직 없음)
-  entities/<name>/       # 비즈니스 명사 (아직 없음)
-  shared/                # 도메인 지식 0인 부품 — ui/ api/ lib/ config/ db/ (지금은 db/만 있다)
+  _app/             # 앱에 하나뿐인 전역 설정: globals.css, fonts/
+  _pages/<name>/    # 화면 하나: exchange, portfolio, sign-in, home
+  widgets/<name>/   # 화면 덩어리: app-shell, market-list, market-ticker, order-panel, price-chart
+  features/<name>/  # 사용자 행동: market-buy, market-sell
+  entities/<name>/  # 비즈니스 명사: account, holding, market, order
+  shared/           # 도메인 지식이 없는 부품: ui/ lib/ config/ db/
 ```
 
-계층 규칙 (`npm run lint:fsd`가 검사):
+### 계층 규칙
 
-1. **위 계층은 아래 계층만 import** (`_app` → `_pages` → `widgets` → `features` → `entities` → `shared`).
-2. **같은 계층 슬라이스끼리 import 금지** — 공통이 필요하면 아래로 내린다.
-3. **슬라이스 접근은 `index.ts` 경유** (`@/widgets/header`, 깊은 경로 금지). `export *` 금지 — 공개 목록이 눈에 보여야 한다. `shared`/`_app`은 슬라이스가 없어 세그먼트가 문이다 (`@/shared/ui`).
+`npm run lint:fsd`(steiger)가 검사한다. 커밋 전 위반 0이 기본값이다.
 
-슬라이스 판별: 명사 → entity · 유저 행동(동사) → feature · 화면 덩어리 → widget. **애매하면 widget에 통째로**, 재사용이 실제로 생길 때 내린다. 슬라이스 이름은 컴포넌트명이 아니라 역할로 (`TopNav` → `header`). 세그먼트는 `ui` / `api` / `model`(타입·순수 계산) / `lib` / `config`.
+1. **위 계층은 아래 계층만 import한다** (`_app` → `_pages` → `widgets` → `features` → `entities` → `shared`).
+2. **같은 계층 슬라이스끼리 import하지 않는다.** 둘이 같은 것을 필요로 하면 아래 계층으로 내린다.
+3. **슬라이스 밖에서는 `index.ts`로만 들어간다** (`@/widgets/market-list`). 깊은 경로 import 금지. `shared`와 `_app`은 슬라이스가 없어 세그먼트가 문이다 (`@/shared/ui`).
+4. **슬라이스 안에서는 상대 경로를 쓴다** (`../model/calculateBuy`). 자기 슬라이스를 `@/`와 index.ts로 다시 부르지 않는다.
+5. **`export *` 금지.** index.ts에는 밖에서 실제로 쓰는 것만 이름을 적어 공개한다. 쓰는 곳이 사라지면 공개도 지운다.
 
-`steiger.config.ts`에서 끈 규칙 3개는 각각 주석에 이유가 있다 — 새로 끄려면 같은 방식으로 이유를 남긴다.
+### 세그먼트 규칙
 
-- 컴포넌트는 `export default function`, 파일명 = 컴포넌트명(PascalCase). index.ts에서 `export { default as X } from './ui/X'`로 이름을 붙여 공개.
-- import는 `@/` 별칭 사용.
-- 한 파일에서만 쓰는 보조 컴포넌트는 같은 파일 아래쪽에 둔다.
-- 서버 컴포넌트가 기본. `'use client'`는 정말 필요할 때만.
+| 세그먼트 | 들어가는 것 | 들어가면 안 되는 것 |
+|---|---|---|
+| `ui` | 컴포넌트 | DB 접근, 금액 계산 |
+| `model` | 타입, 순수 계산 함수와 그 테스트 | React, fetch, DB, 날짜와 난수 같은 바깥 상태 |
+| `api` | 외부 호출, Server Action, DB 접근 | 화면 마크업 |
+| `lib` | 슬라이스 안에서만 쓰는 보조 함수 | 도메인 계산 (`model`로) |
+| `config` | 상수 | 함수 |
+
+- `@/shared/db`는 `api` 세그먼트에서만 import한다.
+- `shared`는 도메인 단어(코인, 주문, 계좌, 수익률)를 모른다. 도메인 단어가 들어가야 하면 `entities`로 올린다. DB 스키마(`shared/db`)만 FSD 가이드에 따라 예외다.
+
+### 슬라이스를 어디에 둘까
+
+- 명사는 entity, 사용자 행동(동사)은 feature, 화면 덩어리는 widget.
+- **애매하면 widget에 통째로** 둔다. 미리 내리지 않고, 두 번째로 쓰는 곳이 실제로 생길 때 내린다.
+- 슬라이스 이름은 컴포넌트명이 아니라 역할로 짓는다 (`TopNav`가 아니라 `header`).
+- `steiger.config.ts`에서 규칙을 끄거나 예외를 두려면 주석에 이유를 남긴다. 지금 끈 규칙 3개도 각각 주석에 이유가 있다.
+
+### 파일 규칙
+
+- 컴포넌트는 `export default function`, 파일명 = 컴포넌트명(PascalCase). index.ts에서 `export { default as X } from './ui/X'`로 이름을 붙여 공개한다.
+- 한 파일에서만 쓰는 보조 컴포넌트, 타입, 상수는 같은 파일에 둔다.
+- 서버 컴포넌트가 기본이다. `'use client'`는 상태, 효과, 브라우저 API가 필요할 때만 쓴다.
 
 ## 포맷
 
@@ -171,8 +160,5 @@ Prettier: 홑따옴표, 세미콜론 있음, 스페이스 2칸. 텍스트는 한
 
 ## 검증
 
-Claude in Chrome이 설치돼 있지 않다. 화면 확인은 사용자 육안으로 하고 `design/screens/`의 시안 PNG와 대조한다.
+화면 확인은 사람이 직접 하고 `design/screens/`의 시안 PNG와 대조한다.
 `.pen` 파일은 Pen 앱에 문서가 열려 있을 때 pencil MCP로 읽고 고친다. 세션에 pencil 도구가 붙지 않았으면 `/mcp`로 다시 연결한다.
-Figma: fileKey `HwlPMPo43BU1y0DXQtNlzx`, node `206:2`는 이전 구현의 홈 시안이다. 새 구현은 위 v0 템플릿과 `design/coinpilot.pen` 시안이 기준이다.
-
-세션 중 주입되는 날짜 알림이 틀린 적이 있다. 날짜가 중요한 작업이면 `date`로 직접 확인할 것.
