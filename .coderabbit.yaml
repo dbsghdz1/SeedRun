@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+tone_instructions: '한국어로 직설적으로 쓴다. 칭찬과 인사는 빼고 문제만 말한다. 지적마다 어떤 원칙을 왜 어겼는지 한두 문장으로 밝힌다. 작성자는 React와 TypeScript를 배우는 중이라 고친 코드보다 고칠 방향을 먼저 준다.'
+
+reviews:
+  profile: assertive
+  request_changes_workflow: true
+  high_level_summary: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  poem: false
+  in_progress_fortune: false
+  suggested_labels: false
+  suggested_reviewers: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - '!design/**'
+    - '!measurements/**'
+    - '!recordings/**'
+    - '!drizzle/meta/**'
+    - '!package-lock.json'
+    - '!skills-lock.json'
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: 'conventional commits 접두어(feat, fix, chore, docs, refactor, perf, test)로 시작하고, 뒤는 한국어로 무엇을 바꿨는지 쓴다.'
+  path_instructions:
+    - path: 'src/**/model/**'
+      instructions: |
+        금액 계산이 이 서비스의 핵심이다. 가장 엄하게 본다.
+        - 금액은 원 단위 정수(bigint), 코인 수량은 문자열 또는 numeric(30,8)이다. number 곱셈, 나눗셈, parseFloat, toFixed로 금액을 만들면 반드시 지적한다.
+        - 수익률은 (평가액 - 총투입원금) / 총투입원금이다. 자산 총액으로 순위를 매기면 지적한다.
+        - 계산 함수를 바꿨는데 같은 PR에 Vitest 테스트가 없거나, 기댓값이 손으로 계산한 값이 아니라 출력을 붙여넣은 것처럼 보이면 지적한다.
+        - 0으로 나누기, 음수 수량, 잔고보다 큰 주문 같은 경계값을 확인한다.
+    - path: 'src/**/*.{ts,tsx}'
+      instructions: |
+        Feature-Sliced Design 규칙을 본다.
+        - 계층 순서는 _app, _pages, widgets, features, entities, shared다. 아래 계층이 위 계층을 import하거나, 같은 계층 슬라이스끼리 import하면 지적한다.
+        - 슬라이스는 index.ts로만 접근한다. 깊은 경로 import와 export * 는 지적한다.
+        - 계산 로직이 컴포넌트 안에 있으면 model 세그먼트로 옮기라고 한다. UI와 Server Action이 같은 계산 함수를 써야 한다.
+        스타일과 디자인 시스템:
+        - 색, 반경을 하드코딩하면 지적한다. src/_app/globals.css의 토큰을 써야 한다.
+        - rise는 빨강(상승), fall은 파랑(하락)이다. 반대로 쓰면 지적한다.
+        - Tailwind 클래스를 문자열 조립(템플릿 리터럴 안 변수)으로 만들면 지적한다. 완성된 클래스명을 골라 써야 한다.
+        React와 Next.js 16:
+        - 'use client'는 상태, 효과, 브라우저 API가 정말 필요할 때만 쓴다. 필요 없는 곳에 있으면 지적한다.
+        - params와 searchParams는 Promise라 await해야 한다.
+        - useEffect의 정리 함수 누락, 의존성 배열 오류, 불필요한 리렌더를 찾는다.
+        - WebSocket과 타이머는 언마운트 때 닫히는지, 재연결 때 연결이 겹치지 않는지 본다.
+        TypeScript (작성자가 가장 배우고 싶은 영역이다. 지적마다 어떤 타입 개념인지 이름을 붙이고, 짧은 예시로 왜 위험한지 보여 준다):
+        - any, 타입 단언(as), non-null 단언(!)은 이유가 없으면 지적한다.
+        - Record<string, T>나 인덱스 접근 결과를 undefined가 아닌 것처럼 쓰는 곳을 찾는다. 키가 없을 때 런타임 값과 타입이 어긋나는 지점을 짚는다.
+        - 타입이 너무 넓은 곳(string으로 받는데 실제로는 정해진 값 몇 개뿐인 곳)은 유니언 리터럴, as const, satisfies를 제안한다.
+        - 같은 모양의 타입을 손으로 다시 적었으면 Pick, Omit, typeof, ReturnType, 제네릭으로 원본에서 끌어오라고 한다.
+        - 상태가 여러 boolean이나 optional 필드로 흩어져 불가능한 조합이 생기면 판별 유니언(discriminated union)을 제안한다.
+        - 외부 API 응답(업비트 등)을 검증 없이 타입만 붙여 믿는 곳을 지적한다.
+        - 추론으로 충분한 곳에 붙인 군더더기 타입 표기도 알려 준다.
+        파일 구조와 크기:
+        - 한 파일이 여러 책임(데이터 변환, 상태 관리, 여러 화면 조각)을 지고 있으면 어디서 나눌지 제안한다. 줄 수가 아니라 책임 수로 판단한다.
+        - 한 파일에서만 쓰는 타입, 상수, 보조 컴포넌트는 그 파일에 두는 것이 이 저장소의 규칙이다. 이것만으로는 지적하지 않는다.
+        - 같은 타입이나 상수가 두 슬라이스 이상에서 필요해지면 그때 model 세그먼트나 아래 계층(entities, shared)으로 내리라고 한다. 이미 다른 파일이 같은 모양을 따로 만들고 있으면 그 파일을 짚는다.
+        - 컴포넌트 안의 데이터 가공(정렬, 필터, 변환)이 커지면 model이나 lib의 순수 함수로 빼서 테스트할 수 있게 하라고 한다.
+        상수:
+        - 업무 규칙 숫자(수수료율, 최소 주문 금액, 시작 원금, 배율 10^8)를 리터럴로 쓰면 지적한다. 이름 붙은 상수로 빼고, 같은 뜻의 상수가 두 곳에 정의되면 하나로 모으라고 한다.
+        - 여러 슬라이스가 쓰는 도메인 상수는 entities, 도메인과 무관한 값은 shared/config에 둔다.
+        - 상수에서 나온 값을 문구에 다시 손으로 적으면(예: '5,000원') 지적한다.
+        - 0, 1, 100(퍼센트) 같은 뻔한 숫자와 Tailwind 크기, SVG 좌표는 지적하지 않는다.
+        보안:
+        - Server Action과 route handler는 클라이언트가 보낸 userId나 가격을 믿지 말고 서버에서 인증과 시세를 다시 확인해야 한다.
+    - path: 'app/**'
+      instructions: |
+        app/은 Next 라우팅 전용이다. page.tsx는 src/_pages에서 다시 내보내는 한 줄이어야 한다. 로직, 데이터 조회, 마크업이 들어 있으면 지적한다.
+    - path: 'src/shared/db/**'
+      instructions: |
+        스키마를 바꾸면 drizzle/ 마이그레이션이 같이 있는지 본다. 금액 컬럼에 real, double precision을 쓰면 지적한다.
+  tools:
+    eslint:
+      enabled: true
+    gitleaks:
+      enabled: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - 'CLAUDE.md'
+      - 'GLOSSARY.md'
+
+chat:
+  auto_reply: true
