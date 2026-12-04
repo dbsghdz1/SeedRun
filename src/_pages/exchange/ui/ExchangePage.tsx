@@ -32,7 +32,6 @@ export default async function ExchangePage({
   const selectedMarket =
     krwMarkets.find((item) => item.market === market) ?? DEFAULT_MARKET;
 
-  // 원화 마켓 전체 시세를 요청 한 번으로 받아 목록과 선택 코인이 같이 쓴다
   const allTickers = await getCurrentPrice(
     krwMarkets.map((item) => item.market).join(','),
   );
@@ -42,14 +41,12 @@ export default async function ExchangePage({
   const selectedTicker = tickers[selectedMarket.market];
   const candles = await getCandles(selectedMarket.market, range);
 
-  // 업비트 앱처럼 24시간 거래대금이 큰 코인부터
   const sortedMarkets = krwMarkets.toSorted(
     (a, b) =>
       (tickers[b.market]?.acc_trade_price_24h ?? 0) -
       (tickers[a.market]?.acc_trade_price_24h ?? 0),
   );
 
-  // 로그인했으면 주문 칸에 보여 줄 현금과 이 코인의 보유 수량
   const account = await getMyAccount();
   const holdings = account ? await getHoldings(account.userId) : [];
   const holding = holdings.find(
@@ -66,31 +63,32 @@ export default async function ExchangePage({
           selectedMarket={selectedMarket.market}
         />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-4">
-        <div className="glass p-6">
-          {/* 코인을 바꾸면 key가 바뀌어 새 코인의 첫 값으로 다시 시작한다 */}
-          <MarketTicker
+      <div className="flex min-w-0 flex-1 flex-col gap-4 xl:flex-row">
+        <div className="flex flex-col flex-1 min-w-0 gap-4">
+          <div className="glass p-6">
+            <MarketTicker
+              key={selectedMarket.market}
+              koreanName={selectedMarket.korean_name}
+              initialTicker={selectedTicker}
+            />
+          </div>
+          <div className="h-80 shrink-0 xl:flex-1 xl:min-h-0 glass p-6">
+            <PriceChart
+              candles={candles}
+              market={selectedMarket.market}
+              range={range}
+            />
+          </div>
+        </div>
+        <div className="w-full shrink-0 self-start glass p-6 xl:w-80">
+          <OrderPanel
             key={selectedMarket.market}
-            koreanName={selectedMarket.korean_name}
-            initialTicker={selectedTicker}
+            market={selectedMarket}
+            price={selectedTicker.trade_price}
+            cash={account?.cashKrw ?? null}
+            heldQuantity={heldQuantity}
           />
         </div>
-        <div className="min-h-0 flex-1 glass p-6">
-          <PriceChart
-            candles={candles}
-            market={selectedMarket.market}
-            range={range}
-          />
-        </div>
-      </div>
-      <div className="w-80 shrink-0 self-start glass p-6">
-        <OrderPanel
-          key={selectedMarket.market}
-          market={selectedMarket}
-          price={selectedTicker.trade_price}
-          cash={account?.cashKrw ?? null}
-          heldQuantity={heldQuantity}
-        />
       </div>
     </div>
   );
