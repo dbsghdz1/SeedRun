@@ -1,5 +1,5 @@
 export type IconName =
-  'layout-grid' | 'chart-candlestick' | 'wallet' | 'trophy' | 'search' | 'info';
+  'chart-candlestick' | 'wallet' | 'trophy' | 'search' | 'info';
 
 // lucide 아이콘의 path를 옮겨 왔다 (https://lucide.dev, ISC)
 const shapes: Record<IconName, React.ReactNode> = {
@@ -14,14 +14,6 @@ const shapes: Record<IconName, React.ReactNode> = {
       <circle cx="12" cy="12" r="10" />
       <path d="M12 16v-4" />
       <path d="M12 8h.01" />
-    </>
-  ),
-  'layout-grid': (
-    <>
-      <rect width="7" height="7" x="3" y="3" rx="1" />
-      <rect width="7" height="7" x="14" y="3" rx="1" />
-      <rect width="7" height="7" x="14" y="14" rx="1" />
-      <rect width="7" height="7" x="3" y="14" rx="1" />
     </>
   ),
   'chart-candlestick': (
