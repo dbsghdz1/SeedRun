@@ -10,13 +10,6 @@ export type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   {
-    href: '/dashboard',
-    label: '대시보드',
-    description: '내 투자 현황을 한눈에',
-    icon: 'layout-grid',
-    ready: false,
-  },
-  {
     href: '/',
     label: '거래소',
     description: '원화 마켓 시세와 시장가 주문',
