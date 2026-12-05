@@ -32,7 +32,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </Show>
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-6">{children}</main>
+        <main className="flex-1 overflow-y-auto p-6 pb-22 md:pb-6">{children}</main>
       </div>
       <BottomTab />
     </div>
