@@ -1,5 +1,6 @@
 import { Show, UserButton } from '@clerk/nextjs';
 import Image from 'next/image';
+import Link from 'next/link';
 import BottomTab from './BottomTab';
 import HeaderCash from './HeaderCash';
 import NavMenu from './NavMenu';
@@ -30,9 +31,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <Show when="signed-in">
               <UserButton />
             </Show>
+            <Show when="signed-out">
+              <Link
+                href="/sign-in"
+                className="flex h-10 items-center rounded-control bg-accent px-4 text-sm font-semibold text-text-primary md:hidden"
+              >
+                로그인
+              </Link>
+            </Show>
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-6 pb-22 md:pb-6">{children}</main>
+        <main className="flex-1 overflow-y-auto p-6 pb-22 md:pb-6">
+          {children}
+        </main>
       </div>
       <BottomTab />
     </div>
