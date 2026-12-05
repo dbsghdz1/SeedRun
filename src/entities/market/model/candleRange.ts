@@ -14,7 +14,7 @@ export const CANDLE_RANGES: Record<CandleRange, CandleRangeConfig> = {
 };
 
 export function toCandleRange(value: string | undefined): CandleRange {
-  return value !== undefined && value in CANDLE_RANGES
+  return value !== undefined && Object.hasOwn(CANDLE_RANGES, value)
     ? (value as CandleRange)
     : 'day';
 }
