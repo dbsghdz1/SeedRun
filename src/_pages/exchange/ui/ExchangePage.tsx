@@ -55,8 +55,8 @@ export default async function ExchangePage({
   const heldQuantity = holding ? fromDecimalString(holding.quantity) : 0n;
 
   return (
-    <div className="flex h-full gap-4">
-      <div className="w-72 shrink-0 overflow-hidden glass">
+    <div className="flex flex-col lg:flex-row lg:h-full gap-4">
+      <div className="lg:w-72 h-80 lg:h-full shrink-0 overflow-hidden glass">
         <MarketList
           markets={sortedMarkets}
           initialTickers={tickers}
