@@ -12,9 +12,11 @@ export default function PageHeading() {
   }
 
   return (
-    <div className="flex items-baseline gap-3">
-      <h1 className="text-xl font-bold">{current.label}</h1>
-      <span className="text-sm text-text-tertiary">{current.description}</span>
+    <div className="flex min-w-0 items-baseline gap-3">
+      <h1 className="truncate text-xl font-bold">{current.label}</h1>
+      <span className="text-sm text-text-tertiary hidden md:inline">
+        {current.description}
+      </span>
     </div>
   );
 }
