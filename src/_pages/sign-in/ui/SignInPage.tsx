@@ -7,7 +7,7 @@ import Link from 'next/link';
 
 export default function SignInPage() {
   return (
-    <div className="flex flex-col lg:flex-row lg:h-screen justify-center h-full">
+    <div className="flex flex-col lg:flex-row lg:min-h-screen justify-center h-full">
       <div className="flex flex-col flex-1 justify-between p-4 lg:p-16 break-keep">
         <div className="font-bold text-xl text-text-primary">{APP_NAME}</div>
         <div className="flex flex-col gap-10">
