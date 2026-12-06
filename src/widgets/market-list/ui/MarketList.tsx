@@ -87,7 +87,6 @@ export default function MarketList({
     };
   }, [codes]);
 
-  // 검색어가 있으면 맞는 정도로 줄을 세운다. 점수가 같으면 원래 순서(거래대금 순)를 지킨다
   const filtered =
     keyword === ''
       ? markets
