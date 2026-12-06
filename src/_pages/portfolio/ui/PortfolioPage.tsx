@@ -127,13 +127,19 @@ export default async function PortfolioPage() {
             보유한 코인이 없습니다
           </p>
         ) : (
-          <table className="w-full text-sm tabular-nums">
+          <table className="w-full text-sm tabular-nums whitespace-nowrap">
             <thead className="text-text-tertiary">
               <tr className="border-b border-line-soft">
                 <th className="py-3 text-left font-normal">코인</th>
-                <th className="py-3 text-right font-normal">보유수량</th>
-                <th className="py-3 text-right font-normal">평균 매수가</th>
-                <th className="py-3 text-right font-normal">현재가</th>
+                <th className="hidden py-3 text-right font-normal md:table-cell">
+                  보유수량
+                </th>
+                <th className="hidden py-3 text-right font-normal lg:table-cell">
+                  평균 매수가
+                </th>
+                <th className="hidden py-3 text-right font-normal lg:table-cell">
+                  현재가
+                </th>
                 <th className="py-3 text-right font-normal">평가금액</th>
                 <th className="py-3 text-right font-normal">평가손익</th>
                 <th className="py-3">
@@ -150,13 +156,13 @@ export default async function PortfolioPage() {
                       {toPairLabel(row.market)}
                     </div>
                   </td>
-                  <td className="py-4 text-right">
+                  <td className="hidden py-4 text-right md:table-cell">
                     {toDecimalString(row.quantity)}
                   </td>
-                  <td className="py-4 text-right">
+                  <td className="hidden py-4 text-right lg:table-cell">
                     {formatPrice(row.avgBuyPrice)}
                   </td>
-                  <td className="py-4 text-right">
+                  <td className="hidden py-4 text-right lg:table-cell">
                     {formatPrice(row.currentPrice)}
                   </td>
                   <td className="py-4 text-right font-medium">
