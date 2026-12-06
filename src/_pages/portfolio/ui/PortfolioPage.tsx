@@ -155,6 +155,9 @@ export default async function PortfolioPage() {
                     <div className="text-xs text-text-tertiary">
                       {toPairLabel(row.market)}
                     </div>
+                    <div className="text-xs text-text-tertiary lg:hidden">
+                      평단 {formatPrice(row.avgBuyPrice)}
+                    </div>
                   </td>
                   <td className="hidden py-4 text-right md:table-cell">
                     {toDecimalString(row.quantity)}
