@@ -3,6 +3,7 @@ import FeatureIcon from './FeatureIcon';
 import type { FeatureIconName } from './FeatureIcon';
 import { SignIn } from '@clerk/nextjs';
 import { APP_NAME } from '@/shared/config';
+import Link from 'next/link';
 
 export default function SignInPage() {
   return (
@@ -36,8 +37,14 @@ export default function SignInPage() {
           실제 자산이 아닌 가상 원화로만 거래하며 현금으로 바꿀 수 없습니다.
         </div>
       </div>
-      <div className="w-140 flex items-center justify-center bg-surface-deep border-line-soft border-l">
+      <div className="w-140 flex flex-col gap-4 items-center justify-center bg-surface-deep border-line-soft border-l">
         <SignIn withSignUp />
+        <Link
+          href="/"
+          className="rounded-control border border-line px-4 py-2 text-sm text-text-secondary hover:text-text-primary"
+        >
+          로그인 없이 거래소 둘러보기
+        </Link>
       </div>
     </div>
   );
