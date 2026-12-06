@@ -1,11 +1,17 @@
 'use client';
 
-import type { KrwMarketData, Ticker } from '@/entities/market';
+import {
+  type CandleRange,
+  type KrwMarketData,
+  type Ticker,
+  toCandleRange,
+} from '@/entities/market';
 import { CHANGE_TEXT_CLASS } from '@/entities/market';
 import { formatChangeRate, formatTickerPrice } from '@/shared/lib/format';
 import { Icon } from '@/shared/ui/icon';
 import { useState, useEffect, memo, useDeferredValue } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 
 // 마켓 코드(KRW-BTC 등)별 시세
 type TickerMap = Record<string, Ticker>;
@@ -28,6 +34,8 @@ export default function MarketList({
   initialTickers,
   selectedMarket,
 }: MarketListProps) {
+  const params = useSearchParams().get('range');
+  const range = toCandleRange(params ?? undefined);
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const keyword = deferredQuery.trim().toLowerCase();
@@ -118,6 +126,7 @@ export default function MarketList({
               isSelected={isSelected}
               colorClass={colorClass}
               ticker={ticker}
+              range={range}
             />
           );
         })}
@@ -131,6 +140,7 @@ type MarketRowProps = {
   isSelected: boolean;
   colorClass: string;
   ticker?: Ticker;
+  range: CandleRange;
 };
 
 const MarketRow = memo(function MarketRow({
@@ -138,10 +148,11 @@ const MarketRow = memo(function MarketRow({
   isSelected,
   colorClass,
   ticker,
+  range,
 }: MarketRowProps) {
   return (
     <Link
-      href={`?market=${item.market}`}
+      href={`?market=${item.market}&range=${range}`}
       className={`${ROW} h-13 border-b border-line-soft ${isSelected ? ROW_SELECTED : ROW_IDLE}`}
     >
       <div className="min-w-0">
