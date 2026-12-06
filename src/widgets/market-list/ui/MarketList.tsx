@@ -12,9 +12,12 @@ import { Icon } from '@/shared/ui/icon';
 import { useState, useEffect, memo, useDeferredValue } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { matchScore } from '../model/matchScore';
 
 // 마켓 코드(KRW-BTC 등)별 시세
 type TickerMap = Record<string, Ticker>;
+
+type ScoredMarket = { item: KrwMarketData; score: number };
 
 type MarketListProps = {
   markets: KrwMarketData[];
@@ -38,7 +41,7 @@ export default function MarketList({
   const range = toCandleRange(params ?? undefined);
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
-  const keyword = deferredQuery.trim().toLowerCase();
+  const keyword = deferredQuery.trim();
   const [tickers, setTickers] = useState<TickerMap>(initialTickers);
   const codes = markets
     .map((item) => item.market)
@@ -84,12 +87,14 @@ export default function MarketList({
     };
   }, [codes]);
 
-  const filtered = markets.filter(
-    (item) =>
-      item.korean_name.includes(deferredQuery.trim()) ||
-      item.english_name.toLowerCase().includes(keyword) ||
-      item.market.toLowerCase().includes(keyword),
-  );
+  const filtered =
+    keyword === ''
+      ? markets
+      : markets
+          .map((item) => ({ item, score: matchScore(item, keyword) }))
+          .filter((coin): coin is ScoredMarket => coin.score !== null)
+          .toSorted((a, b) => a.score - b.score)
+          .map((coin) => coin.item);
 
   return (
     <div className="flex h-full flex-col">
