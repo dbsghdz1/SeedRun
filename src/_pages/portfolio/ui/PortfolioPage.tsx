@@ -87,14 +87,14 @@ export default async function PortfolioPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="glass flex items-center gap-8 p-6">
-        <div className="flex flex-col gap-2 border-r border-line-soft pr-8">
+      <section className="glass flex flex-col xl:flex-row xl:items-center gap-6 p-6 xl:gap-8">
+        <div className="flex flex-col gap-2 border-b border-line-soft pb-6 xl:border-b-0 xl:border-r xl:pb-0 xl:pr-8">
           <span className="text-sm text-text-secondary">총 보유자산</span>
           <strong className="text-3xl font-bold tabular-nums">
             {formatWon(totalAsset)}
           </strong>
         </div>
-        <dl className="grid flex-1 grid-cols-5 gap-4">
+        <dl className="grid flex-1 grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
           <SummaryItem label="보유 현금" value={formatWon(account.cashKrw)} />
           <SummaryItem label="총 매수금액" value={formatWon(totalBuyAmount)} />
           <SummaryItem
@@ -213,7 +213,9 @@ function SummaryItem({
   return (
     <div className="flex flex-col gap-1">
       <dt className="text-xs text-text-secondary">{label}</dt>
-      <dd className={`text-lg font-semibold tabular-nums ${colorClass}`}>
+      <dd
+        className={`text-lg font-semibold tabular-nums whitespace-nowrap ${colorClass}`}
+      >
         {value}
       </dd>
     </div>
