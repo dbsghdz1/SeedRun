@@ -127,70 +127,72 @@ export default async function PortfolioPage() {
             보유한 코인이 없습니다
           </p>
         ) : (
-          <table className="w-full text-sm tabular-nums whitespace-nowrap">
-            <thead className="text-text-tertiary">
-              <tr className="border-b border-line-soft">
-                <th className="py-3 text-left font-normal">코인</th>
-                <th className="hidden py-3 text-right font-normal md:table-cell">
-                  보유수량
-                </th>
-                <th className="hidden py-3 text-right font-normal lg:table-cell">
-                  평균 매수가
-                </th>
-                <th className="hidden py-3 text-right font-normal lg:table-cell">
-                  현재가
-                </th>
-                <th className="py-3 text-right font-normal">평가금액</th>
-                <th className="py-3 text-right font-normal">평가손익</th>
-                <th className="hidden py-3 lg:table-cell">
-                  <span className="sr-only">거래</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.market} className="border-b border-line-soft">
-                  <td className="py-4">
-                    <div className="font-medium">{row.koreanName}</div>
-                    <div className="text-xs text-text-tertiary">
-                      {toPairLabel(row.market)}
-                    </div>
-                    <div className="text-xs text-text-tertiary lg:hidden">
-                      평단 {formatPrice(row.avgBuyPrice)}
-                    </div>
-                  </td>
-                  <td className="hidden py-4 text-right md:table-cell">
-                    {toDecimalString(row.quantity)}
-                  </td>
-                  <td className="hidden py-4 text-right lg:table-cell">
-                    {formatPrice(row.avgBuyPrice)}
-                  </td>
-                  <td className="hidden py-4 text-right lg:table-cell">
-                    {formatPrice(row.currentPrice)}
-                  </td>
-                  <td className="py-4 text-right font-medium">
-                    {formatWon(row.evaluationAmount)}
-                  </td>
-                  <td className="py-4 text-right">
-                    <div className={profitColor(row.pnl)}>
-                      {formatSignedWon(row.pnl)}
-                    </div>
-                    <div className={`text-xs ${profitColor(row.returnRate)}`}>
-                      {formatRate(row.returnRate)}
-                    </div>
-                  </td>
-                  <td className="hidden py-4 pl-6 text-right lg:table-cell">
-                    <Link
-                      href={`/?market=${row.market}`}
-                      className="rounded-control border border-line px-3 py-1.5 text-text-secondary hover:text-text-primary"
-                    >
-                      거래
-                    </Link>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm tabular-nums whitespace-nowrap">
+              <thead className="text-text-tertiary">
+                <tr className="border-b border-line-soft">
+                  <th className="py-3 text-left font-normal">코인</th>
+                  <th className="hidden py-3 text-right font-normal md:table-cell">
+                    보유수량
+                  </th>
+                  <th className="hidden py-3 text-right font-normal lg:table-cell">
+                    평균 매수가
+                  </th>
+                  <th className="hidden py-3 text-right font-normal lg:table-cell">
+                    현재가
+                  </th>
+                  <th className="py-3 text-right font-normal">평가금액</th>
+                  <th className="py-3 text-right font-normal">평가손익</th>
+                  <th className="hidden py-3 lg:table-cell">
+                    <span className="sr-only">거래</span>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.market} className="border-b border-line-soft">
+                    <td className="py-4">
+                      <div className="font-medium">{row.koreanName}</div>
+                      <div className="text-xs text-text-tertiary">
+                        {toPairLabel(row.market)}
+                      </div>
+                      <div className="text-xs text-text-tertiary lg:hidden">
+                        평단 {formatPrice(row.avgBuyPrice)}
+                      </div>
+                    </td>
+                    <td className="hidden py-4 text-right md:table-cell">
+                      {toDecimalString(row.quantity)}
+                    </td>
+                    <td className="hidden py-4 text-right lg:table-cell">
+                      {formatPrice(row.avgBuyPrice)}
+                    </td>
+                    <td className="hidden py-4 text-right lg:table-cell">
+                      {formatPrice(row.currentPrice)}
+                    </td>
+                    <td className="py-4 text-right font-medium">
+                      {formatWon(row.evaluationAmount)}
+                    </td>
+                    <td className="py-4 text-right">
+                      <div className={profitColor(row.pnl)}>
+                        {formatSignedWon(row.pnl)}
+                      </div>
+                      <div className={`text-xs ${profitColor(row.returnRate)}`}>
+                        {formatRate(row.returnRate)}
+                      </div>
+                    </td>
+                    <td className="hidden py-4 pl-6 text-right lg:table-cell">
+                      <Link
+                        href={`/?market=${row.market}`}
+                        className="rounded-control border border-line px-3 py-1.5 text-text-secondary hover:text-text-primary"
+                      >
+                        거래
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>
