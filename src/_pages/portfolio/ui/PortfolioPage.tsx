@@ -142,7 +142,7 @@ export default async function PortfolioPage() {
                 </th>
                 <th className="py-3 text-right font-normal">평가금액</th>
                 <th className="py-3 text-right font-normal">평가손익</th>
-                <th className="py-3">
+                <th className="hidden py-3 lg:table-cell">
                   <span className="sr-only">거래</span>
                 </th>
               </tr>
@@ -176,7 +176,7 @@ export default async function PortfolioPage() {
                       {formatRate(row.returnRate)}
                     </div>
                   </td>
-                  <td className="py-4 pl-6 text-right">
+                  <td className="hidden py-4 pl-6 text-right lg:table-cell">
                     <Link
                       href={`/?market=${row.market}`}
                       className="rounded-control border border-line px-3 py-1.5 text-text-secondary hover:text-text-primary"
