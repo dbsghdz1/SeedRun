@@ -12,7 +12,9 @@ export default async function HeaderCash() {
   return (
     <div className="glass-pill flex h-10 items-center gap-2 px-4 text-sm whitespace-nowrap">
       <Icon name="wallet" className="size-4 text-text-tertiary" />
-      <span className="text-text-tertiary hidden md:inline">보유 현금</span>
+      <span className="text-text-tertiary sr-only md:not-sr-only">
+        보유 현금
+      </span>
       <span className="font-semibold tabular-nums">
         {formatWon(account.cashKrw)}
       </span>
