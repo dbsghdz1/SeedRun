@@ -1,4 +1,4 @@
-import { calculateFee } from '@/entities/order';
+import { calculateFee } from './calculateFee';
 import { describe, expect, it } from 'vitest';
 
 describe('calculateFee', () => {
