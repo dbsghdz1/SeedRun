@@ -87,14 +87,14 @@ export default async function PortfolioPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="glass flex items-center gap-8 p-6">
-        <div className="flex flex-col gap-2 border-r border-line-soft pr-8">
+      <section className="glass flex flex-col xl:flex-row xl:items-center gap-6 p-6 xl:gap-8">
+        <div className="flex flex-col gap-2 border-b border-line-soft pb-6 xl:border-b-0 xl:border-r xl:pb-0 xl:pr-8">
           <span className="text-sm text-text-secondary">총 보유자산</span>
           <strong className="text-3xl font-bold tabular-nums">
             {formatWon(totalAsset)}
           </strong>
         </div>
-        <dl className="grid flex-1 grid-cols-5 gap-4">
+        <dl className="grid flex-1 grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
           <SummaryItem label="보유 현금" value={formatWon(account.cashKrw)} />
           <SummaryItem label="총 매수금액" value={formatWon(totalBuyAmount)} />
           <SummaryItem
@@ -127,61 +127,72 @@ export default async function PortfolioPage() {
             보유한 코인이 없습니다
           </p>
         ) : (
-          <table className="w-full text-sm tabular-nums">
-            <thead className="text-text-tertiary">
-              <tr className="border-b border-line-soft">
-                <th className="py-3 text-left font-normal">코인</th>
-                <th className="py-3 text-right font-normal">보유수량</th>
-                <th className="py-3 text-right font-normal">평균 매수가</th>
-                <th className="py-3 text-right font-normal">현재가</th>
-                <th className="py-3 text-right font-normal">평가금액</th>
-                <th className="py-3 text-right font-normal">평가손익</th>
-                <th className="py-3">
-                  <span className="sr-only">거래</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.market} className="border-b border-line-soft">
-                  <td className="py-4">
-                    <div className="font-medium">{row.koreanName}</div>
-                    <div className="text-xs text-text-tertiary">
-                      {toPairLabel(row.market)}
-                    </div>
-                  </td>
-                  <td className="py-4 text-right">
-                    {toDecimalString(row.quantity)}
-                  </td>
-                  <td className="py-4 text-right">
-                    {formatPrice(row.avgBuyPrice)}
-                  </td>
-                  <td className="py-4 text-right">
-                    {formatPrice(row.currentPrice)}
-                  </td>
-                  <td className="py-4 text-right font-medium">
-                    {formatWon(row.evaluationAmount)}
-                  </td>
-                  <td className="py-4 text-right">
-                    <div className={profitColor(row.pnl)}>
-                      {formatSignedWon(row.pnl)}
-                    </div>
-                    <div className={`text-xs ${profitColor(row.returnRate)}`}>
-                      {formatRate(row.returnRate)}
-                    </div>
-                  </td>
-                  <td className="py-4 pl-6 text-right">
-                    <Link
-                      href={`/?market=${row.market}`}
-                      className="rounded-control border border-line px-3 py-1.5 text-text-secondary hover:text-text-primary"
-                    >
-                      거래
-                    </Link>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm tabular-nums whitespace-nowrap">
+              <thead className="text-text-tertiary">
+                <tr className="border-b border-line-soft">
+                  <th className="py-3 text-left font-normal">코인</th>
+                  <th className="hidden py-3 text-right font-normal md:table-cell">
+                    보유수량
+                  </th>
+                  <th className="hidden py-3 text-right font-normal lg:table-cell">
+                    평균 매수가
+                  </th>
+                  <th className="hidden py-3 text-right font-normal lg:table-cell">
+                    현재가
+                  </th>
+                  <th className="py-3 text-right font-normal">평가금액</th>
+                  <th className="py-3 text-right font-normal">평가손익</th>
+                  <th className="hidden py-3 lg:table-cell">
+                    <span className="sr-only">거래</span>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.market} className="border-b border-line-soft">
+                    <td className="py-4">
+                      <div className="font-medium">{row.koreanName}</div>
+                      <div className="text-xs text-text-tertiary">
+                        {toPairLabel(row.market)}
+                      </div>
+                      <div className="text-xs text-text-tertiary lg:hidden">
+                        평단 {formatPrice(row.avgBuyPrice)}
+                      </div>
+                    </td>
+                    <td className="hidden py-4 text-right md:table-cell">
+                      {toDecimalString(row.quantity)}
+                    </td>
+                    <td className="hidden py-4 text-right lg:table-cell">
+                      {formatPrice(row.avgBuyPrice)}
+                    </td>
+                    <td className="hidden py-4 text-right lg:table-cell">
+                      {formatPrice(row.currentPrice)}
+                    </td>
+                    <td className="py-4 text-right font-medium">
+                      {formatWon(row.evaluationAmount)}
+                    </td>
+                    <td className="py-4 text-right">
+                      <div className={profitColor(row.pnl)}>
+                        {formatSignedWon(row.pnl)}
+                      </div>
+                      <div className={`text-xs ${profitColor(row.returnRate)}`}>
+                        {formatRate(row.returnRate)}
+                      </div>
+                    </td>
+                    <td className="hidden py-4 pl-6 text-right lg:table-cell">
+                      <Link
+                        href={`/?market=${row.market}`}
+                        className="rounded-control border border-line px-3 py-1.5 text-text-secondary hover:text-text-primary"
+                      >
+                        거래
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>
@@ -213,7 +224,9 @@ function SummaryItem({
   return (
     <div className="flex flex-col gap-1">
       <dt className="text-xs text-text-secondary">{label}</dt>
-      <dd className={`text-lg font-semibold tabular-nums ${colorClass}`}>
+      <dd
+        className={`text-lg font-semibold tabular-nums whitespace-nowrap ${colorClass}`}
+      >
         {value}
       </dd>
     </div>
