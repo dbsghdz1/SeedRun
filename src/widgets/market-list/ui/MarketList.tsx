@@ -62,6 +62,8 @@ export default function MarketList({
 
     socket.onmessage = async (event) => {
       const data = JSON.parse(await event.data.text());
+      // 상장 직후 체결이 아직 없는 코인은 trade_price가 null로 온다 (예: KRW-STRK)
+      if (data.trade_price === null) return;
       const next: Ticker = {
         market: data.code,
         trade_price: data.trade_price,
