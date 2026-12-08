@@ -8,6 +8,7 @@ import {
 import {
   getCurrentPrice,
   getKrwMarkets,
+  toPairLabel,
   toScaledPrice,
 } from '@/entities/market';
 import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
@@ -204,12 +205,6 @@ function profitColor(value: bigint) {
   if (value > 0n) return 'text-rise';
   if (value < 0n) return 'text-fall';
   return 'text-text-primary';
-}
-
-// 'KRW-BTC' → 'BTC/KRW'
-function toPairLabel(market: string) {
-  const [quote, base] = market.split('-');
-  return `${base}/${quote}`;
 }
 
 function SummaryItem({
