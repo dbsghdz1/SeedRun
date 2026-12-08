@@ -55,7 +55,6 @@ export function createTickerStore({
     reconnectMs,
   );
 
-  // flushMs마다: 묶음을 맵에 덮어써 새 맵으로 갈아 끼우고 구독자를 부른다
   function flush() {
     if (Object.keys(pending).length === 0) return;
     tickers = { ...tickers, ...pending };

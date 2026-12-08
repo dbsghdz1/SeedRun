@@ -1,10 +1,6 @@
 import type { Ticker } from './getCurrentPrice';
 import { parseTickerMessage } from '../model/parseTickerMessage';
 
-// 업비트와의 연결 하나를 맡는다: 열고, 닫고, 우리가 닫지 않았는데 끊기면 다시 연다.
-// 받은 메시지를 Ticker로 바꿔 store에 넘긴다. 값을 들고 있지는 않는다(그건 tickerStore).
-
-// 소켓에서 실제로 쓰는 다섯 개만 고른 모양. 테스트의 가짜 소켓도 이 다섯 개만 있으면 된다(#60)
 export type TickerSocket = Pick<
   WebSocket,
   'onopen' | 'onmessage' | 'onclose' | 'send' | 'close'
