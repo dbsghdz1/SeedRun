@@ -4,6 +4,7 @@ import {
   getCandles,
   getCurrentPrice,
   getKrwMarkets,
+  TickerSeed,
   toCandleRange,
 } from '@/entities/market';
 import type { KrwMarketData } from '@/entities/market';
@@ -58,6 +59,7 @@ export default async function ExchangePage({
     <div className="flex flex-col lg:flex-row xl:h-full gap-4">
       <div className="lg:w-72 h-80 lg:h-auto relative shrink-0 overflow-hidden glass">
         <div className="absolute inset-0">
+          <TickerSeed initial={tickers} />
           <MarketList
             markets={sortedMarkets}
             initialTickers={tickers}
