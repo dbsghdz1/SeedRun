@@ -74,7 +74,7 @@ export function createTickerConnection(
   }
 
   return {
-    start(nextCodes) {
+    start(nextCodes: string[]) {
       codes = nextCodes;
       open();
     },

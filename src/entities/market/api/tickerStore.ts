@@ -45,7 +45,7 @@ export function createTickerStore({
   const connection = createTickerConnection(
     connect,
     {
-      onTicker(ticker) {
+      onTicker(ticker: Ticker) {
         pending[ticker.market] = ticker;
       },
       onDisconnect() {
@@ -85,7 +85,7 @@ export function createTickerStore({
     pending = {};
   }
   return {
-    subscribe(onChange) {
+    subscribe(onChange: () => void) {
       listeners.add(onChange);
       startIfReady();
       return () => {
@@ -96,7 +96,7 @@ export function createTickerStore({
     getSnapshot() {
       return tickers;
     },
-    seed(initial) {
+    seed(initial: TickerMap) {
       if (!stale) return;
       tickers = initial;
       listeners.forEach((onChange) => onChange());
