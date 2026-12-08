@@ -24,6 +24,10 @@ export async function placeBuyOrder({
   quantity,
 }: PlaceBuyOrderInput) {
   const db = getDB();
+  const holdingKey = and(
+    eq(holdings.userId, userId),
+    eq(holdings.market, market),
+  );
 
   const result = await db.transaction(async (tx) => {
     const updatedAccounts = await tx
@@ -34,10 +38,7 @@ export async function placeBuyOrder({
 
     if (updatedAccounts.length === 0) return false;
 
-    const [holding] = await tx
-      .select()
-      .from(holdings)
-      .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
+    const [holding] = await tx.select().from(holdings).where(holdingKey);
 
     if (!holding) {
       await tx.insert(holdings).values({
@@ -64,7 +65,7 @@ export async function placeBuyOrder({
           quantity: toDecimalString(newQuantity),
           avgBuyPrice: toDecimalString(newAvgPrice),
         })
-        .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
+        .where(holdingKey);
     }
 
     await tx.insert(orders).values({
