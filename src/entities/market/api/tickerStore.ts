@@ -50,6 +50,7 @@ export function createTickerStore({
       },
       onDisconnect() {
         stale = true;
+        pending = {};
       },
     },
     reconnectMs,
