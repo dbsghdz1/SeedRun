@@ -28,13 +28,17 @@ export async function placeSellOrder({
   rate,
 }: PlaceSellOrderInput): Promise<PlaceSellOrderResult> {
   const db = getDB();
+  const holdingKey = and(
+    eq(holdings.userId, userId),
+    eq(holdings.market, market),
+  );
 
   const result = await db.transaction(
     async (tx): Promise<PlaceSellOrderResult> => {
       const [holding] = await tx
         .select()
         .from(holdings)
-        .where(and(eq(holdings.userId, userId), eq(holdings.market, market)))
+        .where(holdingKey)
         .for('update');
 
       if (!holding) {
@@ -54,11 +58,9 @@ export async function placeSellOrder({
           .set({
             quantity: toDecimalString(heldQuantity - sellQuantity),
           })
-          .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
+          .where(holdingKey);
       } else if (heldQuantity === sellQuantity) {
-        await tx
-          .delete(holdings)
-          .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
+        await tx.delete(holdings).where(holdingKey);
       } else {
         throw new Error('too many sell quantity');
       }
