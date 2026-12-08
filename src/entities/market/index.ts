@@ -8,3 +8,5 @@ export type { Ticker, PriceChange } from './api/getCurrentPrice';
 export { CHANGE_BADGE_CLASS, CHANGE_TEXT_CLASS } from './model/changeStyle';
 export { CANDLE_RANGES, toCandleRange } from './model/candleRange';
 export type { CandleRange } from './model/candleRange';
+export { default as TickerSeed } from './ui/TickerSeed';
+export { tickerStore } from './api/tickerStore';

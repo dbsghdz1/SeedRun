@@ -1,8 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import type { Ticker } from '@/entities/market';
-import { CHANGE_BADGE_CLASS, CHANGE_TEXT_CLASS } from '@/entities/market';
+import {
+  CHANGE_BADGE_CLASS,
+  CHANGE_TEXT_CLASS,
+  tickerStore,
+} from '@/entities/market';
 import {
   formatChangeRate,
   formatEok,
@@ -18,38 +22,13 @@ export default function MarketTicker({
   koreanName,
   initialTicker,
 }: MarketTickerProps) {
-  const [ticker, setTicker] = useState<Ticker>(initialTicker);
   const market = initialTicker.market;
-
-  useEffect(() => {
-    const socket = new WebSocket('wss://api.upbit.com/websocket/v1');
-
-    socket.onopen = () => {
-      socket.send(
-        JSON.stringify([
-          { ticket: crypto.randomUUID() },
-          { type: 'ticker', codes: [market] },
-        ]),
-      );
-    };
-
-    socket.onmessage = async (event) => {
-      const data = JSON.parse(await event.data.text());
-      setTicker({
-        market: data.code,
-        trade_price: data.trade_price,
-        change: data.change,
-        signed_change_rate: data.signed_change_rate,
-        signed_change_price: data.signed_change_price,
-        high_price: data.high_price,
-        low_price: data.low_price,
-        acc_trade_price_24h: data.acc_trade_price_24h,
-      });
-    };
-    return () => socket.close();
-  }, [market]);
-
   const symbol = market.replace('KRW-', '');
+  const ticker = useSyncExternalStore(
+    tickerStore.subscribe,
+    () => tickerStore.getSnapshot()[market] ?? initialTicker,
+    () => initialTicker,
+  );
   const changePrice = ticker.signed_change_price;
 
   return (
