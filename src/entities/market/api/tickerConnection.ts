@@ -55,7 +55,9 @@ export function createTickerConnection(
     current.onmessage = async (event) => {
       // 이 메시지를 보낸 소켓이 지금 소켓이 아니면(닫은 옛 소켓) 무시
       if (current !== socket) return;
-      const ticker = parseTickerMessage(await event.data.text());
+      const text = await event.data.text();
+      if (current !== socket) return;
+      const ticker = parseTickerMessage(text);
       if (ticker) handlers.onTicker(ticker);
     };
 
