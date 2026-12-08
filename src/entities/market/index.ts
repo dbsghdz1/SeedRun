@@ -4,7 +4,7 @@ export { getKrwMarkets } from './api/getKrwMarkets';
 export { getCandles } from './api/getCandles';
 export type { KrwMarketData } from './api/getKrwMarkets';
 export type { Candle } from './api/getCandles';
-export type { Ticker, PriceChange } from './api/getCurrentPrice';
+export type { Ticker, PriceChange } from './model/ticker';
 export { CHANGE_BADGE_CLASS, CHANGE_TEXT_CLASS } from './model/changeStyle';
 export { CANDLE_RANGES, toCandleRange } from './model/candleRange';
 export type { CandleRange } from './model/candleRange';

@@ -1,4 +1,4 @@
-import type { Ticker } from './getCurrentPrice';
+import type { Ticker } from '../model/ticker';
 import { parseTickerMessage } from '../model/parseTickerMessage';
 
 export type TickerSocket = Pick<

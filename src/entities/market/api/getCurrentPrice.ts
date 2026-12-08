@@ -1,15 +1,4 @@
-export type PriceChange = 'RISE' | 'FALL' | 'EVEN';
-
-export type Ticker = {
-  market: string;
-  trade_price: number;
-  change: PriceChange;
-  signed_change_rate: number;
-  signed_change_price: number;
-  high_price: number;
-  low_price: number;
-  acc_trade_price_24h: number;
-};
+import type { Ticker } from '../model/ticker';
 
 const URL = 'https://api.upbit.com/v1/ticker?markets=';
 export async function getCurrentPrice(coinCode: string): Promise<Ticker[]> {
