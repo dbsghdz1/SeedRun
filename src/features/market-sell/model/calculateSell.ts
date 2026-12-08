@@ -18,3 +18,7 @@ export function calculateRealizedPnl(
   const result = proceeds - fee - buyAmount;
   return result;
 }
+
+export function calculateNetProceeds(proceeds: bigint, fee: bigint): bigint {
+  return proceeds - fee;
+}

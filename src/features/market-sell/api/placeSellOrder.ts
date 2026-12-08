@@ -2,6 +2,7 @@ import 'server-only';
 import { accounts, getDB, holdings, orders } from '@/shared/db';
 import { and, eq, sql } from 'drizzle-orm';
 import {
+  calculateNetProceeds,
   calculateRealizedPnl,
   calculateSellQuantity,
 } from '../model/calculateSell';
@@ -67,7 +68,7 @@ export async function placeSellOrder({
 
       const proceeds = toWonAmount(sellQuantity, price);
       const fee = calculateFee(proceeds);
-      const netProceeds = proceeds - fee;
+      const netProceeds = calculateNetProceeds(proceeds, fee);
 
       if (netProceeds !== 0n) {
         await tx
