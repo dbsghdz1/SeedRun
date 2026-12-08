@@ -15,6 +15,12 @@
     commits: [], // { at, duration?, rows?, components? }
     events: [], // 브라우저가 잰 입력 이벤트 시간 (Event Timing)
     keyToPaint: [], // 키를 누른 순간부터 다음 화면이 그려진 직후까지 ms
+    // 아래는 이슈 #22 측정용으로 더한 필드다.
+    sockets: [], // 만들어진 업비트 소켓마다 { createdAt, codes }. 길이가 열린 소켓 수
+    firstPaintAt: null, // first-paint 시각
+    fcpAt: null, // first-contentful-paint 시각
+    firstMessageAt: null, // 어느 소켓이든 첫 메시지를 앱에 넘긴 시각
+    firstCommitAfterMessageAt: null, // 그 뒤 첫 React 커밋 시각
   };
   window.__MEASURE_RESULT__ = result;
 
@@ -26,6 +32,8 @@
     constructor() {
       this.readyState = 0;
       this.timers = [];
+      this.entry = { createdAt: performance.now(), codes: 0 };
+      result.sockets.push(this.entry);
       this.onopen = null;
       this.onmessage = null;
       this.onclose = null;
@@ -43,6 +51,7 @@
       const codes = new Set(request.find((part) => part.codes)?.codes ?? []);
       // 코인 하나만 구독하는 소켓은 가운데 칸의 현재가다. 목록 소켓만 센다.
       const isList = codes.size > 1;
+      this.entry.codes = codes.size;
       if (isList) {
         result.subscriptions += 1;
         result.subscribedAt = performance.now();
@@ -52,6 +61,9 @@
         if (!codes.has(code)) continue;
         const timer = setTimeout(() => {
           if (isList) result.delivered += 1;
+          if (result.firstMessageAt === null) {
+            result.firstMessageAt = performance.now();
+          }
           // 업비트는 글자가 아니라 바이너리로 보낸다. 앱 코드가 event.data.text()를 부른다.
           this.onmessage?.({ data: new Blob([json]) });
         }, t);
@@ -142,6 +154,12 @@
       if (root.containerInfo !== document) return;
 
       const commit = { at: performance.now() };
+      if (
+        result.firstMessageAt !== null &&
+        result.firstCommitAfterMessageAt === null
+      ) {
+        result.firstCommitAfterMessageAt = commit.at;
+      }
       // 프로파일링 빌드에서만 있는 값이다. 이번 커밋의 렌더 단계에 든 시간.
       const duration = root.current.actualDuration;
       if (typeof duration === 'number') commit.duration = duration;
@@ -151,6 +169,15 @@
     onPostCommitFiberRoot() {},
     onCommitFiberUnmount() {},
   };
+
+  new PerformanceObserver((list) => {
+    for (const entry of list.getEntries()) {
+      if (entry.name === 'first-paint') result.firstPaintAt = entry.startTime;
+      if (entry.name === 'first-contentful-paint') {
+        result.fcpAt = entry.startTime;
+      }
+    }
+  }).observe({ type: 'paint', buffered: true });
 
   // 3. 입력 지연 ------------------------------------------------------------
 

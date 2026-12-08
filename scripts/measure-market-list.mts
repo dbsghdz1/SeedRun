@@ -162,6 +162,11 @@ type ProbeResult = {
   commits: Commit[];
   events: { id: number; name: string; duration: number }[];
   keyToPaint: number[];
+  sockets?: { createdAt: number; codes: number }[];
+  firstPaintAt?: number | null;
+  fcpAt?: number | null;
+  firstMessageAt?: number | null;
+  firstCommitAfterMessageAt?: number | null;
 };
 type Message = [t: number, code: string, json: string];
 
@@ -447,6 +452,15 @@ try {
       keysSlowerThan16ms: new Set(typing.probe.events.map((e) => e.id)).size,
     },
     summary,
+    // 이슈 #22 측정용. 소켓 수와 첫 값이 화면에 닿을 때까지의 시각(페이지 시계 ms)
+    sockets: {
+      opened: idle.probe.sockets?.length ?? null,
+      list: idle.probe.sockets ?? null,
+      firstPaintAt: idle.probe.firstPaintAt ?? null,
+      fcpAt: idle.probe.fcpAt ?? null,
+      firstMessageAt: idle.probe.firstMessageAt ?? null,
+      firstCommitAfterMessageAt: idle.probe.firstCommitAfterMessageAt ?? null,
+    },
     raw: {
       commitMs: durations.map((ms) => round(ms, 2)),
       rowsPerCommit: commits.map((commit) => commit.rows ?? 0),
