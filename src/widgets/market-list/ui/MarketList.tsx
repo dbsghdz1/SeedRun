@@ -4,12 +4,13 @@ import {
   type CandleRange,
   type KrwMarketData,
   type Ticker,
+  tickerStore,
   toCandleRange,
 } from '@/entities/market';
 import { CHANGE_TEXT_CLASS } from '@/entities/market';
 import { formatChangeRate, formatTickerPrice } from '@/shared/lib/format';
 import { Icon } from '@/shared/ui/icon';
-import { useState, useEffect, memo, useDeferredValue } from 'react';
+import { useState, memo, useDeferredValue, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { matchScore } from '../model/matchScore';
@@ -30,8 +31,6 @@ const ROW =
 const ROW_SELECTED = 'bg-line-soft';
 const ROW_IDLE = 'hover:bg-line-soft';
 
-const TICKER_FLUSH_MS = 500;
-
 export default function MarketList({
   markets,
   initialTickers,
@@ -42,52 +41,14 @@ export default function MarketList({
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const keyword = deferredQuery.trim();
-  const [tickers, setTickers] = useState<TickerMap>(initialTickers);
-  const codes = markets
-    .map((item) => item.market)
-    .toSorted()
-    .join(',');
-  useEffect(() => {
-    const socket = new WebSocket('wss://api.upbit.com/websocket/v1');
-
-    let pending: TickerMap = {};
-    socket.onopen = () => {
-      socket.send(
-        JSON.stringify([
-          { ticket: crypto.randomUUID() },
-          { type: 'ticker', codes: codes.split(',') },
-        ]),
-      );
-    };
-
-    socket.onmessage = async (event) => {
-      const data = JSON.parse(await event.data.text());
-      // 상장 직후 체결이 아직 없는 코인은 trade_price가 null로 온다 (예: KRW-STRK)
-      if (data.trade_price === null) return;
-      const next: Ticker = {
-        market: data.code,
-        trade_price: data.trade_price,
-        change: data.change,
-        signed_change_rate: data.signed_change_rate,
-        signed_change_price: data.signed_change_price,
-        high_price: data.high_price,
-        low_price: data.low_price,
-        acc_trade_price_24h: data.acc_trade_price_24h,
-      };
-      pending[data.code] = next;
-    };
-
-    const interval = setInterval(() => {
-      const batch = pending;
-      if (Object.keys(batch).length === 0) return;
-      setTickers((prev) => ({ ...prev, ...batch }));
-      pending = {};
-    }, TICKER_FLUSH_MS);
-    return () => {
-      socket.close();
-      clearInterval(interval);
-    };
-  }, [codes]);
+  const tickers = useSyncExternalStore(
+    tickerStore.subscribe,
+    () => {
+      const map = tickerStore.getSnapshot();
+      return Object.keys(map).length > 0 ? map : initialTickers;
+    },
+    () => initialTickers,
+  );
 
   const filtered =
     keyword === ''
