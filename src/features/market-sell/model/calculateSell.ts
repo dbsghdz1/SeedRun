@@ -1,6 +1,9 @@
 import { toWonAmount } from '@/shared/lib/toWonAmount';
 
-export function calculateSellQuantity(heldQuantity: bigint, rate: bigint) {
+export function calculateSellQuantity(
+  heldQuantity: bigint,
+  rate: bigint,
+): bigint {
   const result = (heldQuantity * rate) / 100n;
   return result;
 }
