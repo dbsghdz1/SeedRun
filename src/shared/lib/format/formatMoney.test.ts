@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  formatNumber,
   formatPrice,
   formatRate,
   formatSignedWon,
@@ -7,6 +8,12 @@ import {
 } from './formatMoney';
 
 const WON = 100_000_000n;
+
+describe('formatNumber', () => {
+  it('세 자리마다 쉼표만 찍는다', () => {
+    expect(formatNumber(10_544_410n)).toBe('10,544,410');
+  });
+});
 
 describe('formatWon', () => {
   it('세 자리마다 쉼표를 찍고 원을 붙인다', () => {

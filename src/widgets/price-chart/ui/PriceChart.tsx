@@ -12,7 +12,7 @@ import {
 } from 'recharts';
 import type { Candle, CandleRange } from '@/entities/market';
 import { CANDLE_RANGES } from '@/entities/market';
-import { formatTickerPrice } from '@/shared/lib/format';
+import { formatTickerPrice, formatTickerWon } from '@/shared/lib/format';
 
 type PriceChartProps = {
   candles: Candle[];
@@ -86,10 +86,7 @@ export default function PriceChart({
               width={90}
             />
             <Tooltip
-              formatter={(value) => [
-                `${formatTickerPrice(Number(value))}원`,
-                '가격',
-              ]}
+              formatter={(value) => [formatTickerWon(Number(value)), '가격']}
               labelFormatter={(label) => String(label).replace('T', ' ')}
               contentStyle={{
                 background: 'var(--color-surface-deep)',

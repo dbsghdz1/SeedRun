@@ -1,5 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { formatChangeRate, formatEok, formatTickerPrice } from './formatTicker';
+import {
+  formatChangeRate,
+  formatEok,
+  formatTickerPrice,
+  formatTickerWon,
+} from './formatTicker';
+
+describe('formatTickerWon', () => {
+  it('가격 뒤에 원을 붙인다', () => {
+    expect(formatTickerWon(151280000)).toBe('151,280,000원');
+  });
+  it('소수 가격에도 원을 붙인다', () => {
+    expect(formatTickerWon(0.00123)).toBe('0.00123원');
+  });
+});
 
 describe('formatEok', () => {
   it('312,456,789,012원은 3,124억이다 (억 아래는 버림)', () => {

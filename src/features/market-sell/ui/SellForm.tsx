@@ -6,7 +6,7 @@ import type { KrwMarketData } from '@/entities/market';
 import { toScaledPrice } from '@/entities/market';
 import { calculateFee } from '@/entities/order';
 import { toDecimalString } from '@/shared/lib/decimal';
-import { formatTickerPrice, formatWon } from '@/shared/lib/format';
+import { formatTickerWon, formatWon } from '@/shared/lib/format';
 import { toWonAmount } from '@/shared/lib/toWonAmount';
 import { Icon } from '@/shared/ui/icon';
 import { InfoRow } from '@/shared/ui/info-row';
@@ -74,7 +74,7 @@ export default function SellForm({
       </div>
 
       <div className="flex flex-col gap-2 border-t border-line-soft pt-4">
-        <InfoRow label="예상 체결가" value={`${formatTickerPrice(price)}원`} />
+        <InfoRow label="예상 체결가" value={formatTickerWon(price)} />
         <InfoRow
           label="매도 수량"
           value={`${toDecimalString(sellQuantity)} ${symbol}`}
