@@ -78,8 +78,18 @@ export function createTickerStore({
       return tickers;
     },
     seed(initial: TickerMap) {
-      if (!stale) return;
-      tickers = initial;
+      if (!stale) {
+        const newCoinKey = Object.keys(initial).filter(
+          (key) => !(key in tickers),
+        );
+
+        if (newCoinKey.length === 0) {
+          return;
+        }
+        tickers = { ...initial, ...tickers };
+      } else {
+        tickers = initial;
+      }
       listeners.forEach((onChange) => onChange());
       startIfReady();
     },
