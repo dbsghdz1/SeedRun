@@ -5,14 +5,12 @@ import {
   type KrwMarketData,
   type Ticker,
   tickerStore,
-  toCandleRange,
 } from '@/entities/market';
 import { CHANGE_TEXT_CLASS } from '@/entities/market';
 import { formatChangeRate, formatTickerPrice } from '@/shared/lib/format';
 import { Icon } from '@/shared/ui/icon';
 import { useState, memo, useDeferredValue, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { MESSAGES } from '../config/messages';
 import { searchMarkets } from '../model/searchMarkets';
 
@@ -23,6 +21,7 @@ type MarketListProps = {
   markets: KrwMarketData[];
   initialTickers: TickerMap;
   selectedMarket: string;
+  range: CandleRange;
 };
 
 const ROW =
@@ -34,9 +33,8 @@ export default function MarketList({
   markets,
   initialTickers,
   selectedMarket,
+  range,
 }: MarketListProps) {
-  const params = useSearchParams().get('range');
-  const range = toCandleRange(params ?? undefined);
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const keyword = deferredQuery.trim();

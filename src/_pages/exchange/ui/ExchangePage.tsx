@@ -61,6 +61,7 @@ export default async function ExchangePage({
             markets={sortedMarkets}
             initialTickers={tickers}
             selectedMarket={selectedMarket.market}
+            range={range}
           />
         </div>
       </div>
