@@ -13,6 +13,7 @@ import { MarketList } from '@/widgets/market-list';
 import { MarketTicker } from '@/widgets/market-ticker';
 import { OrderPanel } from '@/widgets/order-panel';
 import { PriceChart } from '@/widgets/price-chart';
+import { sortByTradeVolume } from '../model/sortByTradeVolume';
 
 type ExchangePageProps = {
   searchParams: Promise<{ market?: string; range?: string }>;
@@ -42,11 +43,7 @@ export default async function ExchangePage({
   const selectedTicker = tickers[selectedMarket.market];
   const candles = await getCandles(selectedMarket.market, range);
 
-  const sortedMarkets = krwMarkets.toSorted(
-    (a, b) =>
-      (tickers[b.market]?.acc_trade_price_24h ?? 0) -
-      (tickers[a.market]?.acc_trade_price_24h ?? 0),
-  );
+  const sortedMarkets = sortByTradeVolume(krwMarkets, tickers);
 
   const account = await getMyAccount();
   const holdings = account ? await getHoldings(account.userId) : [];
