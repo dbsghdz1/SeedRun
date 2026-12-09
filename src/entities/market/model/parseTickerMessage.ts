@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Ticker } from '../api/getCurrentPrice';
+import type { Ticker } from './ticker';
 
 const UpbitTickerMessage = z.object({
   code: z.string(),

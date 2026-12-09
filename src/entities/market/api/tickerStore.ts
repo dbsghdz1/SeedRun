@@ -1,4 +1,4 @@
-import type { Ticker } from './getCurrentPrice';
+import type { Ticker } from '../model/ticker';
 import { createTickerConnection, TickerSocket } from './tickerConnection';
 
 // 시세를 한곳에 들고 있다가 0.5초마다 모아서 구독자(목록, 현재가)에게 알린다.
