@@ -13,12 +13,10 @@ import { Icon } from '@/shared/ui/icon';
 import { useState, memo, useDeferredValue, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { matchScore } from '../model/matchScore';
+import { searchMarkets } from '../model/searchMarkets';
 
 // 마켓 코드(KRW-BTC 등)별 시세
 type TickerMap = Record<string, Ticker>;
-
-type ScoredMarket = { item: KrwMarketData; score: number };
 
 type MarketListProps = {
   markets: KrwMarketData[];
@@ -50,14 +48,7 @@ export default function MarketList({
     () => initialTickers,
   );
 
-  const filtered =
-    keyword === ''
-      ? markets
-      : markets
-          .map((item) => ({ item, score: matchScore(item, keyword) }))
-          .filter((coin): coin is ScoredMarket => coin.score !== null)
-          .toSorted((a, b) => a.score - b.score)
-          .map((coin) => coin.item);
+  const filtered = searchMarkets(markets, keyword);
 
   return (
     <div className="flex h-full flex-col">
