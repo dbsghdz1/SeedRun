@@ -1,3 +1,5 @@
+import { MESSAGES } from '../config/messages';
+
 export type CandleRange = 'day' | 'week' | 'month' | 'quarter';
 
 type CandleRangeConfig = {
@@ -7,10 +9,10 @@ type CandleRangeConfig = {
 };
 
 export const CANDLE_RANGES: Record<CandleRange, CandleRangeConfig> = {
-  day: { label: '1일', path: 'minutes/10', count: 144 },
-  week: { label: '1주', path: 'minutes/60', count: 168 },
-  month: { label: '1달', path: 'days', count: 30 },
-  quarter: { label: '3달', path: 'days', count: 90 },
+  day: { label: MESSAGES.candleRange.day, path: 'minutes/10', count: 144 },
+  week: { label: MESSAGES.candleRange.week, path: 'minutes/60', count: 168 },
+  month: { label: MESSAGES.candleRange.month, path: 'days', count: 30 },
+  quarter: { label: MESSAGES.candleRange.quarter, path: 'days', count: 90 },
 };
 
 export function toCandleRange(value: string | undefined): CandleRange {
