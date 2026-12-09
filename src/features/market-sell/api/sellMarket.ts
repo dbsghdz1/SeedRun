@@ -1,7 +1,7 @@
 'use server';
 
 import { auth } from '@clerk/nextjs/server';
-import { getCurrentPrice, toScaledPrice } from '@/entities/market';
+import { getCurrentPrice, type Ticker, toScaledPrice } from '@/entities/market';
 import { placeSellOrder, type SellFailReason } from './placeSellOrder';
 import { refresh } from 'next/cache';
 import { MESSAGES } from '../config/messages';
@@ -40,7 +40,13 @@ export async function sellMarket(
     return { ok: false, message: MESSAGES.error.marketMissing };
   }
 
-  const [currentPrice] = await getCurrentPrice(market);
+  let currentPrice: Ticker | undefined;
+
+  try {
+    [currentPrice] = await getCurrentPrice(market);
+  } catch {
+    return { ok: false, message: MESSAGES.error.priceMissing };
+  }
 
   if (!currentPrice) {
     return { ok: false, message: MESSAGES.error.priceMissing };

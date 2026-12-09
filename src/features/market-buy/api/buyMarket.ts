@@ -1,6 +1,6 @@
 'use server';
 
-import { toScaledPrice, getCurrentPrice } from '@/entities/market';
+import { toScaledPrice, getCurrentPrice, type Ticker } from '@/entities/market';
 import { auth } from '@clerk/nextjs/server';
 import { calculateFee } from '@/entities/order';
 import { calculateCost, calculateQuantity } from '../model/calculateBuy';
@@ -32,7 +32,16 @@ export async function buyMarket(_prevState: unknown, formData: FormData) {
 
   if (typeof marketText !== 'string')
     throw new Error(MESSAGES.error.marketNotString);
-  const currentPrice = await getCurrentPrice(marketText);
+  let currentPrice: Ticker[] | undefined;
+
+  try {
+    currentPrice = await getCurrentPrice(marketText);
+    if (currentPrice.length === 0) {
+      return { ok: false, message: MESSAGES.error.marketMissing };
+    }
+  } catch {
+    return { ok: false, message: MESSAGES.error.marketMissing };
+  }
   const tradePrice = toScaledPrice(currentPrice[0].trade_price);
 
   const cost = calculateCost(userOrderAmount);

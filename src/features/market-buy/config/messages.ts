@@ -18,6 +18,7 @@ export const MESSAGES = {
     amountNotNumeric: '금액은 숫자로만 입력해 주세요',
     amountBelowMinimum: '최소 주문 금액은 5,000원입니다',
     insufficientCash: '잔액이 부족합니다',
+    marketMissing: 'Market이 없습니다.',
     amountNotString: '금액 string 아님 에러',
     marketNotString: '시장이 string이 아님 에러',
   },
