@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  amountForPercent,
   calculateCost,
   calculateQuantity,
   calculateAvgPrice,
@@ -55,5 +56,27 @@ describe('calculateAvgPrice', () => {
     expect(calculateAvgPrice(0n, 0n, 100_000n, 10_000_000_000_000_000n)).toBe(
       10_000_000_000_000_000n,
     );
+  });
+});
+
+describe('amountForPercent', () => {
+  it('100만원의 최대는 수수료 몫을 남긴 999,500원이다', () => {
+    expect(amountForPercent(1_000_000n, 100n)).toBe(999_500n);
+  });
+
+  it('100만원의 50%는 499,750원이다', () => {
+    expect(amountForPercent(1_000_000n, 50n)).toBe(499_750n);
+  });
+
+  it('100만원의 10%는 99,950원이다', () => {
+    expect(amountForPercent(1_000_000n, 10n)).toBe(99_950n);
+  });
+
+  it('현금이 0원이면 0원이다', () => {
+    expect(amountForPercent(0n, 100n)).toBe(0n);
+  });
+
+  it('수수료까지 낸 값이 현금을 넘지 않는다 (10,004원이면 9,999원)', () => {
+    expect(amountForPercent(10_004n, 100n)).toBe(9_999n);
   });
 });

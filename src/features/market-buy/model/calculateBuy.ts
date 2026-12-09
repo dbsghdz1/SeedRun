@@ -24,3 +24,8 @@ export function calculateAvgPrice(
 
   return totalPrice / totalQuantity;
 }
+
+// 수수료까지 내도 현금을 넘지 않는 가장 큰 주문 금액: 금액 × 1.0005 ≤ 현금
+export function amountForPercent(cash: bigint, percent: bigint): bigint {
+  return (cash * percent * 10_000n) / (100n * 10_005n);
+}
