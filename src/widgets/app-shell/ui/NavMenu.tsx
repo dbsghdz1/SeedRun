@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@/shared/ui/icon';
+import { MESSAGES } from '../config/messages';
 import { NAV_ITEMS } from '../config/navigation';
 
 const ITEM_BASE =
@@ -17,18 +18,20 @@ export default function NavMenu() {
 
   return (
     <nav className="flex flex-col gap-1">
-      <span className="mb-1 px-3 text-xs text-text-tertiary">메뉴</span>
+      <span className="mb-1 px-3 text-xs text-text-tertiary">
+        {MESSAGES.menu}
+      </span>
       {NAV_ITEMS.map((item) => {
         if (!item.ready) {
           return (
             <span
               key={item.href}
               className={`${ITEM_BASE} ${ITEM_NOT_READY}`}
-              title="준비 중"
+              title={MESSAGES.notReady}
             >
               <Icon name={item.icon} />
               {item.label}
-              <span className="ml-auto text-xs">준비 중</span>
+              <span className="ml-auto text-xs">{MESSAGES.notReady}</span>
             </span>
           );
         }

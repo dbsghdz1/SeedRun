@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm';
 import { getDB, accounts } from '@/shared/db';
 import { ensureAccount } from './ensureAccount';
 import { auth } from '@clerk/nextjs/server';
+import { MESSAGES } from '../config/messages';
 
 export async function getMyAccount() {
   const { userId } = await auth();
@@ -11,7 +12,7 @@ export async function getMyAccount() {
   const user = await currentUser();
   if (!user) return null;
 
-  const nickname = user.username ?? user.firstName ?? '투자자';
+  const nickname = user.username ?? user.firstName ?? MESSAGES.defaultNickname;
   await ensureAccount(user.id, nickname);
 
   const db = getDB();
