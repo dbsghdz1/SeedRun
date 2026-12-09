@@ -11,6 +11,7 @@ import { toWonAmount } from '@/shared/lib/toWonAmount';
 import { Icon } from '@/shared/ui/icon';
 import { InfoRow } from '@/shared/ui/info-row';
 import { sellMarket } from '../api/sellMarket';
+import { MESSAGES } from '../config/messages';
 import { calculateSellQuantity } from '../model/calculateSell';
 
 type SellFormProps = {
@@ -23,7 +24,7 @@ const RATIOS = [
   { label: '10%', rate: 10n },
   { label: '25%', rate: 25n },
   { label: '50%', rate: 50n },
-  { label: '최대', rate: 100n },
+  { label: MESSAGES.maxRatio, rate: 100n },
 ];
 
 const RATIO_BASE = 'h-9 rounded-control border text-sm';
@@ -50,15 +51,15 @@ export default function SellForm({
       <input type="hidden" name="rate" value={String(rate)} />
 
       <div className="flex flex-col gap-2">
-        <InfoRow label="주문 유형" value="시장가" />
+        <InfoRow label={MESSAGES.orderType} value={MESSAGES.marketOrder} />
         <InfoRow
-          label="보유 수량"
+          label={MESSAGES.heldQuantity}
           value={`${toDecimalString(held)} ${symbol}`}
         />
       </div>
 
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-semibold">매도 비율</span>
+        <span className="text-sm font-semibold">{MESSAGES.sellRatio}</span>
         <div className="grid grid-cols-4 gap-2">
           {RATIOS.map((ratio) => (
             <button
@@ -74,14 +75,17 @@ export default function SellForm({
       </div>
 
       <div className="flex flex-col gap-2 border-t border-line-soft pt-4">
-        <InfoRow label="예상 체결가" value={formatTickerWon(price)} />
         <InfoRow
-          label="매도 수량"
+          label={MESSAGES.expectedPrice}
+          value={formatTickerWon(price)}
+        />
+        <InfoRow
+          label={MESSAGES.sellQuantity}
           value={`${toDecimalString(sellQuantity)} ${symbol}`}
         />
-        <InfoRow label="수수료 (0.05%)" value={formatWon(fee)} />
+        <InfoRow label={MESSAGES.fee} value={formatWon(fee)} />
         <InfoRow
-          label="받을 금액"
+          label={MESSAGES.proceeds}
           value={formatWon(proceeds - fee)}
           emphasize
         />
@@ -92,26 +96,26 @@ export default function SellForm({
           href="/sign-in"
           className="flex h-12 items-center justify-center rounded-control bg-fall font-semibold text-text-primary"
         >
-          로그인하고 주문하기
+          {MESSAGES.signInToOrder}
         </Link>
       ) : (
         <button
           disabled={isPending || sellQuantity === 0n}
           className="h-12 rounded-control bg-fall font-semibold text-text-primary disabled:opacity-50"
         >
-          {market.korean_name} 매도
+          {market.korean_name} {MESSAGES.sellAction}
         </button>
       )}
 
       {state && (
         <p className="text-center text-sm text-text-secondary">
-          {state.ok ? '매도가 체결되었습니다' : state.message}
+          {state.ok ? MESSAGES.filled : state.message}
         </p>
       )}
 
       <p className="flex gap-1.5 text-xs text-text-tertiary">
         <Icon name="info" className="mt-px size-3.5 shrink-0" />
-        시장가 주문은 주문 시점의 현재가로 바로 체결됩니다.
+        {MESSAGES.marketOrderNotice}
       </p>
     </form>
   );

@@ -6,6 +6,7 @@ import { calculateFee } from '@/entities/order';
 import { calculateCost, calculateQuantity } from '../model/calculateBuy';
 import { placeBuyOrder } from './placeBuyOrder';
 import { refresh } from 'next/cache';
+import { MESSAGES } from '../config/messages';
 
 const MIN_ORDER_AMOUNT = 5_000n;
 
@@ -15,21 +16,22 @@ export async function buyMarket(_prevState: unknown, formData: FormData) {
   const marketText = formData.get('market');
 
   if (!userId) {
-    return { ok: false, message: '로그인을 하지 않았습니다' };
+    return { ok: false, message: MESSAGES.error.notSignedIn };
   }
-  if (typeof amountText !== 'string') throw new Error('금액 string 아님 에러');
+  if (typeof amountText !== 'string')
+    throw new Error(MESSAGES.error.amountNotString);
 
   if (!/^\d+$/.test(amountText)) {
-    return { ok: false, message: '금액은 숫자로만 입력해 주세요' };
+    return { ok: false, message: MESSAGES.error.amountNotNumeric };
   }
 
   const userOrderAmount = BigInt(amountText);
   if (userOrderAmount < MIN_ORDER_AMOUNT) {
-    return { ok: false, message: '최소 주문 금액은 5,000원입니다' };
+    return { ok: false, message: MESSAGES.error.amountBelowMinimum };
   }
 
   if (typeof marketText !== 'string')
-    throw new Error('시장이 string이 아님 에러');
+    throw new Error(MESSAGES.error.marketNotString);
   const currentPrice = await getCurrentPrice(marketText);
   const tradePrice = toScaledPrice(currentPrice[0].trade_price);
 
@@ -48,7 +50,7 @@ export async function buyMarket(_prevState: unknown, formData: FormData) {
   });
 
   if (!isPlaced) {
-    return { ok: false, message: '잔액이 부족합니다' };
+    return { ok: false, message: MESSAGES.error.insufficientCash };
   }
 
   refresh();

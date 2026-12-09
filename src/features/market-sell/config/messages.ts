@@ -1,0 +1,23 @@
+export const MESSAGES = {
+  orderType: '주문 유형',
+  marketOrder: '시장가',
+  heldQuantity: '보유 수량',
+  sellRatio: '매도 비율',
+  maxRatio: '최대',
+  expectedPrice: '예상 체결가',
+  sellQuantity: '매도 수량',
+  fee: '수수료 (0.05%)',
+  proceeds: '받을 금액',
+  signInToOrder: '로그인하고 주문하기',
+  filled: '매도가 체결되었습니다',
+  marketOrderNotice: '시장가 주문은 주문 시점의 현재가로 바로 체결됩니다.',
+  sellAction: '매도',
+  error: {
+    notSignedIn: '로그인을 하지 않았습니다',
+    invalidRate: '매도 비율은 1부터 100까지의 정수로 입력해 주세요',
+    marketMissing: 'Market이 없습니다.',
+    priceMissing: '가격값이 없습니다',
+    notHeld: '보유하지 않은 코인입니다',
+    quantityTooSmall: '매도 수량이 너무 적습니다',
+  },
+} as const;

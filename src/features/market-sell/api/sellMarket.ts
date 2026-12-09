@@ -4,10 +4,11 @@ import { auth } from '@clerk/nextjs/server';
 import { getCurrentPrice, toScaledPrice } from '@/entities/market';
 import { placeSellOrder, SellFailReason } from './placeSellOrder';
 import { refresh } from 'next/cache';
+import { MESSAGES } from '../config/messages';
 
 const SELL_FAIL_MESSAGES: Record<SellFailReason, string> = {
-  notHeld: '보유하지 않은 코인입니다',
-  quantityTooSmall: '매도 수량이 너무 적습니다',
+  notHeld: MESSAGES.error.notHeld,
+  quantityTooSmall: MESSAGES.error.quantityTooSmall,
 };
 
 type SellMarketResult = { ok: true } | { ok: false; message: string };
@@ -19,12 +20,12 @@ export async function sellMarket(
   const { userId } = await auth();
 
   if (!userId) {
-    return { ok: false, message: '로그인을 하지 않았습니다' };
+    return { ok: false, message: MESSAGES.error.notSignedIn };
   }
 
   const market = formData.get('market');
   const rateText = formData.get('rate');
-  const RATE_MESSAGE = '매도 비율은 1부터 100까지의 정수로 입력해 주세요';
+  const RATE_MESSAGE = MESSAGES.error.invalidRate;
 
   if (typeof rateText !== 'string' || !/^\d+$/.test(rateText)) {
     return { ok: false, message: RATE_MESSAGE };
@@ -36,13 +37,13 @@ export async function sellMarket(
   }
 
   if (typeof market !== 'string') {
-    return { ok: false, message: 'Market이 없습니다.' };
+    return { ok: false, message: MESSAGES.error.marketMissing };
   }
 
   const [currentPrice] = await getCurrentPrice(market);
 
   if (!currentPrice) {
-    return { ok: false, message: '가격값이 없습니다' };
+    return { ok: false, message: MESSAGES.error.priceMissing };
   }
   const price = toScaledPrice(currentPrice.trade_price);
 
