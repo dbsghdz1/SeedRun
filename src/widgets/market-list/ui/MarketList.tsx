@@ -13,6 +13,7 @@ import { Icon } from '@/shared/ui/icon';
 import { useState, memo, useDeferredValue, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { MESSAGES } from '../config/messages';
 import { matchScore } from '../model/matchScore';
 
 // 마켓 코드(KRW-BTC 등)별 시세
@@ -66,7 +67,7 @@ export default function MarketList({
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="코인명 또는 심볼 검색"
+          placeholder={MESSAGES.searchPlaceholder}
           className="w-full bg-transparent text-sm text-text-primary outline-none placeholder:text-text-tertiary"
         />
       </label>
@@ -74,9 +75,9 @@ export default function MarketList({
       <div
         className={`${ROW} border-b border-line-soft pb-2 text-xs text-text-tertiary`}
       >
-        <span>코인</span>
-        <span className="text-right">현재가</span>
-        <span className="text-right">전일 대비</span>
+        <span>{MESSAGES.columnCoin}</span>
+        <span className="text-right">{MESSAGES.columnPrice}</span>
+        <span className="text-right">{MESSAGES.columnChange}</span>
       </div>
 
       <div className="flex-1 overflow-y-auto scrollbar-none">

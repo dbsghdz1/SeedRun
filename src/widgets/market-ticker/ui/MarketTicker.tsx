@@ -13,6 +13,7 @@ import {
   formatEok,
   formatTickerPrice,
 } from '@/shared/lib/format';
+import { MESSAGES } from '../config/messages';
 
 type MarketTickerProps = {
   koreanName: string;
@@ -60,24 +61,24 @@ export default function MarketTicker({
           {formatChangeRate(ticker.signed_change_rate)}
         </span>
         <span className={`tabular-nums ${CHANGE_TEXT_CLASS[ticker.change]}`}>
-          전일 대비 {changePrice > 0 ? '+' : ''}
+          {MESSAGES.changeFromPrevious} {changePrice > 0 ? '+' : ''}
           {formatTickerPrice(changePrice)}
         </span>
       </div>
 
       <dl className="flex gap-10 text-sm">
         <Stat
-          label="고가"
+          label={MESSAGES.high}
           value={formatTickerPrice(ticker.high_price)}
           colorClass="text-rise"
         />
         <Stat
-          label="저가"
+          label={MESSAGES.low}
           value={formatTickerPrice(ticker.low_price)}
           colorClass="text-fall"
         />
         <Stat
-          label="거래대금 (24H)"
+          label={MESSAGES.tradeValue24h}
           value={formatEok(ticker.acc_trade_price_24h)}
           colorClass="text-text-primary"
         />

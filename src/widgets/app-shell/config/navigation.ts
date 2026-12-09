@@ -1,4 +1,5 @@
 import type { IconName } from '@/shared/ui/icon';
+import { MESSAGES } from './messages';
 
 export type NavItem = {
   href: string;
@@ -11,22 +12,22 @@ export type NavItem = {
 export const NAV_ITEMS: NavItem[] = [
   {
     href: '/',
-    label: '거래소',
-    description: '원화 마켓 시세와 시장가 주문',
+    label: MESSAGES.nav.exchange.label,
+    description: MESSAGES.nav.exchange.description,
     icon: 'chart-candlestick',
     ready: true,
   },
   {
     href: '/portfolio',
-    label: '내 자산',
-    description: '보유 코인과 매매 내역',
+    label: MESSAGES.nav.portfolio.label,
+    description: MESSAGES.nav.portfolio.description,
     icon: 'wallet',
     ready: true,
   },
   {
     href: '/ranking',
-    label: '랭킹',
-    description: '총자산 수익률 기준 순위',
+    label: MESSAGES.nav.ranking.label,
+    description: MESSAGES.nav.ranking.description,
     icon: 'trophy',
     ready: false,
   },

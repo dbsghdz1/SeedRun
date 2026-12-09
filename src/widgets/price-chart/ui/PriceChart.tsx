@@ -13,6 +13,7 @@ import {
 import type { Candle, CandleRange } from '@/entities/market';
 import { CANDLE_RANGES } from '@/entities/market';
 import { formatTickerPrice, formatTickerWon } from '@/shared/lib/format';
+import { MESSAGES } from '../config/messages';
 
 type PriceChartProps = {
   candles: Candle[];
@@ -44,7 +45,7 @@ export default function PriceChart({
   return (
     <div className="flex h-full flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">가격 추이</h2>
+        <h2 className="text-lg font-semibold">{MESSAGES.title}</h2>
         <nav className="flex gap-1 rounded-control bg-surface-deep p-1">
           {Object.entries(CANDLE_RANGES).map(([key, config]) => (
             <Link
@@ -86,7 +87,10 @@ export default function PriceChart({
               width={90}
             />
             <Tooltip
-              formatter={(value) => [formatTickerWon(Number(value)), '가격']}
+              formatter={(value) => [
+                formatTickerWon(Number(value)),
+                MESSAGES.tooltipPrice,
+              ]}
               labelFormatter={(label) => String(label).replace('T', ' ')}
               contentStyle={{
                 background: 'var(--color-surface-deep)',
