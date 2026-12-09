@@ -2,7 +2,7 @@
 
 import { auth } from '@clerk/nextjs/server';
 import { getCurrentPrice, toScaledPrice } from '@/entities/market';
-import { placeSellOrder, SellFailReason } from './placeSellOrder';
+import { placeSellOrder, type SellFailReason } from './placeSellOrder';
 import { refresh } from 'next/cache';
 
 const SELL_FAIL_MESSAGES: Record<SellFailReason, string> = {
