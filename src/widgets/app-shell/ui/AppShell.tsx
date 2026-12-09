@@ -7,6 +7,7 @@ import NavMenu from './NavMenu';
 import PageHeading from './PageHeading';
 import SidebarUser from './SidebarUser';
 import { APP_NAME } from '@/shared/config';
+import { MESSAGES } from '../config/messages';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
@@ -36,7 +37,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 href="/sign-in"
                 className="flex h-10 items-center rounded-control bg-accent px-4 text-sm font-semibold text-text-primary md:hidden"
               >
-                로그인
+                {MESSAGES.signIn}
               </Link>
             </Show>
           </div>

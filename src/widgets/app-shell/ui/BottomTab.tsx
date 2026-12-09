@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@/shared/ui/icon';
+import { MESSAGES } from '../config/messages';
 import { NAV_ITEMS } from '../config/navigation';
 
 const TAB_BASE =
@@ -22,7 +23,7 @@ export default function BottomTab() {
             <span
               key={item.href}
               className={`${TAB_BASE} ${TAB_NOT_READY}`}
-              title="준비 중"
+              title={MESSAGES.notReady}
             >
               <Icon name={item.icon} />
               {item.label}
