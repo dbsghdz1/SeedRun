@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { currentUser } from '@clerk/nextjs/server';
+import { MESSAGES } from '../config/messages';
 
 export default async function SidebarUser() {
   const user = await currentUser();
@@ -10,12 +11,12 @@ export default async function SidebarUser() {
         href="/sign-in"
         className="flex h-11 items-center justify-center rounded-control bg-accent font-semibold text-text-primary"
       >
-        로그인
+        {MESSAGES.signIn}
       </Link>
     );
   }
 
-  const nickname = user.username ?? user.firstName ?? '투자자';
+  const nickname = user.username ?? user.firstName ?? MESSAGES.defaultNickname;
 
   return (
     <div className="flex items-center gap-3 rounded-control border border-line px-3 py-3">

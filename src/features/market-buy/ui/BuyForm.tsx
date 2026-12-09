@@ -15,6 +15,7 @@ import {
 import { Icon } from '@/shared/ui/icon';
 import { InfoRow } from '@/shared/ui/info-row';
 import { buyMarket } from '../api/buyMarket';
+import { MESSAGES } from '../config/messages';
 import {
   amountForPercent,
   calculateCost,
@@ -32,7 +33,7 @@ const RATIOS = [
   { label: '10%', percent: 10n },
   { label: '25%', percent: 25n },
   { label: '50%', percent: 50n },
-  { label: '최대', percent: 100n },
+  { label: MESSAGES.maxRatio, percent: 100n },
 ];
 
 export default function BuyForm({
@@ -57,19 +58,19 @@ export default function BuyForm({
       <input type="hidden" name="amount" value={amountText} />
 
       <div className="flex flex-col gap-2">
-        <InfoRow label="주문 유형" value="시장가" />
+        <InfoRow label={MESSAGES.orderType} value={MESSAGES.marketOrder} />
         <InfoRow
-          label="주문 가능"
+          label={MESSAGES.available}
           value={cash === null ? '-' : formatWon(cash)}
         />
         <InfoRow
-          label="보유 수량"
+          label={MESSAGES.heldQuantity}
           value={`${toDecimalString(heldQuantity)} ${symbol}`}
         />
       </div>
 
       <label className="flex flex-col gap-2">
-        <span className="text-sm font-semibold">주문 금액</span>
+        <span className="text-sm font-semibold">{MESSAGES.orderAmount}</span>
         <span className="flex h-12 items-center gap-2 rounded-control border border-line px-4 focus-within:border-accent">
           <input
             inputMode="numeric"
@@ -100,13 +101,16 @@ export default function BuyForm({
       </div>
 
       <div className="flex flex-col gap-2 border-t border-line-soft pt-4">
-        <InfoRow label="예상 체결가" value={formatTickerWon(price)} />
         <InfoRow
-          label="예상 수량"
+          label={MESSAGES.expectedPrice}
+          value={formatTickerWon(price)}
+        />
+        <InfoRow
+          label={MESSAGES.expectedQuantity}
           value={`${toDecimalString(quantity)} ${symbol}`}
         />
-        <InfoRow label="수수료 (0.05%)" value={formatWon(fee)} />
-        <InfoRow label="총 차감 금액" value={formatWon(cost)} emphasize />
+        <InfoRow label={MESSAGES.fee} value={formatWon(fee)} />
+        <InfoRow label={MESSAGES.totalCost} value={formatWon(cost)} emphasize />
       </div>
 
       {cash === null ? (
@@ -114,26 +118,26 @@ export default function BuyForm({
           href="/sign-in"
           className="flex h-12 items-center justify-center rounded-control bg-rise font-semibold text-text-primary"
         >
-          로그인하고 주문하기
+          {MESSAGES.signInToOrder}
         </Link>
       ) : (
         <button
           disabled={isPending || amount === 0n}
           className="h-12 rounded-control bg-rise font-semibold text-text-primary disabled:opacity-50"
         >
-          {market.korean_name} 매수
+          {market.korean_name} {MESSAGES.buyAction}
         </button>
       )}
 
       {state && (
         <p className="text-center text-sm text-text-secondary">
-          {state.ok ? '매수가 체결되었습니다' : state.message}
+          {state.ok ? MESSAGES.filled : state.message}
         </p>
       )}
 
       <p className="flex gap-1.5 text-xs text-text-tertiary">
         <Icon name="info" className="mt-px size-3.5 shrink-0" />
-        시장가 주문은 주문 시점의 현재가로 바로 체결됩니다.
+        {MESSAGES.marketOrderNotice}
       </p>
     </form>
   );

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { KrwMarketData } from '@/entities/market';
 import { BuyForm } from '@/features/market-buy';
 import { SellForm } from '@/features/market-sell';
+import { MESSAGES } from '../config/messages';
 
 type OrderPanelProps = {
   market: KrwMarketData;
@@ -38,14 +39,14 @@ export default function OrderPanel({
           onClick={() => setSide('buy')}
           className={`${TAB_BASE} ${side === 'buy' ? TAB_ACTIVE.buy : TAB_IDLE}`}
         >
-          매수
+          {MESSAGES.buy}
         </button>
         <button
           type="button"
           onClick={() => setSide('sell')}
           className={`${TAB_BASE} ${side === 'sell' ? TAB_ACTIVE.sell : TAB_IDLE}`}
         >
-          매도
+          {MESSAGES.sell}
         </button>
       </div>
 

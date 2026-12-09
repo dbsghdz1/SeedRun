@@ -22,6 +22,7 @@ import { toWonAmount } from '@/shared/lib/toWonAmount';
 import { auth } from '@clerk/nextjs/server';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { MESSAGES } from '../config/messages';
 
 export default async function PortfolioPage() {
   const { userId } = await auth();
@@ -90,25 +91,33 @@ export default async function PortfolioPage() {
     <div className="flex flex-col gap-4">
       <section className="glass flex flex-col xl:flex-row xl:items-center gap-6 p-6 xl:gap-8">
         <div className="flex flex-col gap-2 border-b border-line-soft pb-6 xl:border-b-0 xl:border-r xl:pb-0 xl:pr-8">
-          <span className="text-sm text-text-secondary">총 보유자산</span>
+          <span className="text-sm text-text-secondary">
+            {MESSAGES.totalAsset}
+          </span>
           <strong className="text-3xl font-bold tabular-nums">
             {formatWon(totalAsset)}
           </strong>
         </div>
         <dl className="grid flex-1 grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
-          <SummaryItem label="보유 현금" value={formatWon(account.cashKrw)} />
-          <SummaryItem label="총 매수금액" value={formatWon(totalBuyAmount)} />
           <SummaryItem
-            label="총 평가금액"
+            label={MESSAGES.cash}
+            value={formatWon(account.cashKrw)}
+          />
+          <SummaryItem
+            label={MESSAGES.totalBuyAmount}
+            value={formatWon(totalBuyAmount)}
+          />
+          <SummaryItem
+            label={MESSAGES.totalEvaluationAmount}
             value={formatWon(totalEvaluationAmount)}
           />
           <SummaryItem
-            label="평가손익"
+            label={MESSAGES.pnl}
             value={formatSignedWon(totalPnl)}
             colorClass={profitColor(totalPnl)}
           />
           <SummaryItem
-            label="평가 수익률"
+            label={MESSAGES.returnRate}
             value={formatRate(totalReturnRate)}
             colorClass={profitColor(totalReturnRate)}
           />
@@ -117,35 +126,42 @@ export default async function PortfolioPage() {
 
       <section className="glass p-6">
         <h2 className="mb-4 flex items-baseline gap-2 text-lg font-semibold">
-          보유 코인
+          {MESSAGES.holdings}
           <span className="text-sm font-normal text-text-tertiary">
-            {rows.length}종목
+            {rows.length}
+            {MESSAGES.holdingCountUnit}
           </span>
         </h2>
 
         {rows.length === 0 ? (
           <p className="py-10 text-center text-text-secondary">
-            보유한 코인이 없습니다
+            {MESSAGES.noHoldings}
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm tabular-nums whitespace-nowrap">
               <thead className="text-text-tertiary">
                 <tr className="border-b border-line-soft">
-                  <th className="py-3 text-left font-normal">코인</th>
+                  <th className="py-3 text-left font-normal">
+                    {MESSAGES.columnCoin}
+                  </th>
                   <th className="hidden py-3 text-right font-normal md:table-cell">
-                    보유수량
+                    {MESSAGES.columnQuantity}
                   </th>
                   <th className="hidden py-3 text-right font-normal lg:table-cell">
-                    평균 매수가
+                    {MESSAGES.columnAvgBuyPrice}
                   </th>
                   <th className="hidden py-3 text-right font-normal lg:table-cell">
-                    현재가
+                    {MESSAGES.columnCurrentPrice}
                   </th>
-                  <th className="py-3 text-right font-normal">평가금액</th>
-                  <th className="py-3 text-right font-normal">평가손익</th>
+                  <th className="py-3 text-right font-normal">
+                    {MESSAGES.columnEvaluationAmount}
+                  </th>
+                  <th className="py-3 text-right font-normal">
+                    {MESSAGES.columnPnl}
+                  </th>
                   <th className="hidden py-3 lg:table-cell">
-                    <span className="sr-only">거래</span>
+                    <span className="sr-only">{MESSAGES.columnTrade}</span>
                   </th>
                 </tr>
               </thead>
@@ -158,7 +174,7 @@ export default async function PortfolioPage() {
                         {toPairLabel(row.market)}
                       </div>
                       <div className="text-xs text-text-tertiary lg:hidden">
-                        평단 {formatPrice(row.avgBuyPrice)}
+                        {MESSAGES.avgPriceShort} {formatPrice(row.avgBuyPrice)}
                       </div>
                     </td>
                     <td className="hidden py-4 text-right md:table-cell">
@@ -186,7 +202,7 @@ export default async function PortfolioPage() {
                         href={`/?market=${row.market}`}
                         className="rounded-control border border-line px-3 py-1.5 text-text-secondary hover:text-text-primary"
                       >
-                        거래
+                        {MESSAGES.trade}
                       </Link>
                     </td>
                   </tr>
