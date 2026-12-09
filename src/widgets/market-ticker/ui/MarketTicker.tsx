@@ -8,6 +8,7 @@ import {
   tickerStore,
 } from '@/entities/market';
 import {
+  CURRENCY_CODE,
   formatChangeRate,
   formatEok,
   formatTickerPrice,
@@ -38,7 +39,9 @@ export default function MarketTicker({
           {symbol.slice(0, 1)}
         </span>
         <span className="text-lg font-bold">{koreanName}</span>
-        <span className="text-sm text-text-tertiary">{symbol}/KRW</span>
+        <span className="text-sm text-text-tertiary">
+          {symbol}/{CURRENCY_CODE}
+        </span>
       </div>
 
       <div className="flex items-baseline gap-2">
@@ -47,7 +50,7 @@ export default function MarketTicker({
         >
           {formatTickerPrice(ticker.trade_price)}
         </span>
-        <span className="text-sm text-text-tertiary">KRW</span>
+        <span className="text-sm text-text-tertiary">{CURRENCY_CODE}</span>
       </div>
 
       <div className="flex items-center gap-2 text-sm">

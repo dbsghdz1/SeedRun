@@ -6,7 +6,12 @@ import type { KrwMarketData } from '@/entities/market';
 import { toScaledPrice } from '@/entities/market';
 import { calculateFee } from '@/entities/order';
 import { toDecimalString } from '@/shared/lib/decimal';
-import { formatTickerPrice, formatWon } from '@/shared/lib/format';
+import {
+  formatNumber,
+  formatTickerWon,
+  formatWon,
+  WON_UNIT,
+} from '@/shared/lib/format';
 import { Icon } from '@/shared/ui/icon';
 import { InfoRow } from '@/shared/ui/info-row';
 import { buyMarket } from '../api/buyMarket';
@@ -68,12 +73,12 @@ export default function BuyForm({
         <span className="flex h-12 items-center gap-2 rounded-control border border-line px-4 focus-within:border-accent">
           <input
             inputMode="numeric"
-            value={amountText ? BigInt(amountText).toLocaleString('ko-KR') : ''}
+            value={amountText ? formatNumber(BigInt(amountText)) : ''}
             onChange={(e) => setAmountText(e.target.value.replace(/\D/g, ''))}
             placeholder="0"
             className="w-full bg-transparent text-right text-lg font-semibold tabular-nums outline-none"
           />
-          <span className="text-sm text-text-tertiary">원</span>
+          <span className="text-sm text-text-tertiary">{WON_UNIT}</span>
         </span>
       </label>
 
@@ -95,7 +100,7 @@ export default function BuyForm({
       </div>
 
       <div className="flex flex-col gap-2 border-t border-line-soft pt-4">
-        <InfoRow label="예상 체결가" value={`${formatTickerPrice(price)}원`} />
+        <InfoRow label="예상 체결가" value={formatTickerWon(price)} />
         <InfoRow
           label="예상 수량"
           value={`${toDecimalString(quantity)} ${symbol}`}

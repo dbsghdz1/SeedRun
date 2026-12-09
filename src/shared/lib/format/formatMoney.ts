@@ -1,8 +1,10 @@
+import { LOCALE, WON_UNIT } from './constants';
+
 const SCALE = 100_000_000n;
 const PRICE_DECIMALS = 4;
 
-function withCommas(value: bigint): string {
-  return value.toLocaleString('ko-KR');
+export function formatNumber(value: bigint): string {
+  return value.toLocaleString(LOCALE);
 }
 
 function signOf(value: bigint): string {
@@ -16,11 +18,11 @@ function abs(value: bigint): bigint {
 }
 
 export function formatWon(value: bigint): string {
-  return `${withCommas(value)}원`;
+  return `${formatNumber(value)}${WON_UNIT}`;
 }
 
 export function formatSignedWon(value: bigint): string {
-  return `${signOf(value)}${withCommas(abs(value))}원`;
+  return `${signOf(value)}${formatNumber(abs(value))}${WON_UNIT}`;
 }
 
 // 수익률은 % × 100 정수로 받는다. 616n → '+6.16%'
@@ -35,7 +37,7 @@ export function formatRate(value: bigint): string {
 export function formatPrice(scaled: bigint): string {
   const whole = scaled / SCALE;
   if (whole >= 1_000n) {
-    return `${withCommas(whole)}원`;
+    return `${formatNumber(whole)}${WON_UNIT}`;
   }
 
   const fraction = String(scaled % SCALE)
@@ -44,6 +46,6 @@ export function formatPrice(scaled: bigint): string {
     .replace(/0+$/, '');
 
   return fraction === ''
-    ? `${withCommas(whole)}원`
-    : `${withCommas(whole)}.${fraction}원`;
+    ? `${formatNumber(whole)}${WON_UNIT}`
+    : `${formatNumber(whole)}.${fraction}${WON_UNIT}`;
 }
