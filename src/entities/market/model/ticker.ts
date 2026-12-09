@@ -1,6 +1,6 @@
 export type PriceChange = 'RISE' | 'FALL' | 'EVEN';
 
-export type Ticker = {
+export interface Ticker {
   market: string;
   trade_price: number;
   change: PriceChange;
@@ -9,4 +9,4 @@ export type Ticker = {
   high_price: number;
   low_price: number;
   acc_trade_price_24h: number;
-};
+}
