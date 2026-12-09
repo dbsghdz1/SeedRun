@@ -25,10 +25,10 @@ import { redirect } from 'next/navigation';
 import { MESSAGES } from '../config/messages';
 
 export default async function PortfolioPage() {
-  const { userId } = await auth();
+  const { userId, redirectToSignIn } = await auth();
 
   if (!userId) {
-    redirect('/sign-in');
+    redirectToSignIn({ returnBackUrl: '/portfolio' });
   }
   const account = await getMyAccount();
   if (!account) {
