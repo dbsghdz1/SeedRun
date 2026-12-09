@@ -4,10 +4,10 @@ import { eq } from 'drizzle-orm';
 
 export async function getHoldings(userId: string) {
   const db = getDB();
-  const holding = await db
+  const userHoldings = await db
     .select()
     .from(holdings)
     .where(eq(holdings.userId, userId));
 
-  return holding;
+  return userHoldings;
 }

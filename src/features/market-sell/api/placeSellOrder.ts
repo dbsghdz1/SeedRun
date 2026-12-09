@@ -2,6 +2,7 @@ import 'server-only';
 import { accounts, getDB, holdings, orders } from '@/shared/db';
 import { and, eq, sql } from 'drizzle-orm';
 import {
+  calculateNetProceeds,
   calculateRealizedPnl,
   calculateSellQuantity,
 } from '../model/calculateSell';
@@ -28,13 +29,17 @@ export async function placeSellOrder({
   rate,
 }: PlaceSellOrderInput): Promise<PlaceSellOrderResult> {
   const db = getDB();
+  const holdingKey = and(
+    eq(holdings.userId, userId),
+    eq(holdings.market, market),
+  );
 
   const result = await db.transaction(
     async (tx): Promise<PlaceSellOrderResult> => {
       const [holding] = await tx
         .select()
         .from(holdings)
-        .where(and(eq(holdings.userId, userId), eq(holdings.market, market)))
+        .where(holdingKey)
         .for('update');
 
       if (!holding) {
@@ -54,18 +59,16 @@ export async function placeSellOrder({
           .set({
             quantity: toDecimalString(heldQuantity - sellQuantity),
           })
-          .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
+          .where(holdingKey);
       } else if (heldQuantity === sellQuantity) {
-        await tx
-          .delete(holdings)
-          .where(and(eq(holdings.userId, userId), eq(holdings.market, market)));
+        await tx.delete(holdings).where(holdingKey);
       } else {
         throw new Error('too many sell quantity');
       }
 
       const proceeds = toWonAmount(sellQuantity, price);
       const fee = calculateFee(proceeds);
-      const netProceeds = proceeds - fee;
+      const netProceeds = calculateNetProceeds(proceeds, fee);
 
       if (netProceeds !== 0n) {
         await tx

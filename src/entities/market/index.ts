@@ -1,5 +1,6 @@
 export { getCurrentPrice } from './api/getCurrentPrice';
 export { toScaledPrice } from './model/toScaledPrice';
+export { toPairLabel } from './model/toPairLabel';
 export { getKrwMarkets } from './api/getKrwMarkets';
 export { getCandles } from './api/getCandles';
 export type { KrwMarketData } from './api/getKrwMarkets';

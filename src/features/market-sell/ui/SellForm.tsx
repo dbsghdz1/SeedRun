@@ -11,7 +11,10 @@ import { toWonAmount } from '@/shared/lib/toWonAmount';
 import { Icon } from '@/shared/ui/icon';
 import { InfoRow } from '@/shared/ui/info-row';
 import { sellMarket } from '../api/sellMarket';
-import { calculateSellQuantity } from '../model/calculateSell';
+import {
+  calculateNetProceeds,
+  calculateSellQuantity,
+} from '../model/calculateSell';
 
 type SellFormProps = {
   market: KrwMarketData;
@@ -82,7 +85,7 @@ export default function SellForm({
         <InfoRow label="수수료 (0.05%)" value={formatWon(fee)} />
         <InfoRow
           label="받을 금액"
-          value={formatWon(proceeds - fee)}
+          value={formatWon(calculateNetProceeds(proceeds, fee))}
           emphasize
         />
       </div>

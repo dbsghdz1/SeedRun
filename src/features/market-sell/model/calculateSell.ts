@@ -1,6 +1,9 @@
 import { toWonAmount } from '@/shared/lib/toWonAmount';
 
-export function calculateSellQuantity(heldQuantity: bigint, rate: bigint) {
+export function calculateSellQuantity(
+  heldQuantity: bigint,
+  rate: bigint,
+): bigint {
   const result = (heldQuantity * rate) / 100n;
   return result;
 }
@@ -14,4 +17,8 @@ export function calculateRealizedPnl(
   const buyAmount = toWonAmount(quantity, avgBuyPrice);
   const result = proceeds - fee - buyAmount;
   return result;
+}
+
+export function calculateNetProceeds(proceeds: bigint, fee: bigint): bigint {
+  return proceeds - fee;
 }

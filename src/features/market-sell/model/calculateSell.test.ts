@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { calculateRealizedPnl, calculateSellQuantity } from './calculateSell';
+import {
+  calculateNetProceeds,
+  calculateRealizedPnl,
+  calculateSellQuantity,
+} from './calculateSell';
 
 const WON = 100_000_000n;
 
@@ -32,5 +36,15 @@ describe('calculateRealizedPnl', () => {
     expect(
       calculateRealizedPnl(90_000n, 45n, 100_000n, 100_000_000n * WON),
     ).toBe(-10_045n);
+  });
+});
+
+describe('calculateNetProceeds', () => {
+  it('매도 대금에서 수수료를 뺀 금액이다', () => {
+    expect(calculateNetProceeds(110_000n, 55n)).toBe(109_945n);
+  });
+
+  it('수수료가 0이면 매도 대금 그대로다', () => {
+    expect(calculateNetProceeds(1_000n, 0n)).toBe(1_000n);
   });
 });
