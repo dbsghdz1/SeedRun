@@ -10,7 +10,11 @@ import { formatTickerPrice, formatWon } from '@/shared/lib/format';
 import { Icon } from '@/shared/ui/icon';
 import { InfoRow } from '@/shared/ui/info-row';
 import { buyMarket } from '../api/buyMarket';
-import { calculateCost, calculateQuantity } from '../model/calculateBuy';
+import {
+  amountForPercent,
+  calculateCost,
+  calculateQuantity,
+} from '../model/calculateBuy';
 
 type BuyFormProps = {
   market: KrwMarketData;
@@ -25,11 +29,6 @@ const RATIOS = [
   { label: '50%', percent: 50n },
   { label: '최대', percent: 100n },
 ];
-
-// 수수료까지 내도 현금을 넘지 않는 가장 큰 주문 금액: 금액 × 1.0005 ≤ 현금
-function amountForPercent(cash: bigint, percent: bigint) {
-  return (cash * percent * 10_000n) / (100n * 10_005n);
-}
 
 export default function BuyForm({
   market,
