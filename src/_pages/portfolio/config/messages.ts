@@ -17,4 +17,6 @@ export const MESSAGES = {
   columnTrade: '거래',
   avgPriceShort: '평단',
   trade: '거래',
+  tradeHistory: '매매 내역',
+  realizedPnlTotal: '누적 실현손익',
 } as const;
