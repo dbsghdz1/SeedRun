@@ -7,7 +7,7 @@ import {
   formatWon,
 } from './formatMoney';
 
-const WON = 100_000_000n;
+const PRICE_SCALE = 100_000_000n;
 
 describe('formatNumber', () => {
   it('세 자리마다 쉼표만 찍는다', () => {
@@ -59,7 +59,7 @@ describe('formatRate', () => {
 
 describe('formatPrice', () => {
   it('1,000원 이상은 원 아래를 버리고 쉼표를 찍는다', () => {
-    expect(formatPrice(151_280_000n * WON)).toBe('151,280,000원');
+    expect(formatPrice(151_280_000n * PRICE_SCALE)).toBe('151,280,000원');
   });
 
   it('1,000원 이상이면 원 아래 끝수가 있어도 버린다', () => {

@@ -1,6 +1,6 @@
+import { DECIMAL_PLACES, DECIMAL_SCALE } from '../decimal';
 import { LOCALE, WON_UNIT } from './constants';
 
-const SCALE = 100_000_000n;
 const PRICE_DECIMALS = 4;
 
 export function formatNumber(value: bigint): string {
@@ -35,13 +35,13 @@ export function formatRate(value: bigint): string {
 
 // 가격은 1억 배 정수로 받는다. 1,000원 이상은 원까지, 미만은 소수 넷째 자리까지.
 export function formatPrice(scaled: bigint): string {
-  const whole = scaled / SCALE;
+  const whole = scaled / DECIMAL_SCALE;
   if (whole >= 1_000n) {
     return `${formatNumber(whole)}${WON_UNIT}`;
   }
 
-  const fraction = String(scaled % SCALE)
-    .padStart(8, '0')
+  const fraction = String(scaled % DECIMAL_SCALE)
+    .padStart(DECIMAL_PLACES, '0')
     .slice(0, PRICE_DECIMALS)
     .replace(/0+$/, '');
 
