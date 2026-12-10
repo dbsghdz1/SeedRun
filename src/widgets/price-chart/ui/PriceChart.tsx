@@ -16,6 +16,7 @@ import { formatTickerPrice, formatTickerWon } from '@/shared/lib/format';
 import { MESSAGES } from '../config/messages';
 import { useSyncExternalStore } from 'react';
 import { applyLivePrice } from '../model/applyLivePrice';
+import { isPriceUp } from '../model/isPriceUp';
 
 type PriceChartProps = {
   candles: Candle[];
@@ -48,9 +49,9 @@ export default function PriceChart({
     ) ?? candles[candles.length - 1].trade_price;
 
   const liveCandles = applyLivePrice(candles, livePrice);
-
-  const isUp = livePrice >= candles[0].trade_price;
+  const isUp = isPriceUp(candles, livePrice);
   const color = isUp ? 'var(--color-rise)' : 'var(--color-fall)';
+
   return (
     <div className="flex h-full flex-col gap-4">
       <div className="flex items-center justify-between">
