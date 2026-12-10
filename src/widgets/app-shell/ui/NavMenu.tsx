@@ -11,7 +11,6 @@ const ITEM_BASE =
 const ITEM_ACTIVE = 'bg-accent-dim font-semibold text-text-primary';
 const ITEM_IDLE =
   'text-text-secondary hover:bg-line-soft hover:text-text-primary';
-const ITEM_NOT_READY = 'cursor-default text-text-tertiary';
 
 export default function NavMenu() {
   const pathname = usePathname();
@@ -22,20 +21,6 @@ export default function NavMenu() {
         {MESSAGES.menu}
       </span>
       {NAV_ITEMS.map((item) => {
-        if (!item.ready) {
-          return (
-            <span
-              key={item.href}
-              className={`${ITEM_BASE} ${ITEM_NOT_READY}`}
-              title={MESSAGES.notReady}
-            >
-              <Icon name={item.icon} />
-              {item.label}
-              <span className="ml-auto text-xs">{MESSAGES.notReady}</span>
-            </span>
-          );
-        }
-
         const isActive = pathname === item.href;
         return (
           <Link
