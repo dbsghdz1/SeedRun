@@ -218,7 +218,11 @@ export default async function PortfolioPage() {
           </div>
         )}
       </section>
-      <TradeHistory realizedPnl={realizedPnl} />
+      <TradeHistory
+        orders={orders}
+        realizedPnl={realizedPnl}
+        krwMarkets={krwMarkets}
+      />
     </div>
   );
 }

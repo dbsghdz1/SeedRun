@@ -19,4 +19,12 @@ export const MESSAGES = {
   trade: '거래',
   tradeHistory: '매매 내역',
   realizedPnlTotal: '누적 실현손익',
+  noOrders: '아직 매매 내역이 없습니다',
+  columnTime: '체결 시간',
+  columnSide: '구분',
+  columnOrderPrice: '체결가',
+  columnOrderAmount: '거래금액',
+  columnRealizedPnl: '실현손익',
+  sideBuy: '매수',
+  sideSell: '매도',
 } as const;
