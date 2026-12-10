@@ -11,9 +11,11 @@ import {
   YAxis,
 } from 'recharts';
 import type { Candle, CandleRange } from '@/entities/market';
-import { CANDLE_RANGES } from '@/entities/market';
+import { CANDLE_RANGES, tickerStore } from '@/entities/market';
 import { formatTickerPrice, formatTickerWon } from '@/shared/lib/format';
 import { MESSAGES } from '../config/messages';
+import { useSyncExternalStore } from 'react';
+import { applyLivePrice } from '../model/applyLivePrice';
 
 type PriceChartProps = {
   candles: Candle[];
@@ -38,10 +40,17 @@ export default function PriceChart({
   market,
   range,
 }: PriceChartProps) {
-  const isUp =
-    candles[candles.length - 1].trade_price >= candles[0].trade_price;
-  const color = isUp ? 'var(--color-rise)' : 'var(--color-fall)';
+  const livePrice =
+    useSyncExternalStore(
+      tickerStore.subscribe,
+      () => tickerStore.getSnapshot()[market]?.trade_price,
+      () => undefined,
+    ) ?? candles[candles.length - 1].trade_price;
 
+  const liveCandles = applyLivePrice(candles, livePrice);
+
+  const isUp = livePrice >= candles[0].trade_price;
+  const color = isUp ? 'var(--color-rise)' : 'var(--color-fall)';
   return (
     <div className="flex h-full flex-col gap-4">
       <div className="flex items-center justify-between">
@@ -61,7 +70,7 @@ export default function PriceChart({
 
       <div className="min-h-0 flex-1">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={candles}>
+          <AreaChart data={liveCandles}>
             <defs>
               <linearGradient id="price-fill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={color} stopOpacity={0.3} />
