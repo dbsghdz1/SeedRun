@@ -6,9 +6,9 @@
 
 ## 서비스 화면과 시연 영상
 
-![비로그인 거래소 화면. 왼쪽에 코인 목록, 가운데에 비트코인 현재가와 가격 차트, 오른쪽에 시장가 주문 패널이 있다.](docs/media/exchange.jpg)
+![거래소에서 ETH를 검색해 이더리움을 선택한 뒤 가격 차트를 1일에서 1주로 바꾸는 시연](docs/media/exchange-demo.gif)
 
-[거래소 시연 영상 보기 (MP4)](docs/media/exchange-demo.mp4)에서 `ETH`를 검색해 이더리움을 선택하고, 가격 차트를 1일에서 1주로 바꾸는 과정을 볼 수 있습니다.
+[거래소 화면 크게 보기](docs/media/exchange.jpg) | [시연 영상 보기 (MP4)](docs/media/exchange-demo.mp4)
 
 ## FSD를 도입한 이유와 비용
 
