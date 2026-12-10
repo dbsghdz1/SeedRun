@@ -6,7 +6,9 @@
 
 ## 서비스 화면과 시연 영상
 
-![거래소에서 ETH를 검색해 이더리움을 선택한 뒤 가격 차트를 1일에서 1주로 바꾸는 시연](docs/media/exchange-demo.gif)
+비트코인 현재가가 바뀌는 모습을 녹화했습니다. 이어서 이더리움을 검색하고 주간 차트로 전환합니다.
+
+![비트코인 현재가가 갱신된 뒤 ETH를 검색하고 이더리움의 주간 차트를 여는 시연](docs/media/exchange-demo.gif)
 
 [거래소 화면 크게 보기](docs/media/exchange.jpg) | [시연 영상 보기 (MP4)](docs/media/exchange-demo.mp4)
 
