@@ -11,6 +11,8 @@ import {
   toPairLabel,
   toScaledPrice,
 } from '@/entities/market';
+import { sumRealizedPnl } from '@/entities/order';
+import { getOrders } from '../api/getOrders';
 import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
 import {
   formatPrice,
@@ -24,6 +26,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { MESSAGES } from '../config/messages';
 import { profitColor } from '../lib/profitColor';
+import TradeHistory from './TradeHistory';
 
 export default async function PortfolioPage() {
   const { userId, redirectToSignIn } = await auth();
@@ -88,6 +91,8 @@ export default async function PortfolioPage() {
     totalAsset,
   } = summarizePortfolio({ cashKrw: account.cashKrw, holdings: rows });
 
+  const orders = await getOrders(String(userId));
+  const realizedPnl = sumRealizedPnl(orders);
   return (
     <div className="flex flex-col gap-4">
       <section className="glass flex flex-col xl:flex-row xl:items-center gap-6 p-6 xl:gap-8">
@@ -213,6 +218,7 @@ export default async function PortfolioPage() {
           </div>
         )}
       </section>
+      <TradeHistory realizedPnl={realizedPnl} />
     </div>
   );
 }
