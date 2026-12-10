@@ -1,6 +1,5 @@
 export const MESSAGES = {
   menu: '메뉴',
-  notReady: '준비 중',
   signIn: '로그인',
   cash: '보유 현금',
   defaultNickname: '투자자',
