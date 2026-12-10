@@ -1,6 +1,10 @@
+export const DECIMAL_PLACES = 8;
+export const DECIMAL_SCALE = 10n ** BigInt(DECIMAL_PLACES);
+
 export function toDecimalString(value: bigint): string {
-  const digits = String(value).padStart(9, '0');
-  const slicedDigits = digits.slice(0, -8) + '.' + digits.slice(-8);
+  const digits = String(value).padStart(DECIMAL_PLACES + 1, '0');
+  const slicedDigits =
+    digits.slice(0, -DECIMAL_PLACES) + '.' + digits.slice(-DECIMAL_PLACES);
 
   return slicedDigits;
 }
