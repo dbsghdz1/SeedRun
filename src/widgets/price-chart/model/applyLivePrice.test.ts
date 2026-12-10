@@ -2,7 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { applyLivePrice } from './applyLivePrice';
 
 const FIRST = { candle_date_time_kst: '2026-12-10T13:40:00', trade_price: 100 };
-const SECOND = { candle_date_time_kst: '2026-12-10T13:50:00', trade_price: 110 };
+const SECOND = {
+  candle_date_time_kst: '2026-12-10T13:50:00',
+  trade_price: 110,
+};
 const LAST = { candle_date_time_kst: '2026-12-10T14:00:00', trade_price: 120 };
 
 describe('applyLivePrice', () => {
