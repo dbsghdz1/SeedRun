@@ -18,9 +18,4 @@ export const featureItemContent: FeatureItemContentProps[] = [
     title: MESSAGES.features.chart.title,
     subtitle: MESSAGES.features.chart.subtitle,
   },
-  {
-    icon: 'trophy',
-    title: MESSAGES.features.ranking.title,
-    subtitle: MESSAGES.features.ranking.subtitle,
-  },
 ];
