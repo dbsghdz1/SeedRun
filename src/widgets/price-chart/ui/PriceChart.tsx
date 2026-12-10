@@ -50,8 +50,7 @@ export default function PriceChart({
   const newLastCandle = { ...lastCandle, trade_price: livePrice };
   const liveCandles = candles.with(-1, newLastCandle);
 
-  const isUp =
-    liveCandles[candles.length - 1].trade_price >= liveCandles[0].trade_price;
+  const isUp = livePrice >= liveCandles[0].trade_price;
   const color = isUp ? 'var(--color-rise)' : 'var(--color-fall)';
   return (
     <div className="flex h-full flex-col gap-4">
