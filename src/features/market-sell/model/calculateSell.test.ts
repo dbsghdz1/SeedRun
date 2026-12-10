@@ -5,7 +5,7 @@ import {
   calculateSellQuantity,
 } from './calculateSell';
 
-const WON = 100_000_000n;
+const PRICE_SCALE = 100_000_000n;
 
 describe('calculateSellQuantity', () => {
   it('100%면 보유 수량 전체를 판다', () => {
@@ -28,13 +28,13 @@ describe('calculateSellQuantity', () => {
 describe('calculateRealizedPnl', () => {
   it('이익이면 수수료를 뺀 차익이다', () => {
     expect(
-      calculateRealizedPnl(110_000n, 55n, 100_000n, 100_000_000n * WON),
+      calculateRealizedPnl(110_000n, 55n, 100_000n, 100_000_000n * PRICE_SCALE),
     ).toBe(9_945n);
   });
 
   it('손해면 수수료까지 더해진 음수다', () => {
     expect(
-      calculateRealizedPnl(90_000n, 45n, 100_000n, 100_000_000n * WON),
+      calculateRealizedPnl(90_000n, 45n, 100_000n, 100_000_000n * PRICE_SCALE),
     ).toBe(-10_045n);
   });
 });
