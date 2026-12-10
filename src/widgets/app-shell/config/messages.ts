@@ -13,9 +13,5 @@ export const MESSAGES = {
       label: '내 자산',
       description: '보유 코인과 매매 내역',
     },
-    ranking: {
-      label: '랭킹',
-      description: '총자산 수익률 기준 순위',
-    },
   },
 } as const;

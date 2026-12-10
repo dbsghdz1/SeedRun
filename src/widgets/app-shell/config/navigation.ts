@@ -24,11 +24,4 @@ export const NAV_ITEMS: NavItem[] = [
     icon: 'wallet',
     ready: true,
   },
-  {
-    href: '/ranking',
-    label: MESSAGES.nav.ranking.label,
-    description: MESSAGES.nav.ranking.description,
-    icon: 'trophy',
-    ready: false,
-  },
 ];

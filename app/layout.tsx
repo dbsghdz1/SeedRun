@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: APP_NAME,
   icons: '/logo.svg',
   description:
-    '가상 1,000만 원으로 실시간 코인 시세에 모의투자하고 수익률 순위를 확인하세요',
+    '가상 1,000만 원으로 실시간 코인 시세에 모의투자하고 수익률을 확인하세요',
 };
 
 export default function RootLayout({
