@@ -15,6 +15,7 @@ import { CANDLE_RANGES, tickerStore } from '@/entities/market';
 import { formatTickerPrice, formatTickerWon } from '@/shared/lib/format';
 import { MESSAGES } from '../config/messages';
 import { useSyncExternalStore } from 'react';
+import { applyLivePrice } from '../model/applyLivePrice';
 
 type PriceChartProps = {
   candles: Candle[];
@@ -46,9 +47,7 @@ export default function PriceChart({
       () => undefined,
     ) ?? candles[candles.length - 1].trade_price;
 
-  const lastCandle = candles[candles.length - 1];
-  const newLastCandle = { ...lastCandle, trade_price: livePrice };
-  const liveCandles = candles.with(-1, newLastCandle);
+  const liveCandles = applyLivePrice(candles, livePrice);
 
   const isUp = livePrice >= liveCandles[0].trade_price;
   const color = isUp ? 'var(--color-rise)' : 'var(--color-fall)';
