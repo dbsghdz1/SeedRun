@@ -3,6 +3,7 @@ import { toPairLabel } from '@/entities/market';
 import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
 import { formatPrice, formatSignedWon, formatWon } from '@/shared/lib/format';
 import { MESSAGES } from '../config/messages';
+import { findKoreanName } from '../lib/findKoreanName';
 import { profitColor } from '../lib/profitColor';
 
 interface TradeHistoryOrder {
@@ -97,8 +98,7 @@ export default function TradeHistory({
                   </td>
                   <td className="py-4">
                     <div className="font-medium">
-                      {krwMarkets.find((item) => item.market === order.market)
-                        ?.korean_name ?? order.market}
+                      {findKoreanName(krwMarkets, order.market)}
                     </div>
                     <div className="text-xs text-text-tertiary">
                       {toPairLabel(order.market)}

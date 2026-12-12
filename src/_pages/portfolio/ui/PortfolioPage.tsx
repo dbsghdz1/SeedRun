@@ -25,6 +25,7 @@ import { auth } from '@clerk/nextjs/server';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { MESSAGES } from '../config/messages';
+import { findKoreanName } from '../lib/findKoreanName';
 import { profitColor } from '../lib/profitColor';
 import TradeHistory from './TradeHistory';
 
@@ -63,9 +64,7 @@ export default async function PortfolioPage() {
         currentPrice,
       });
       const returnRate = calculateReturnRate({ pnl, buyAmount });
-      const koreanName =
-        krwMarkets.find((item) => item.market === holding.market)
-          ?.korean_name ?? holding.market;
+      const koreanName = findKoreanName(krwMarkets, holding.market);
       return {
         market: holding.market,
         koreanName,
