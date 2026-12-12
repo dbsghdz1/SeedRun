@@ -22,6 +22,7 @@ export const MESSAGES = {
   noOrders: '아직 매매 내역이 없습니다',
   columnTime: '체결 시간',
   columnSide: '구분',
+  columnOrderQuantity: '체결 수량',
   columnOrderPrice: '체결가',
   columnOrderAmount: '거래금액',
   columnRealizedPnl: '실현손익',

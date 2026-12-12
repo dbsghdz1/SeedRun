@@ -74,7 +74,7 @@ export default function TradeHistory({
                   {MESSAGES.columnSide}
                 </th>
                 <th className="hidden py-3 text-right font-normal md:table-cell">
-                  {MESSAGES.columnQuantity}
+                  {MESSAGES.columnOrderQuantity}
                 </th>
                 <th className="hidden py-3 text-right font-normal lg:table-cell">
                   {MESSAGES.columnOrderPrice}
