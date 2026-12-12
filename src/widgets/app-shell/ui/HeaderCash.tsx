@@ -1,5 +1,5 @@
 import { getMyAccount } from '@/entities/account';
-import { formatWon } from '@/shared/lib/format';
+import { formatWon } from '@/shared/lib';
 import { Icon } from '@/shared/ui/icon';
 import { MESSAGES } from '../config/messages';
 

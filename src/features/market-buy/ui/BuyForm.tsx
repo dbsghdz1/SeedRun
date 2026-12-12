@@ -5,13 +5,13 @@ import { useActionState, useState } from 'react';
 import type { KrwMarketData } from '@/entities/market';
 import { toScaledPrice } from '@/entities/market';
 import { calculateFee } from '@/entities/order';
-import { toDecimalString } from '@/shared/lib/decimal';
 import {
+  WON_UNIT,
   formatNumber,
   formatTickerWon,
   formatWon,
-  WON_UNIT,
-} from '@/shared/lib/format';
+  toDecimalString,
+} from '@/shared/lib';
 import { Icon } from '@/shared/ui/icon';
 import { InfoRow } from '@/shared/ui/info-row';
 import { buyMarket } from '../api/buyMarket';

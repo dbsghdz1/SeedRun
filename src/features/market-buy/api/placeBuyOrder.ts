@@ -1,7 +1,7 @@
 import 'server-only';
 import { accounts, getDB, holdings, orders } from '@/shared/db';
 import { and, eq, gte, sql } from 'drizzle-orm';
-import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
+import { fromDecimalString, toDecimalString } from '@/shared/lib';
 import { calculateAvgPrice } from '../model/calculateBuy';
 
 type PlaceBuyOrderInput = {

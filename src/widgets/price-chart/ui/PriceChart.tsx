@@ -12,7 +12,7 @@ import {
 } from 'recharts';
 import type { Candle, CandleRange } from '@/entities/market';
 import { CANDLE_RANGES, tickerStore } from '@/entities/market';
-import { formatTickerPrice, formatTickerWon } from '@/shared/lib/format';
+import { formatTickerPrice, formatTickerWon } from '@/shared/lib';
 import { MESSAGES } from '../config/messages';
 import { useSyncExternalStore } from 'react';
 import { applyLivePrice } from '../model/applyLivePrice';

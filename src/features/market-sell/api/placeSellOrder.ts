@@ -6,9 +6,8 @@ import {
   calculateRealizedPnl,
   calculateSellQuantity,
 } from '../model/calculateSell';
-import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
+import { fromDecimalString, toDecimalString, toWonAmount } from '@/shared/lib';
 import { calculateFee } from '@/entities/order';
-import { toWonAmount } from '@/shared/lib/toWonAmount';
 
 type PlaceSellOrderInput = {
   userId: string;

@@ -13,14 +13,15 @@ import {
 } from '@/entities/market';
 import { sumRealizedPnl } from '@/entities/order';
 import { getOrders } from '../api/getOrders';
-import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
 import {
   formatPrice,
   formatRate,
   formatSignedWon,
   formatWon,
-} from '@/shared/lib/format';
-import { toWonAmount } from '@/shared/lib/toWonAmount';
+  fromDecimalString,
+  toDecimalString,
+  toWonAmount,
+} from '@/shared/lib';
 import { auth } from '@clerk/nextjs/server';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';

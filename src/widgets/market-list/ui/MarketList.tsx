@@ -7,7 +7,7 @@ import {
   tickerStore,
 } from '@/entities/market';
 import { CHANGE_TEXT_CLASS } from '@/entities/market';
-import { formatChangeRate, formatTickerPrice } from '@/shared/lib/format';
+import { formatChangeRate, formatTickerPrice } from '@/shared/lib';
 import { Icon } from '@/shared/ui/icon';
 import { useState, memo, useDeferredValue, useSyncExternalStore } from 'react';
 import Link from 'next/link';
