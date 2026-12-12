@@ -25,6 +25,7 @@ import { auth } from '@clerk/nextjs/server';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { MESSAGES } from '../config/messages';
+import { findKoreanName } from '../lib/findKoreanName';
 import { profitColor } from '../lib/profitColor';
 import TradeHistory from './TradeHistory';
 
@@ -39,9 +40,6 @@ export default async function PortfolioPage() {
     redirect('/sign-in');
   }
   const holdings = await getHoldings(String(userId));
-
-  // 업비트는 없는 마켓이 하나라도 섞이면 요청 전체를 404로 거절한다.
-  // 그래서 지금 원화 마켓 목록에 있는 마켓만 시세를 묻는다.
   const krwMarkets = await getKrwMarkets();
   const listedMarkets = holdings
     .map((holding) => holding.market)
@@ -66,9 +64,7 @@ export default async function PortfolioPage() {
         currentPrice,
       });
       const returnRate = calculateReturnRate({ pnl, buyAmount });
-      const koreanName =
-        krwMarkets.find((item) => item.market === holding.market)
-          ?.korean_name ?? holding.market;
+      const koreanName = findKoreanName(krwMarkets, holding.market);
       return {
         market: holding.market,
         koreanName,
@@ -93,6 +89,12 @@ export default async function PortfolioPage() {
 
   const orders = await getOrders(String(userId));
   const realizedPnl = sumRealizedPnl(orders);
+  const orderRows = orders.map((order) => ({
+    ...order,
+    koreanName: findKoreanName(krwMarkets, order.market),
+    quantity: fromDecimalString(order.quantity),
+    price: fromDecimalString(order.price),
+  }));
   return (
     <div className="flex flex-col gap-4">
       <section className="glass flex flex-col xl:flex-row xl:items-center gap-6 p-6 xl:gap-8">
@@ -218,7 +220,7 @@ export default async function PortfolioPage() {
           </div>
         )}
       </section>
-      <TradeHistory realizedPnl={realizedPnl} />
+      <TradeHistory orders={orderRows} realizedPnl={realizedPnl} />
     </div>
   );
 }
