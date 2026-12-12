@@ -1,5 +1,5 @@
 import { toPairLabel } from '@/entities/market';
-import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
+import { toDecimalString } from '@/shared/lib/decimal';
 import { formatPrice, formatSignedWon, formatWon } from '@/shared/lib/format';
 import { MESSAGES } from '../config/messages';
 import { profitColor } from '../lib/profitColor';
@@ -9,8 +9,8 @@ interface TradeHistoryOrder {
   market: string;
   koreanName: string;
   side: 'BUY' | 'SELL';
-  quantity: string;
-  price: string;
+  quantity: bigint;
+  price: bigint;
   amount: bigint;
   realizedPnl: bigint | null;
   createdAt: Date;
@@ -103,10 +103,10 @@ export default function TradeHistory({
                     {SIDE_STYLE[order.side].label}
                   </td>
                   <td className="hidden py-4 text-right md:table-cell">
-                    {toDecimalString(fromDecimalString(order.quantity))}
+                    {toDecimalString(order.quantity)}
                   </td>
                   <td className="hidden py-4 text-right lg:table-cell">
-                    {formatPrice(fromDecimalString(order.price))}
+                    {formatPrice(order.price)}
                   </td>
                   <td className="py-4 text-right">{formatWon(order.amount)}</td>
                   <td className="py-4 text-right">

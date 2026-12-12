@@ -92,6 +92,8 @@ export default async function PortfolioPage() {
   const orderRows = orders.map((order) => ({
     ...order,
     koreanName: findKoreanName(krwMarkets, order.market),
+    quantity: fromDecimalString(order.quantity),
+    price: fromDecimalString(order.price),
   }));
   return (
     <div className="flex flex-col gap-4">
