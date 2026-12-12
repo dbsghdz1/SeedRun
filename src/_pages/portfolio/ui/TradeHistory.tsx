@@ -1,14 +1,13 @@
-import type { KrwMarketData } from '@/entities/market';
 import { toPairLabel } from '@/entities/market';
 import { fromDecimalString, toDecimalString } from '@/shared/lib/decimal';
 import { formatPrice, formatSignedWon, formatWon } from '@/shared/lib/format';
 import { MESSAGES } from '../config/messages';
-import { findKoreanName } from '../lib/findKoreanName';
 import { profitColor } from '../lib/profitColor';
 
 interface TradeHistoryOrder {
   id: string;
   market: string;
+  koreanName: string;
   side: 'BUY' | 'SELL';
   quantity: string;
   price: string;
@@ -20,7 +19,6 @@ interface TradeHistoryOrder {
 interface TradeHistoryProps {
   orders: TradeHistoryOrder[];
   realizedPnl: bigint;
-  krwMarkets: KrwMarketData[];
 }
 
 const SIDE_STYLE = {
@@ -44,7 +42,6 @@ function formatOrderTime(date: Date) {
 export default function TradeHistory({
   orders,
   realizedPnl,
-  krwMarkets,
 }: TradeHistoryProps) {
   return (
     <section className="glass p-6">
@@ -97,9 +94,7 @@ export default function TradeHistory({
                     {formatOrderTime(order.createdAt)}
                   </td>
                   <td className="py-4">
-                    <div className="font-medium">
-                      {findKoreanName(krwMarkets, order.market)}
-                    </div>
+                    <div className="font-medium">{order.koreanName}</div>
                     <div className="text-xs text-text-tertiary">
                       {toPairLabel(order.market)}
                     </div>

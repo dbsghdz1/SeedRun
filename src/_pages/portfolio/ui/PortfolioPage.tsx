@@ -89,6 +89,10 @@ export default async function PortfolioPage() {
 
   const orders = await getOrders(String(userId));
   const realizedPnl = sumRealizedPnl(orders);
+  const orderRows = orders.map((order) => ({
+    ...order,
+    koreanName: findKoreanName(krwMarkets, order.market),
+  }));
   return (
     <div className="flex flex-col gap-4">
       <section className="glass flex flex-col xl:flex-row xl:items-center gap-6 p-6 xl:gap-8">
@@ -214,11 +218,7 @@ export default async function PortfolioPage() {
           </div>
         )}
       </section>
-      <TradeHistory
-        orders={orders}
-        realizedPnl={realizedPnl}
-        krwMarkets={krwMarkets}
-      />
+      <TradeHistory orders={orderRows} realizedPnl={realizedPnl} />
     </div>
   );
 }
