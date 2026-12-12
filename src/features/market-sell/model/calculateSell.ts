@@ -1,4 +1,4 @@
-import { toWonAmount } from '@/shared/lib/toWonAmount';
+import { toWonAmount } from '@/shared/lib';
 
 export function calculateSellQuantity(
   heldQuantity: bigint,

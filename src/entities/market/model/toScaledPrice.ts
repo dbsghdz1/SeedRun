@@ -1,4 +1,4 @@
-import { DECIMAL_PLACES } from '@/shared/lib/decimal';
+import { DECIMAL_PLACES } from '@/shared/lib';
 
 export function toScaledPrice(price: number): bigint {
   const priceText = price.toFixed(DECIMAL_PLACES);

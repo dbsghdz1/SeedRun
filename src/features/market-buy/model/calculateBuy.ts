@@ -1,5 +1,5 @@
 import { calculateFee } from '@/entities/order';
-import { DECIMAL_SCALE } from '@/shared/lib/decimal';
+import { DECIMAL_SCALE } from '@/shared/lib';
 
 export function calculateCost(amount: bigint): bigint {
   const fee = calculateFee(amount);

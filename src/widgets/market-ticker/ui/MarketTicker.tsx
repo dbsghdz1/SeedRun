@@ -12,7 +12,7 @@ import {
   formatChangeRate,
   formatEok,
   formatTickerPrice,
-} from '@/shared/lib/format';
+} from '@/shared/lib';
 import { MESSAGES } from '../config/messages';
 
 type MarketTickerProps = {

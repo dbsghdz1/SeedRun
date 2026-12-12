@@ -1,6 +1,10 @@
 import { toPairLabel } from '@/entities/market';
-import { toDecimalString } from '@/shared/lib/decimal';
-import { formatPrice, formatSignedWon, formatWon } from '@/shared/lib/format';
+import {
+  formatPrice,
+  formatSignedWon,
+  formatWon,
+  toDecimalString,
+} from '@/shared/lib';
 import { MESSAGES } from '../config/messages';
 import { profitColor } from '../lib/profitColor';
 

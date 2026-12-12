@@ -8,7 +8,7 @@ import {
   toCandleRange,
 } from '@/entities/market';
 import type { KrwMarketData } from '@/entities/market';
-import { fromDecimalString } from '@/shared/lib/decimal';
+import { fromDecimalString } from '@/shared/lib';
 import { MarketList } from '@/widgets/market-list';
 import { MarketTicker } from '@/widgets/market-ticker';
 import { OrderPanel } from '@/widgets/order-panel';
