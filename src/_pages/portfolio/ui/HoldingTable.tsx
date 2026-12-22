@@ -10,17 +10,7 @@ import {
 import { profitColor } from '../lib/profitColor';
 import Link from 'next/link';
 import React from 'react';
-
-interface HoldingRow {
-  market: string;
-  koreanName: string;
-  quantity: bigint;
-  avgBuyPrice: bigint;
-  currentPrice: bigint;
-  evaluationAmount: bigint;
-  pnl: bigint;
-  returnRate: bigint;
-}
+import type { HoldingRow } from '../model/toHoldingRows';
 
 interface HoldingsTableProps {
   rows: HoldingRow[];
