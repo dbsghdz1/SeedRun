@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import { pretendard } from '@/_app/fonts';
 import '@/_app/globals.css';
 import { ClerkProvider } from '@clerk/nextjs';
-import { APP_NAME } from '@/shared/config';
+import { APP_NAME, SITE_URL } from '@/shared/config';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: APP_NAME,
   icons: '/logo.svg',
   description:
