@@ -5,13 +5,21 @@ type HoldingAmounts = {
   evaluationAmount: bigint;
 };
 
+export interface PortfolioTotals {
+  totalBuyAmount: bigint;
+  totalEvaluationAmount: bigint;
+  totalPnl: bigint;
+  totalReturnRate: bigint;
+  totalAsset: bigint;
+}
+
 export function summarizePortfolio({
   cashKrw,
   holdings,
 }: {
   cashKrw: bigint;
   holdings: HoldingAmounts[];
-}) {
+}): PortfolioTotals {
   const totalBuyAmount = holdings.reduce(
     (sum, holding) => sum + holding.buyAmount,
     0n,
